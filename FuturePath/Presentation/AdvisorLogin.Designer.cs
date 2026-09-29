@@ -1,6 +1,6 @@
 ﻿namespace ProjectForms
 {
-    partial class Form2
+    partial class AdvisorLogin
     {
         /// <summary>
         /// Required designer variable.
@@ -137,7 +137,7 @@
             this.label1.TabIndex = 10;
             this.label1.Text = "Future Path";
             // 
-            // Form2
+            // AdvisorLogin
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -153,7 +153,7 @@
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
-            this.Name = "Form2";
+            this.Name = "AdvisorLogin";
             this.Text = "Form2";
             this.ResumeLayout(false);
             this.PerformLayout();

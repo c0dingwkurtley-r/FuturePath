@@ -10,14 +10,24 @@ using System.Windows.Forms;
 
 namespace ProjectForms
 {
-    public partial class Form2 : Form
+    public partial class AdminLogin : Form
     {
-        public Form2()
+        public AdminLogin()
         {
             InitializeComponent();
         }
 
         private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox2_TextChanged(object sender, EventArgs e)
         {
 
         }

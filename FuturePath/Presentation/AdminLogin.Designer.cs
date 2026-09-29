@@ -1,6 +1,6 @@
 ﻿namespace ProjectForms
 {
-    partial class Form1
+    partial class AdminLogin
     {
         /// <summary>
         /// Required designer variable.
@@ -149,7 +149,7 @@
             this.button2.Text = "Back";
             this.button2.UseVisualStyleBackColor = true;
             // 
-            // Form1
+            // AdminLogin
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -166,7 +166,7 @@
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
-            this.Name = "Form1";
+            this.Name = "AdminLogin";
             this.Text = "System Administor Login";
             this.ResumeLayout(false);
             this.PerformLayout();
