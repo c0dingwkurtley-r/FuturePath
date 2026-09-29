@@ -16,5 +16,10 @@ namespace FuturePath.Presentation
         {
             InitializeComponent();
         }
+
+        private void AdminSummary_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
