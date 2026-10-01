@@ -36,6 +36,10 @@
             this.databaseMaintenanceToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tbxException = new System.Windows.Forms.TextBox();
             this.btnLogOut = new System.Windows.Forms.Button();
+            this.cbxGrade = new System.Windows.Forms.ComboBox();
+            this.cbxEligibility = new System.Windows.Forms.ComboBox();
+            this.btnFilter = new System.Windows.Forms.Button();
+            this.btnClearFilter = new System.Windows.Forms.Button();
             this.msException.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -44,7 +48,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(454, 64);
+            this.label1.Location = new System.Drawing.Point(454, 49);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(356, 52);
             this.label1.TabIndex = 0;
@@ -91,10 +95,10 @@
             // 
             // tbxException
             // 
-            this.tbxException.Location = new System.Drawing.Point(44, 139);
+            this.tbxException.Location = new System.Drawing.Point(44, 154);
             this.tbxException.Multiline = true;
             this.tbxException.Name = "tbxException";
-            this.tbxException.Size = new System.Drawing.Size(1187, 425);
+            this.tbxException.Size = new System.Drawing.Size(1187, 424);
             this.tbxException.TabIndex = 2;
             // 
             // btnLogOut
@@ -107,12 +111,54 @@
             this.btnLogOut.Text = "Log Out";
             this.btnLogOut.UseVisualStyleBackColor = true;
             // 
+            // cbxGrade
+            // 
+            this.cbxGrade.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbxGrade.FormattingEnabled = true;
+            this.cbxGrade.Location = new System.Drawing.Point(631, 120);
+            this.cbxGrade.Name = "cbxGrade";
+            this.cbxGrade.Size = new System.Drawing.Size(149, 28);
+            this.cbxGrade.TabIndex = 5;
+            // 
+            // cbxEligibility
+            // 
+            this.cbxEligibility.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbxEligibility.FormattingEnabled = true;
+            this.cbxEligibility.Location = new System.Drawing.Point(786, 120);
+            this.cbxEligibility.Name = "cbxEligibility";
+            this.cbxEligibility.Size = new System.Drawing.Size(191, 28);
+            this.cbxEligibility.TabIndex = 6;
+            // 
+            // btnFilter
+            // 
+            this.btnFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnFilter.Location = new System.Drawing.Point(983, 120);
+            this.btnFilter.Name = "btnFilter";
+            this.btnFilter.Size = new System.Drawing.Size(97, 28);
+            this.btnFilter.TabIndex = 7;
+            this.btnFilter.Text = "Filter";
+            this.btnFilter.UseVisualStyleBackColor = true;
+            // 
+            // btnClearFilter
+            // 
+            this.btnClearFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClearFilter.Location = new System.Drawing.Point(1086, 119);
+            this.btnClearFilter.Name = "btnClearFilter";
+            this.btnClearFilter.Size = new System.Drawing.Size(145, 28);
+            this.btnClearFilter.TabIndex = 8;
+            this.btnClearFilter.Text = "Clear Filter";
+            this.btnClearFilter.UseVisualStyleBackColor = true;
+            // 
             // AdminException
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.MidnightBlue;
             this.ClientSize = new System.Drawing.Size(1271, 630);
+            this.Controls.Add(this.btnClearFilter);
+            this.Controls.Add(this.btnFilter);
+            this.Controls.Add(this.cbxEligibility);
+            this.Controls.Add(this.cbxGrade);
             this.Controls.Add(this.btnLogOut);
             this.Controls.Add(this.tbxException);
             this.Controls.Add(this.label1);
@@ -137,5 +183,9 @@
         private System.Windows.Forms.ToolStripMenuItem databaseMaintenanceToolStripMenuItem;
         private System.Windows.Forms.TextBox tbxException;
         private System.Windows.Forms.Button btnLogOut;
+        private System.Windows.Forms.ComboBox cbxGrade;
+        private System.Windows.Forms.ComboBox cbxEligibility;
+        private System.Windows.Forms.Button btnFilter;
+        private System.Windows.Forms.Button btnClearFilter;
     }
 }
