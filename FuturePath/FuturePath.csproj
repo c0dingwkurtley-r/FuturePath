@@ -72,14 +72,29 @@
     <Compile Include="Presentation\AdvisorLogin.Designer.cs">
       <DependentUpon>AdvisorLogin.cs</DependentUpon>
     </Compile>
+    <Compile Include="Presentation\DBMaintain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\DBMaintain.Designer.cs">
+      <DependentUpon>DBMaintain.cs</DependentUpon>
+    </Compile>
     <Compile Include="Presentation\HomeScreen.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Presentation\HomeScreen.Designer.cs">
       <DependentUpon>HomeScreen.cs</DependentUpon>
     </Compile>
+    <Compile Include="Presentation\LearnerSearch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\LearnerSearch.Designer.cs">
+      <DependentUpon>LearnerSearch.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Presentation\AdminException.resx">
+      <DependentUpon>AdminException.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Presentation\AdminLogin.resx">
       <DependentUpon>AdminLogin.cs</DependentUpon>
     </EmbeddedResource>
@@ -89,8 +104,14 @@
     <EmbeddedResource Include="Presentation\AdvisorLogin.resx">
       <DependentUpon>AdvisorLogin.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\DBMaintain.resx">
+      <DependentUpon>DBMaintain.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Presentation\HomeScreen.resx">
       <DependentUpon>HomeScreen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\LearnerSearch.resx">
+      <DependentUpon>LearnerSearch.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
