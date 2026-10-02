@@ -1,6 +1,6 @@
 ﻿namespace FuturePath.Presentation
 {
-    partial class LearnerSearch
+    partial class CALearnerSearch
     {
         /// <summary>
         /// Required designer variable.
@@ -86,7 +86,7 @@
             this.lblLearnerSearch.ForeColor = System.Drawing.Color.Transparent;
             this.lblLearnerSearch.Location = new System.Drawing.Point(462, 48);
             this.lblLearnerSearch.Name = "lblLearnerSearch";
-            this.lblLearnerSearch.Size = new System.Drawing.Size(251, 39);
+            this.lblLearnerSearch.Size = new System.Drawing.Size(242, 38);
             this.lblLearnerSearch.TabIndex = 6;
             this.lblLearnerSearch.Text = "Learner Search";
             // 
@@ -117,7 +117,7 @@
             this.txtLearnerEmail.Size = new System.Drawing.Size(271, 22);
             this.txtLearnerEmail.TabIndex = 9;
             // 
-            // LearnerSearch
+            // CALearnerSearch
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -129,8 +129,8 @@
             this.Controls.Add(this.lblLearnerSearch);
             this.Controls.Add(this.rtbLearnerSearch);
             this.Controls.Add(this.menuStrip2);
-            this.Name = "LearnerSearch";
-            this.Text = "LearnerSearch";
+            this.Name = "CALearnerSearch";
+            this.Text = "CALearnerSearch";
             this.menuStrip2.ResumeLayout(false);
             this.menuStrip2.PerformLayout();
             this.ResumeLayout(false);

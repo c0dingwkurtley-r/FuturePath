@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace FuturePath.Presentation
 {
-    public partial class LearnerSearch : Form
+    public partial class CALearnerSearch : Form
     {
-        public LearnerSearch()
+        public CALearnerSearch()
         {
             InitializeComponent();
         }

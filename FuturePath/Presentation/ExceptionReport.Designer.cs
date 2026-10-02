@@ -1,6 +1,6 @@
 ﻿namespace FuturePath.Presentation
 {
-    partial class ExceptionReport
+    partial class AdvisorExceptionReport
     {
         /// <summary>
         /// Required designer variable.
@@ -51,26 +51,26 @@
             this.learnerSearchToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1271, 30);
+            this.menuStrip1.Size = new System.Drawing.Size(1271, 28);
             this.menuStrip1.TabIndex = 1;
             this.menuStrip1.Text = "menuStripCA";
             // 
             // summaryReportToolStripMenuItem
             // 
             this.summaryReportToolStripMenuItem.Name = "summaryReportToolStripMenuItem";
-            this.summaryReportToolStripMenuItem.Size = new System.Drawing.Size(134, 26);
+            this.summaryReportToolStripMenuItem.Size = new System.Drawing.Size(134, 24);
             this.summaryReportToolStripMenuItem.Text = "Summary Report";
             // 
             // exceptionReportToolStripMenuItem
             // 
             this.exceptionReportToolStripMenuItem.Name = "exceptionReportToolStripMenuItem";
-            this.exceptionReportToolStripMenuItem.Size = new System.Drawing.Size(137, 26);
+            this.exceptionReportToolStripMenuItem.Size = new System.Drawing.Size(137, 24);
             this.exceptionReportToolStripMenuItem.Text = "Exception Report";
             // 
             // learnerSearchToolStripMenuItem
             // 
             this.learnerSearchToolStripMenuItem.Name = "learnerSearchToolStripMenuItem";
-            this.learnerSearchToolStripMenuItem.Size = new System.Drawing.Size(116, 26);
+            this.learnerSearchToolStripMenuItem.Size = new System.Drawing.Size(116, 24);
             this.learnerSearchToolStripMenuItem.Text = "LearnerSearch";
             // 
             // btnExceptionReportLogOut
@@ -98,7 +98,7 @@
             this.lblExceptionReport.ForeColor = System.Drawing.Color.Transparent;
             this.lblExceptionReport.Location = new System.Drawing.Point(475, 73);
             this.lblExceptionReport.Name = "lblExceptionReport";
-            this.lblExceptionReport.Size = new System.Drawing.Size(278, 39);
+            this.lblExceptionReport.Size = new System.Drawing.Size(268, 38);
             this.lblExceptionReport.TabIndex = 5;
             this.lblExceptionReport.Text = "Exception Report";
             // 
@@ -142,7 +142,7 @@
             this.btnClearFilter.Text = "Clear filter";
             this.btnClearFilter.UseVisualStyleBackColor = true;
             // 
-            // ExceptionReport
+            // AdvisorExceptionReport
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -156,8 +156,8 @@
             this.Controls.Add(this.rtbExceptionReport);
             this.Controls.Add(this.btnExceptionReportLogOut);
             this.Controls.Add(this.menuStrip1);
-            this.Name = "ExceptionReport";
-            this.Text = "ExceptionReport";
+            this.Name = "AdvisorExceptionReport";
+            this.Text = "AdvisorExceptionReport";
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             this.ResumeLayout(false);
