@@ -8,21 +8,16 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace FuturePath
+namespace FuturePath.Presentation
 {
-    public partial class frmUserLogin : Form
+    public partial class frmStudentLogin : Form
     {
-        public frmUserLogin()
+        public frmStudentLogin()
         {
             InitializeComponent();
         }
 
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button1_Click(object sender, EventArgs e)
+        private void btnStudentLogin_Click(object sender, EventArgs e)
         {
 
         }
