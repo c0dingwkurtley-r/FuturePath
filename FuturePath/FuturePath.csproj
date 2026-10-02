@@ -128,9 +128,6 @@
     <EmbeddedResource Include="Presentation\AdminSummary.resx">
       <DependentUpon>AdminSummary.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Presentation\AdvisorLogin.resx">
-      <DependentUpon>AdvisorLogin.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Presentation\DBMaintain.resx">
       <DependentUpon>DBMaintain.cs</DependentUpon>
     </EmbeddedResource>

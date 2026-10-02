@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace ProjectForms
+namespace FuturePath.Presentation
 {
     public partial class AdvisorLogin : Form
     {
