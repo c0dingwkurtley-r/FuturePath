@@ -1,6 +1,6 @@
 ﻿namespace FuturePath.Presentation
 {
-    partial class AdvisoryOutcome
+    partial class LearnerAdvisoryOutcome
     {
         /// <summary>
         /// Required designer variable.

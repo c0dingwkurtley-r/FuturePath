@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace FuturePath.Presentation
 {
-    public partial class AdvisoryOutcome : Form
+    public partial class LearnerAdvisoryOutcome : Form
     {
-        public AdvisoryOutcome()
+        public LearnerAdvisoryOutcome()
         {
             InitializeComponent();
         }

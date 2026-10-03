@@ -60,17 +60,17 @@
     <Compile Include="Presentation\AdvisorLogin.Designer.cs">
       <DependentUpon>AdvisorLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentation\AdvisorySummary.cs">
+    <Compile Include="Presentation\LearnerAdvisorySummary.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentation\AdvisorySummary.Designer.cs">
-      <DependentUpon>AdvisorySummary.cs</DependentUpon>
+    <Compile Include="Presentation\LearnerAdvisorySummary.Designer.cs">
+      <DependentUpon>LearnerAdvisorySummary.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentation\AdvisoryOutcome.cs">
+    <Compile Include="Presentation\LearnerAdvisoryOutcome.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentation\AdvisoryOutcome.Designer.cs">
-      <DependentUpon>AdvisoryOutcome.cs</DependentUpon>
+    <Compile Include="Presentation\LearnerAdvisoryOutcome.Designer.cs">
+      <DependentUpon>LearnerAdvisoryOutcome.cs</DependentUpon>
     </Compile>
     <Compile Include="Presentation\FundingOptions.cs">
       <SubType>Form</SubType>
@@ -98,11 +98,11 @@
     <EmbeddedResource Include="Presentation\AdvisorLogin.resx">
       <DependentUpon>AdvisorLogin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Presentation\AdvisorySummary.resx">
-      <DependentUpon>AdvisorySummary.cs</DependentUpon>
+    <EmbeddedResource Include="Presentation\LearnerAdvisorySummary.resx">
+      <DependentUpon>LearnerAdvisorySummary.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Presentation\AdvisoryOutcome.resx">
-      <DependentUpon>AdvisoryOutcome.cs</DependentUpon>
+    <EmbeddedResource Include="Presentation\LearnerAdvisoryOutcome.resx">
+      <DependentUpon>LearnerAdvisoryOutcome.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Presentation\frmStudentLogin.resx">
       <DependentUpon>frmStudentLogin.cs</DependentUpon>
