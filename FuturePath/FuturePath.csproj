@@ -48,6 +48,42 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Presentation\AdminLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\AdminLogin.Designer.cs">
+      <DependentUpon>AdminLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\AdvisorLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\AdvisorLogin.Designer.cs">
+      <DependentUpon>AdvisorLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\AdvisorySummary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\AdvisorySummary.Designer.cs">
+      <DependentUpon>AdvisorySummary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\AdvisoryOutcome.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\AdvisoryOutcome.Designer.cs">
+      <DependentUpon>AdvisoryOutcome.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\FundingOptions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\FundingOptions.Designer.cs">
+      <DependentUpon>FundingOptions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\frmStudentLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\frmStudentLogin.Designer.cs">
+      <DependentUpon>frmStudentLogin.cs</DependentUpon>
+    </Compile>
     <Compile Include="Presentation\HomeScreen.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -56,6 +92,24 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Presentation\AdminLogin.resx">
+      <DependentUpon>AdminLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\AdvisorLogin.resx">
+      <DependentUpon>AdvisorLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\AdvisorySummary.resx">
+      <DependentUpon>AdvisorySummary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\AdvisoryOutcome.resx">
+      <DependentUpon>AdvisoryOutcome.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\frmStudentLogin.resx">
+      <DependentUpon>frmStudentLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\FundingOptions.resx">
+      <DependentUpon>FundingOptions.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Presentation\HomeScreen.resx">
       <DependentUpon>HomeScreen.cs</DependentUpon>
     </EmbeddedResource>
