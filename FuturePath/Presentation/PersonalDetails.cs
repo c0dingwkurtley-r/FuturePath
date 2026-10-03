@@ -62,5 +62,10 @@ namespace FuturePath.Presentation
         {
 
         }
+
+        private void label1_Click_2(object sender, EventArgs e)
+        {
+
+        }
     }
 }

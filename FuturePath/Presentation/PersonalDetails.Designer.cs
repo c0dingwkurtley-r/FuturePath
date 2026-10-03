@@ -30,6 +30,12 @@
         {
             this.lblHeader = new System.Windows.Forms.Label();
             this.pnlPersonalDetails = new System.Windows.Forms.Panel();
+            this.lblSchoolError = new System.Windows.Forms.Label();
+            this.lblProvinceError = new System.Windows.Forms.Label();
+            this.lblGradeError = new System.Windows.Forms.Label();
+            this.lblEmailError = new System.Windows.Forms.Label();
+            this.lblSNameError = new System.Windows.Forms.Label();
+            this.lblFNameError = new System.Windows.Forms.Label();
             this.grpGrades = new System.Windows.Forms.GroupBox();
             this.rdoGr12 = new System.Windows.Forms.RadioButton();
             this.rdoGr11 = new System.Windows.Forms.RadioButton();
@@ -49,12 +55,7 @@
             this.lblFName = new System.Windows.Forms.Label();
             this.btnSubmit = new System.Windows.Forms.Button();
             this.btnNext = new System.Windows.Forms.Button();
-            this.lblFNameError = new System.Windows.Forms.Label();
-            this.lblSNameError = new System.Windows.Forms.Label();
-            this.lblEmailError = new System.Windows.Forms.Label();
-            this.lblGradeError = new System.Windows.Forms.Label();
-            this.lblProvinceError = new System.Windows.Forms.Label();
-            this.lblSchoolError = new System.Windows.Forms.Label();
+            this.lblReqGrade = new System.Windows.Forms.Label();
             this.pnlPersonalDetails.SuspendLayout();
             this.grpGrades.SuspendLayout();
             this.SuspendLayout();
@@ -69,13 +70,14 @@
             this.lblHeader.Location = new System.Drawing.Point(501, 21);
             this.lblHeader.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblHeader.Name = "lblHeader";
-            this.lblHeader.Size = new System.Drawing.Size(270, 39);
+            this.lblHeader.Size = new System.Drawing.Size(337, 51);
             this.lblHeader.TabIndex = 0;
             this.lblHeader.Text = "Personal Details";
             this.lblHeader.Click += new System.EventHandler(this.lblHeader_Click);
             // 
             // pnlPersonalDetails
             // 
+            this.pnlPersonalDetails.Controls.Add(this.lblReqGrade);
             this.pnlPersonalDetails.Controls.Add(this.lblSchoolError);
             this.pnlPersonalDetails.Controls.Add(this.lblProvinceError);
             this.pnlPersonalDetails.Controls.Add(this.lblGradeError);
@@ -104,6 +106,61 @@
             this.pnlPersonalDetails.TabIndex = 1;
             this.pnlPersonalDetails.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
+            // lblSchoolError
+            // 
+            this.lblSchoolError.AutoSize = true;
+            this.lblSchoolError.ForeColor = System.Drawing.Color.Red;
+            this.lblSchoolError.Location = new System.Drawing.Point(661, 375);
+            this.lblSchoolError.Name = "lblSchoolError";
+            this.lblSchoolError.Size = new System.Drawing.Size(0, 25);
+            this.lblSchoolError.TabIndex = 23;
+            // 
+            // lblProvinceError
+            // 
+            this.lblProvinceError.AutoSize = true;
+            this.lblProvinceError.ForeColor = System.Drawing.Color.Red;
+            this.lblProvinceError.Location = new System.Drawing.Point(661, 439);
+            this.lblProvinceError.Name = "lblProvinceError";
+            this.lblProvinceError.Size = new System.Drawing.Size(0, 25);
+            this.lblProvinceError.TabIndex = 22;
+            // 
+            // lblGradeError
+            // 
+            this.lblGradeError.AutoSize = true;
+            this.lblGradeError.ForeColor = System.Drawing.Color.Red;
+            this.lblGradeError.Location = new System.Drawing.Point(661, 291);
+            this.lblGradeError.Name = "lblGradeError";
+            this.lblGradeError.Size = new System.Drawing.Size(0, 25);
+            this.lblGradeError.TabIndex = 21;
+            // 
+            // lblEmailError
+            // 
+            this.lblEmailError.AutoSize = true;
+            this.lblEmailError.ForeColor = System.Drawing.Color.Red;
+            this.lblEmailError.Location = new System.Drawing.Point(661, 207);
+            this.lblEmailError.Name = "lblEmailError";
+            this.lblEmailError.Size = new System.Drawing.Size(0, 25);
+            this.lblEmailError.TabIndex = 20;
+            // 
+            // lblSNameError
+            // 
+            this.lblSNameError.AutoSize = true;
+            this.lblSNameError.ForeColor = System.Drawing.Color.Red;
+            this.lblSNameError.Location = new System.Drawing.Point(661, 123);
+            this.lblSNameError.Name = "lblSNameError";
+            this.lblSNameError.Size = new System.Drawing.Size(0, 25);
+            this.lblSNameError.TabIndex = 19;
+            // 
+            // lblFNameError
+            // 
+            this.lblFNameError.AutoSize = true;
+            this.lblFNameError.ForeColor = System.Drawing.Color.Red;
+            this.lblFNameError.Location = new System.Drawing.Point(661, 39);
+            this.lblFNameError.Name = "lblFNameError";
+            this.lblFNameError.Size = new System.Drawing.Size(0, 25);
+            this.lblFNameError.TabIndex = 18;
+            this.lblFNameError.Click += new System.EventHandler(this.label1_Click_1);
+            // 
             // grpGrades
             // 
             this.grpGrades.Controls.Add(this.rdoGr12);
@@ -123,7 +180,7 @@
             this.rdoGr12.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rdoGr12.Location = new System.Drawing.Point(200, 29);
             this.rdoGr12.Name = "rdoGr12";
-            this.rdoGr12.Size = new System.Drawing.Size(94, 24);
+            this.rdoGr12.Size = new System.Drawing.Size(114, 29);
             this.rdoGr12.TabIndex = 16;
             this.rdoGr12.TabStop = true;
             this.rdoGr12.Text = "Grade 12";
@@ -135,7 +192,7 @@
             this.rdoGr11.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rdoGr11.Location = new System.Drawing.Point(31, 29);
             this.rdoGr11.Name = "rdoGr11";
-            this.rdoGr11.Size = new System.Drawing.Size(94, 24);
+            this.rdoGr11.Size = new System.Drawing.Size(114, 29);
             this.rdoGr11.TabIndex = 15;
             this.rdoGr11.TabStop = true;
             this.rdoGr11.Text = "Grade 11";
@@ -147,7 +204,7 @@
             this.cmbProvince.FormattingEnabled = true;
             this.cmbProvince.Location = new System.Drawing.Point(303, 435);
             this.cmbProvince.Name = "cmbProvince";
-            this.cmbProvince.Size = new System.Drawing.Size(340, 28);
+            this.cmbProvince.Size = new System.Drawing.Size(340, 33);
             this.cmbProvince.TabIndex = 14;
             this.cmbProvince.Text = "Select Province...";
             // 
@@ -159,7 +216,7 @@
             this.lblReqEmail.Location = new System.Drawing.Point(281, 207);
             this.lblReqEmail.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblReqEmail.Name = "lblReqEmail";
-            this.lblReqEmail.Size = new System.Drawing.Size(15, 20);
+            this.lblReqEmail.Size = new System.Drawing.Size(20, 25);
             this.lblReqEmail.TabIndex = 13;
             this.lblReqEmail.Text = "*";
             this.lblReqEmail.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -172,7 +229,7 @@
             this.lblReqSName.Location = new System.Drawing.Point(281, 123);
             this.lblReqSName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblReqSName.Name = "lblReqSName";
-            this.lblReqSName.Size = new System.Drawing.Size(15, 20);
+            this.lblReqSName.Size = new System.Drawing.Size(20, 25);
             this.lblReqSName.TabIndex = 12;
             this.lblReqSName.Text = "*";
             this.lblReqSName.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -186,7 +243,7 @@
             this.lblReqFName.Location = new System.Drawing.Point(281, 39);
             this.lblReqFName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblReqFName.Name = "lblReqFName";
-            this.lblReqFName.Size = new System.Drawing.Size(15, 20);
+            this.lblReqFName.Size = new System.Drawing.Size(20, 25);
             this.lblReqFName.TabIndex = 11;
             this.lblReqFName.Text = "*";
             this.lblReqFName.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -195,28 +252,28 @@
             // 
             this.txtEmail.Location = new System.Drawing.Point(303, 204);
             this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(340, 26);
+            this.txtEmail.Size = new System.Drawing.Size(340, 30);
             this.txtEmail.TabIndex = 10;
             // 
             // txtSchool
             // 
             this.txtSchool.Location = new System.Drawing.Point(303, 372);
             this.txtSchool.Name = "txtSchool";
-            this.txtSchool.Size = new System.Drawing.Size(340, 26);
+            this.txtSchool.Size = new System.Drawing.Size(340, 30);
             this.txtSchool.TabIndex = 9;
             // 
             // txtSName
             // 
             this.txtSName.Location = new System.Drawing.Point(303, 120);
             this.txtSName.Name = "txtSName";
-            this.txtSName.Size = new System.Drawing.Size(340, 26);
+            this.txtSName.Size = new System.Drawing.Size(340, 30);
             this.txtSName.TabIndex = 7;
             // 
             // txtFName
             // 
             this.txtFName.Location = new System.Drawing.Point(303, 36);
             this.txtFName.Name = "txtFName";
-            this.txtFName.Size = new System.Drawing.Size(340, 26);
+            this.txtFName.Size = new System.Drawing.Size(340, 30);
             this.txtFName.TabIndex = 6;
             // 
             // lblProvince
@@ -224,7 +281,7 @@
             this.lblProvince.AutoSize = true;
             this.lblProvince.Location = new System.Drawing.Point(34, 439);
             this.lblProvince.Name = "lblProvince";
-            this.lblProvince.Size = new System.Drawing.Size(73, 20);
+            this.lblProvince.Size = new System.Drawing.Size(94, 25);
             this.lblProvince.TabIndex = 5;
             this.lblProvince.Text = "Province:";
             this.lblProvince.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -234,7 +291,7 @@
             this.lblSchool.AutoSize = true;
             this.lblSchool.Location = new System.Drawing.Point(34, 359);
             this.lblSchool.Name = "lblSchool";
-            this.lblSchool.Size = new System.Drawing.Size(62, 20);
+            this.lblSchool.Size = new System.Drawing.Size(79, 25);
             this.lblSchool.TabIndex = 4;
             this.lblSchool.Text = "School:";
             this.lblSchool.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -245,7 +302,7 @@
             this.lblGrade.AutoSize = true;
             this.lblGrade.Location = new System.Drawing.Point(34, 279);
             this.lblGrade.Name = "lblGrade";
-            this.lblGrade.Size = new System.Drawing.Size(58, 20);
+            this.lblGrade.Size = new System.Drawing.Size(72, 25);
             this.lblGrade.TabIndex = 3;
             this.lblGrade.Text = "Grade:";
             this.lblGrade.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -256,7 +313,7 @@
             this.lblEmail.AutoSize = true;
             this.lblEmail.Location = new System.Drawing.Point(34, 199);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(52, 20);
+            this.lblEmail.Size = new System.Drawing.Size(66, 25);
             this.lblEmail.TabIndex = 2;
             this.lblEmail.Text = "Email:";
             this.lblEmail.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -267,7 +324,7 @@
             this.lblSName.Location = new System.Drawing.Point(34, 119);
             this.lblSName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSName.Name = "lblSName";
-            this.lblSName.Size = new System.Drawing.Size(78, 20);
+            this.lblSName.Size = new System.Drawing.Size(98, 25);
             this.lblSName.TabIndex = 1;
             this.lblSName.Text = "Surname:";
             this.lblSName.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -280,7 +337,7 @@
             this.lblFName.Location = new System.Drawing.Point(34, 39);
             this.lblFName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblFName.Name = "lblFName";
-            this.lblFName.Size = new System.Drawing.Size(90, 20);
+            this.lblFName.Size = new System.Drawing.Size(112, 25);
             this.lblFName.TabIndex = 0;
             this.lblFName.Text = "First Name:";
             this.lblFName.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -307,64 +364,23 @@
             this.btnNext.UseVisualStyleBackColor = true;
             this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
             // 
-            // lblFNameError
+            // lblReqGrade
             // 
-            this.lblFNameError.AutoSize = true;
-            this.lblFNameError.ForeColor = System.Drawing.Color.Red;
-            this.lblFNameError.Location = new System.Drawing.Point(661, 39);
-            this.lblFNameError.Name = "lblFNameError";
-            this.lblFNameError.Size = new System.Drawing.Size(0, 20);
-            this.lblFNameError.TabIndex = 18;
-            this.lblFNameError.Click += new System.EventHandler(this.label1_Click_1);
-            // 
-            // lblSNameError
-            // 
-            this.lblSNameError.AutoSize = true;
-            this.lblSNameError.ForeColor = System.Drawing.Color.Red;
-            this.lblSNameError.Location = new System.Drawing.Point(661, 123);
-            this.lblSNameError.Name = "lblSNameError";
-            this.lblSNameError.Size = new System.Drawing.Size(0, 20);
-            this.lblSNameError.TabIndex = 19;
-            // 
-            // lblEmailError
-            // 
-            this.lblEmailError.AutoSize = true;
-            this.lblEmailError.ForeColor = System.Drawing.Color.Red;
-            this.lblEmailError.Location = new System.Drawing.Point(661, 207);
-            this.lblEmailError.Name = "lblEmailError";
-            this.lblEmailError.Size = new System.Drawing.Size(0, 20);
-            this.lblEmailError.TabIndex = 20;
-            // 
-            // lblGradeError
-            // 
-            this.lblGradeError.AutoSize = true;
-            this.lblGradeError.ForeColor = System.Drawing.Color.Red;
-            this.lblGradeError.Location = new System.Drawing.Point(661, 291);
-            this.lblGradeError.Name = "lblGradeError";
-            this.lblGradeError.Size = new System.Drawing.Size(0, 20);
-            this.lblGradeError.TabIndex = 21;
-            // 
-            // lblProvinceError
-            // 
-            this.lblProvinceError.AutoSize = true;
-            this.lblProvinceError.ForeColor = System.Drawing.Color.Red;
-            this.lblProvinceError.Location = new System.Drawing.Point(661, 439);
-            this.lblProvinceError.Name = "lblProvinceError";
-            this.lblProvinceError.Size = new System.Drawing.Size(0, 20);
-            this.lblProvinceError.TabIndex = 22;
-            // 
-            // lblSchoolError
-            // 
-            this.lblSchoolError.AutoSize = true;
-            this.lblSchoolError.ForeColor = System.Drawing.Color.Red;
-            this.lblSchoolError.Location = new System.Drawing.Point(661, 375);
-            this.lblSchoolError.Name = "lblSchoolError";
-            this.lblSchoolError.Size = new System.Drawing.Size(0, 20);
-            this.lblSchoolError.TabIndex = 23;
+            this.lblReqGrade.AutoSize = true;
+            this.lblReqGrade.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblReqGrade.ForeColor = System.Drawing.Color.Red;
+            this.lblReqGrade.Location = new System.Drawing.Point(281, 279);
+            this.lblReqGrade.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblReqGrade.Name = "lblReqGrade";
+            this.lblReqGrade.Size = new System.Drawing.Size(20, 25);
+            this.lblReqGrade.TabIndex = 24;
+            this.lblReqGrade.Text = "*";
+            this.lblReqGrade.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            this.lblReqGrade.Click += new System.EventHandler(this.label1_Click_2);
             // 
             // PersonalDetails
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.MidnightBlue;
             this.ClientSize = new System.Drawing.Size(1273, 638);
@@ -415,5 +431,6 @@
         private System.Windows.Forms.Label lblGradeError;
         private System.Windows.Forms.Label lblEmailError;
         private System.Windows.Forms.Label lblSNameError;
+        private System.Windows.Forms.Label lblReqGrade;
     }
 }
