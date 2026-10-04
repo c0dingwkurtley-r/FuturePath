@@ -48,6 +48,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Presentation\AdminException.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\AdminException.Designer.cs">
+      <DependentUpon>AdminException.cs</DependentUpon>
+    </Compile>
     <Compile Include="Presentation\AdminLogin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -83,12 +89,47 @@
     </Compile>
     <Compile Include="Presentation\frmStudentLogin.Designer.cs">
       <DependentUpon>frmStudentLogin.cs</DependentUpon>
+    <Compile Include="Presentation\ExceptionReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\ExceptionReport.Designer.cs">
+      <DependentUpon>ExceptionReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\frmStudentLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\frmStudentLogin.Designer.cs">
+      <DependentUpon>frmStudentLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\AdminSummary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\AdminSummary.Designer.cs">
+      <DependentUpon>AdminSummary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\DBMaintain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\DBMaintain.Designer.cs">
+      <DependentUpon>DBMaintain.cs</DependentUpon>
     </Compile>
     <Compile Include="Presentation\HomeScreen.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Presentation\HomeScreen.Designer.cs">
       <DependentUpon>HomeScreen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\LearnerSearch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\LearnerSearch.Designer.cs">
+      <DependentUpon>LearnerSearch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\SummaryReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\SummaryReport.Designer.cs">
+      <DependentUpon>SummaryReport.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -103,15 +144,37 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Presentation\LearnerAdvisoryOutcome.resx">
       <DependentUpon>LearnerAdvisoryOutcome.cs</DependentUpon>
+    <EmbeddedResource Include="Presentation\AdvisorLogin.resx">
+      <DependentUpon>AdvisorLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\ExceptionReport.resx">
+      <DependentUpon>ExceptionReport.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Presentation\frmStudentLogin.resx">
       <DependentUpon>frmStudentLogin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Presentation\FundingOptions.resx">
       <DependentUpon>FundingOptions.cs</DependentUpon>
+    <EmbeddedResource Include="Presentation\AdminException.resx">
+      <DependentUpon>AdminException.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\AdminLogin.resx">
+      <DependentUpon>AdminLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\AdminSummary.resx">
+      <DependentUpon>AdminSummary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\DBMaintain.resx">
+      <DependentUpon>DBMaintain.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Presentation\HomeScreen.resx">
       <DependentUpon>HomeScreen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\LearnerSearch.resx">
+      <DependentUpon>LearnerSearch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\SummaryReport.resx">
+      <DependentUpon>SummaryReport.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

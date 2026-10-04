@@ -1,4 +1,4 @@
-﻿namespace ProjectForms
+﻿namespace FuturePath.Presentation
 {
     partial class AdvisorLogin
     {
