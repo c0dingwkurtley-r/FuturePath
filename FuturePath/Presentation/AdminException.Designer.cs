@@ -50,7 +50,7 @@
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.Location = new System.Drawing.Point(454, 49);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(356, 52);
+            this.label1.Size = new System.Drawing.Size(353, 51);
             this.label1.TabIndex = 0;
             this.label1.Text = "Exception Report";
             this.label1.Click += new System.EventHandler(this.label1_Click);

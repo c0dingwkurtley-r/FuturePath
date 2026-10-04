@@ -1,4 +1,6 @@
-﻿namespace FuturePath.Presentation
+﻿using System;
+
+namespace FuturePath.Presentation
 {
     partial class LearnerAdvisorySummary
     {
@@ -31,7 +33,7 @@
             this.label1 = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
-            this.LearnerAdvisorySummary = new System.Windows.Forms.TextBox();
+            this.tbxLearnerAdvisorySummary = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // label1
@@ -67,14 +69,14 @@
             this.button2.Text = "Export";
             this.button2.UseVisualStyleBackColor = true;
             // 
-            // LearnerAdvisorySummary
+            // tbxLearnerAdvisorySummary
             // 
-            this.LearnerAdvisorySummary.Location = new System.Drawing.Point(67, 121);
-            this.LearnerAdvisorySummary.Multiline = true;
-            this.LearnerAdvisorySummary.Name = "LearnerAdvisorySummary";
-            this.LearnerAdvisorySummary.Size = new System.Drawing.Size(1136, 421);
-            this.LearnerAdvisorySummary.TabIndex = 4;
-            this.LearnerAdvisorySummary.TextChanged += new System.EventHandler(this.LearnerAdvisorySummary_TextChanged);
+            this.tbxLearnerAdvisorySummary.Location = new System.Drawing.Point(67, 121);
+            this.tbxLearnerAdvisorySummary.Multiline = true;
+            this.tbxLearnerAdvisorySummary.Name = "tbxLearnerAdvisorySummary";
+            this.tbxLearnerAdvisorySummary.Size = new System.Drawing.Size(1136, 421);
+            this.tbxLearnerAdvisorySummary.TabIndex = 4;
+            this.tbxLearnerAdvisorySummary.TextChanged += new System.EventHandler(this.LearnerAdvisorySummary_TextChanged);
             // 
             // AdvisorySummary
             // 
@@ -82,7 +84,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.MidnightBlue;
             this.ClientSize = new System.Drawing.Size(1271, 630);
-            this.Controls.Add(this.LearnerAdvisorySummary);
+            this.Controls.Add(this.tbxLearnerAdvisorySummary);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.label1);
@@ -99,6 +101,6 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.TextBox LearnerAdvisorySummary;
+        private System.Windows.Forms.TextBox tbxLearnerAdvisorySummary;
     }
 }
