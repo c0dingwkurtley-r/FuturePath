@@ -66,6 +66,29 @@
     <Compile Include="Presentation\AdvisorLogin.Designer.cs">
       <DependentUpon>AdvisorLogin.cs</DependentUpon>
     </Compile>
+    <Compile Include="Presentation\LearnerAdvisorySummary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\LearnerAdvisorySummary.Designer.cs">
+      <DependentUpon>LearnerAdvisorySummary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\LearnerAdvisoryOutcome.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\LearnerAdvisoryOutcome.Designer.cs">
+      <DependentUpon>LearnerAdvisoryOutcome.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\FundingOptions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\FundingOptions.Designer.cs">
+      <DependentUpon>FundingOptions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\frmStudentLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\frmStudentLogin.Designer.cs">
+      <DependentUpon>frmStudentLogin.cs</DependentUpon>
     <Compile Include="Presentation\ExceptionReport.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -110,6 +133,17 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Presentation\AdminLogin.resx">
+      <DependentUpon>AdminLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\AdvisorLogin.resx">
+      <DependentUpon>AdvisorLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\LearnerAdvisorySummary.resx">
+      <DependentUpon>LearnerAdvisorySummary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\LearnerAdvisoryOutcome.resx">
+      <DependentUpon>LearnerAdvisoryOutcome.cs</DependentUpon>
     <EmbeddedResource Include="Presentation\AdvisorLogin.resx">
       <DependentUpon>AdvisorLogin.cs</DependentUpon>
     </EmbeddedResource>
@@ -119,6 +153,8 @@
     <EmbeddedResource Include="Presentation\frmStudentLogin.resx">
       <DependentUpon>frmStudentLogin.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\FundingOptions.resx">
+      <DependentUpon>FundingOptions.cs</DependentUpon>
     <EmbeddedResource Include="Presentation\AdminException.resx">
       <DependentUpon>AdminException.cs</DependentUpon>
     </EmbeddedResource>
