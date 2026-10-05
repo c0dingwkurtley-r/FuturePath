@@ -116,6 +116,12 @@
     <Compile Include="Presentation\HomeScreen.Designer.cs">
       <DependentUpon>HomeScreen.cs</DependentUpon>
     </Compile>
+    <Compile Include="Presentation\PersonalDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\PersonalDetails.Designer.cs">
+      <DependentUpon>PersonalDetails.cs</DependentUpon>
+    </Compile>
 
     <Compile Include="Presentation\LearnerAdvisoryOutcome.cs">
       <SubType>Form</SubType>
@@ -182,6 +188,9 @@
 
     <EmbeddedResource Include="Presentation\HomeScreen.resx">
       <DependentUpon>HomeScreen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\PersonalDetails.resx">
+      <DependentUpon>PersonalDetails.cs</DependentUpon>
     </EmbeddedResource>
 
     <EmbeddedResource Include="Presentation\LearnerAdvisoryOutcome.resx">
