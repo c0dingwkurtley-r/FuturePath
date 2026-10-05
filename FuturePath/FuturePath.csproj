@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -13,6 +14,7 @@
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
+
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
     <DebugSymbols>true</DebugSymbols>
@@ -23,6 +25,7 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
     <DebugType>pdbonly</DebugType>
@@ -32,6 +35,7 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+
   <ItemGroup>
     <Reference Include="System">
       <HintPath>..\..\..\..\..\..\..\..\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.dll</HintPath>
@@ -47,19 +51,65 @@
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
   </ItemGroup>
+
   <ItemGroup>
+
+    <Compile Include="Presentation\AdminException.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\AdminException.Designer.cs">
+      <DependentUpon>AdminException.cs</DependentUpon>
+    </Compile>
+
     <Compile Include="Presentation\AdminLogin.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Presentation\AdminLogin.Designer.cs">
       <DependentUpon>AdminLogin.cs</DependentUpon>
     </Compile>
+
+    <Compile Include="Presentation\AdminSummary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\AdminSummary.Designer.cs">
+      <DependentUpon>AdminSummary.cs</DependentUpon>
+    </Compile>
+
     <Compile Include="Presentation\AdvisorLogin.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Presentation\AdvisorLogin.Designer.cs">
       <DependentUpon>AdvisorLogin.cs</DependentUpon>
     </Compile>
+
+    <Compile Include="Presentation\DBMaintain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\DBMaintain.Designer.cs">
+      <DependentUpon>DBMaintain.cs</DependentUpon>
+    </Compile>
+
+    <Compile Include="Presentation\ExceptionReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\ExceptionReport.Designer.cs">
+      <DependentUpon>ExceptionReport.cs</DependentUpon>
+    </Compile>
+
+    <Compile Include="Presentation\frmStudentLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\frmStudentLogin.Designer.cs">
+      <DependentUpon>frmStudentLogin.cs</DependentUpon>
+    </Compile>
+
+    <Compile Include="Presentation\FundingOptions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\FundingOptions.Designer.cs">
+      <DependentUpon>FundingOptions.cs</DependentUpon>
+    </Compile>
+
     <Compile Include="Presentation\HomeScreen.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -72,45 +122,125 @@
     <Compile Include="Presentation\PersonalDetails.Designer.cs">
       <DependentUpon>PersonalDetails.cs</DependentUpon>
     </Compile>
+
+    <Compile Include="Presentation\LearnerAdvisoryOutcome.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\LearnerAdvisoryOutcome.Designer.cs">
+      <DependentUpon>LearnerAdvisoryOutcome.cs</DependentUpon>
+    </Compile>
+
+    <Compile Include="Presentation\LearnerAdvisorySummary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\LearnerAdvisorySummary.Designer.cs">
+      <DependentUpon>LearnerAdvisorySummary.cs</DependentUpon>
+    </Compile>
+
+    <Compile Include="Presentation\LearnerSearch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\LearnerSearch.Designer.cs">
+      <DependentUpon>LearnerSearch.cs</DependentUpon>
+    </Compile>
+
+    <Compile Include="Presentation\SummaryReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\SummaryReport.Designer.cs">
+      <DependentUpon>SummaryReport.cs</DependentUpon>
+    </Compile>
+
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+
+    <EmbeddedResource Include="Presentation\AdminException.resx">
+      <DependentUpon>AdminException.cs</DependentUpon>
+    </EmbeddedResource>
+
     <EmbeddedResource Include="Presentation\AdminLogin.resx">
       <DependentUpon>AdminLogin.cs</DependentUpon>
     </EmbeddedResource>
+
+    <EmbeddedResource Include="Presentation\AdminSummary.resx">
+      <DependentUpon>AdminSummary.cs</DependentUpon>
+    </EmbeddedResource>
+
     <EmbeddedResource Include="Presentation\AdvisorLogin.resx">
       <DependentUpon>AdvisorLogin.cs</DependentUpon>
     </EmbeddedResource>
+
+    <EmbeddedResource Include="Presentation\DBMaintain.resx">
+      <DependentUpon>DBMaintain.cs</DependentUpon>
+    </EmbeddedResource>
+
+    <EmbeddedResource Include="Presentation\ExceptionReport.resx">
+      <DependentUpon>ExceptionReport.cs</DependentUpon>
+    </EmbeddedResource>
+
+    <EmbeddedResource Include="Presentation\frmStudentLogin.resx">
+      <DependentUpon>frmStudentLogin.cs</DependentUpon>
+    </EmbeddedResource>
+
+    <EmbeddedResource Include="Presentation\FundingOptions.resx">
+      <DependentUpon>FundingOptions.cs</DependentUpon>
+    </EmbeddedResource>
+
     <EmbeddedResource Include="Presentation\HomeScreen.resx">
       <DependentUpon>HomeScreen.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Presentation\PersonalDetails.resx">
       <DependentUpon>PersonalDetails.cs</DependentUpon>
     </EmbeddedResource>
+
+    <EmbeddedResource Include="Presentation\LearnerAdvisoryOutcome.resx">
+      <DependentUpon>LearnerAdvisoryOutcome.cs</DependentUpon>
+    </EmbeddedResource>
+
+    <EmbeddedResource Include="Presentation\LearnerAdvisorySummary.resx">
+      <DependentUpon>LearnerAdvisorySummary.cs</DependentUpon>
+    </EmbeddedResource>
+
+    <EmbeddedResource Include="Presentation\LearnerSearch.resx">
+      <DependentUpon>LearnerSearch.cs</DependentUpon>
+    </EmbeddedResource>
+
+    <EmbeddedResource Include="Presentation\SummaryReport.resx">
+      <DependentUpon>SummaryReport.cs</DependentUpon>
+    </EmbeddedResource>
+
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+
   </ItemGroup>
+
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+
   <ItemGroup>
     <Folder Include="Business\" />
     <Folder Include="Database\" />
   </ItemGroup>
+
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
