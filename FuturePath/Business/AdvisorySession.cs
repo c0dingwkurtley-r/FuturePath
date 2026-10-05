@@ -1,0 +1,69 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace FuturePath.Business
+{
+    public class AdvisorySession
+    {
+        private string email;
+        private string degree;
+        private string faculty;
+        private string advisoryOutcome;
+        private bool showFunding;
+        private string eligibility;
+        private string preferredProgramme;
+
+        #region Data Members
+        public string Email
+        {
+            get { return email; }
+            set { email = value; }
+        }
+        public string Degree
+        {
+            get { return degree; }
+            set { degree = value; }
+        }
+        public string Faculty
+        {
+            get { return faculty; }
+            set { faculty = value; }
+        }
+        public string AdvisoryOutcome
+        {
+            get { return advisoryOutcome; }
+            set { advisoryOutcome = value; }
+        }
+        public bool ShowFunding
+        {
+            get { return showFunding; }
+            set { showFunding = value; }
+        }
+        public string Eligibility
+        {
+            get { return eligibility; }
+            set { eligibility = value; }
+        }
+        public string PreferredProgramme
+        {
+            get { return preferredProgramme; }
+            set { preferredProgramme = value; }
+        }
+        #endregion
+
+        #region Methods
+        public void setShowFunding() 
+        {
+            showFunding = true;
+        }
+
+        public string getAdvisoryOutcome()
+        {
+            return advisoryOutcome;
+        }
+        #endregion
+    }
+}
