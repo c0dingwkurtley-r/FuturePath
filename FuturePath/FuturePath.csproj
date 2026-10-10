@@ -59,6 +59,12 @@
     <Compile Include="Database\LearnerResultDA.cs" />
     <Compile Include="Database\SubjectDA.cs" />
     <Compile Include="Database\UserAccountDA.cs" />
+    <Compile Include="Business\DegreeProgramme.cs" />
+    <Compile Include="Business\FundingOption.cs" />
+    <Compile Include="Business\InterestMapping.cs" />
+    <Compile Include="Business\ProgrammeReq.cs" />
+    <Compile Include="Database\ExportReportDA.cs" />
+    <Compile Include="Database\ProgrammeReqDA.cs" />
     <Compile Include="Presentation\AdminException.cs">
       <SubType>Form</SubType>
     </Compile>

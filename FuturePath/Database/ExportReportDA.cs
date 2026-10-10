@@ -10,15 +10,22 @@ namespace FuturePath.Database
 {
     public class ExportReportDA
     {
-        private SqlConnection conn;
+        private string connectionString = "";    
+        private SqlConnection connection;
         private DataSet dataset;
         private SqlDataAdapter adapter;
 
         public ExportReportDA()
         {
-            conn = new SqlConnection("");
+            connection = new SqlConnection(connectionString);
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }
+        public void SubmitReport(int sesId)
+        {
+           //method to submit report to the database
+        }
+
+
     }
 }
