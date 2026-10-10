@@ -10,18 +10,28 @@ namespace FuturePath.Database
 {
     public class DegreeDA
     {
-        private SqlConnection connection;
+        private SqlConnection conn;
         private DataSet dataset;
         private SqlDataAdapter adapter;
 
         public DegreeDA()
         {
-            //DB connection
+            conn = new SqlConnection("");
+            dataset = new DataSet();
+            adapter = new SqlDataAdapter();
         }
 
-        public ProgrammeReq readProgrammeReq()
+        public List<InterestMapping> ProgrammeReq readDegreeInterestMap()
         {
+            string sql = "SELECT * FROM DegreeInterestMap";
 
         }
+
+        public List<Programme> readDegreeProgramme()
+        {
+            string sql = "SELECT * FROM ProgrammeReq";
+        }
+
+
     }
 }

@@ -15,6 +15,8 @@ namespace FuturePath.Business
         private bool showFunding;
         private string eligibility;
         private string preferredProgramme;
+        private string sessionDate;
+
 
         #region Data Members
         public string Email
@@ -51,6 +53,12 @@ namespace FuturePath.Business
         {
             get { return preferredProgramme; }
             set { preferredProgramme = value; }
+        }
+
+        public string SessionDate
+        {
+            get { return sessionDate; }
+            set { sessionDate = value; }
         }
         #endregion
 

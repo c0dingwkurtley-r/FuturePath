@@ -10,22 +10,37 @@ namespace FuturePath.Database
 {
     public class InterestDA
     {
-        private SqlConnection connection;
+        private SqlConnection conn;
         private DataSet dataset;
         private SqlDataAdapter adapter;
 
         public InterestDA()
         {
-            connection = new SqlConnection("");
+            conn = new SqlConnection("");
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }
 
         public LinkedList<string> readInterestQuestion()
         {
-            // Return an empty list to satisfy the method's return type.
-            // Replace with real implementation when available.
-            return new LinkedList<string>();
+            string sql = "SELECT QuestionNumber,InterestCatName, Question FROM InterestQuestion";
+
+            using (SqlCommand command = new SqlCommand(sql, conn))
+            {
+                conn.Open();
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    questions.AddFirst("Question Number: \tInterest Category Name: \tQuestion");
+                    LinkedList<string> questions = new LinkedList<string>();
+                    while (reader.Read())
+                    {
+                        string questionDetails = $"{reader["QuestionNumber"]},\t {reader["InterestCatName"]},\n {reader["Question"]}";
+                        questions.AddLast(questionDetails);
+                    }
+                    conn.Close();
+                    return questions;
+                }
+            }
         }
 
     }

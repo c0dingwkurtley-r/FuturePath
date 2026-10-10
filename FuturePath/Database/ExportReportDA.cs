@@ -10,13 +10,13 @@ namespace FuturePath.Database
 {
     public class ExportReportDA
     {
-        private SqlConnection connection;
+        private SqlConnection conn;
         private DataSet dataset;
         private SqlDataAdapter adapter;
 
         public ExportReportDA()
         {
-            connection = new SqlConnection("");
+            conn = new SqlConnection("");
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }

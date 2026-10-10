@@ -10,22 +10,38 @@ namespace FuturePath.Database
 {
     public class SubjectDA
     {
-        private SqlConnection connection;
+        private SqlConnection conn;
         private DataSet dataset;
         private SqlDataAdapter adapter;
 
         public SubjectDA()
         {
-            connection = new SqlConnection("");
+            conn = new SqlConnection("");
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }
 
         public LinkedList<string> readSubjects()
         {
-            // Return an empty list to satisfy the method's return type.
-            // Replace with real implementation when available.
-            return new LinkedList<string>();
+            LinkedList<string> subjects = new LinkedList<string>();
+            string sql = "SELECT SubjectID, SubjectName FROM Subjects ORDER BY SubjectName";
+            
+            using (SqlCommand command = new SqlCommand(sql, conn))
+            {
+                conn.Open();
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    subjects.AddFirst("Subject ID: \tSubject Name");
+                    while (reader.Read())
+                    {
+                        string subjectDetails = $"{reader["SubjectID"]}:\t {reader["SubjectName"]}";
+                        subjects.AddLast(subjectDetails);
+                    }
+                }
+                conn.Close();
+            }
+
+            return subjects;
         }
     }
 }
