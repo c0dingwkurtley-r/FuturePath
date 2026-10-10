@@ -52,6 +52,8 @@
     <Compile Include="Business\FundingOption.cs" />
     <Compile Include="Business\InterestMapping.cs" />
     <Compile Include="Business\ProgrammeReq.cs" />
+    <Compile Include="Database\ExportReportDA.cs" />
+    <Compile Include="Database\ProgrammeReqDA.cs" />
     <Compile Include="Presentation\AdminException.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -202,8 +204,6 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Database\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

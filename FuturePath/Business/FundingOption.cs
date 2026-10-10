@@ -95,19 +95,9 @@ namespace FuturePath.Business
             set { linkedFaculties = value; }
         }
 
-        public void AddLinkedFaculty(string faculty)
-        {
-            linkedFaculties.Add(faculty);
-        }
-
         public void AddLinkedProgramme(DegreeProgramme degree)
         {
             linkedProgrammes.Add(degree);
-        }
-        //funding type
-        public static bool IsValidType(string type)
-        {
-            return type == "Scholarship" || type == "Bursary" ;
         }
 
         public string GetClosingDateText()
@@ -115,7 +105,7 @@ namespace FuturePath.Business
             return closingDate.ToString("dd/MM/yyyy");
         }
 
-        // only show funding that is active and not closed yet
+       
         public bool IsAvailable()
         {
             if (activeStatus == true && closingDate >= DateTime.Today)
@@ -125,82 +115,20 @@ namespace FuturePath.Business
             return false;
         }
 
-        // is this funding linked to the learner's faculty or degree?
-        public bool IsLinkedTo(string faculty, string degreeName)
-        {
-            foreach (string f in linkedFaculties)
-            {
-                if (f.ToLower() == faculty.ToLower())
-                {
-                    return true;
-                }
-            }
-
-            foreach (DegreeProgramme d in linkedProgrammes)
-            {
-                if (d.DegreeName.ToLower() == degreeName.ToLower())
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        // returns a string with ALL the details of the funding option
         public string GetDetails()
         {
-            string details = "";
+            string sLine;
+            sLine = "Funding name: " + fundingName + "\n" +
+                    "Funding type: " + fundingType + "\n" +
+                    "Eligibility: " + eligibility + "\n" +
+                    "Required documents: " + requiredDocuments + "\n" +
+                    "Closing date: " + GetClosingDateText() + "\n" +
+                    "Contact: " + contactInfo + "\n" +
+                    "Note: This is sample information and must be verified.";
 
-            details += "Funding name: " + fundingName + "\n";
-            details += "Funding type: " + fundingType + "\n";
-
-            details += "Linked faculties: ";
-            if (linkedFaculties.Count == 0)
-            {
-                details += "None";
-            }
-            else
-            {
-                details += string.Join(", ", linkedFaculties);
-            }
-            details += "\n";
-
-            details += "Linked degrees: ";
-            if (linkedProgrammes.Count == 0)
-            {
-                details += "None";
-            }
-            else
-            {
-                for (int i = 0; i < linkedProgrammes.Count; i++)
-                {
-                    details += linkedProgrammes[i].DegreeName;
-                    if (i < linkedProgrammes.Count - 1)
-                    {
-                        details += ", ";
-                    }
-                }
-            }
-            details += "\n";
-
-            details += "Eligibility: " + eligibility + "\n";
-            details += "Required documents: " + requiredDocuments + "\n";
-            details += "Closing date: " + GetClosingDateText() + "\n";
-            details += "Contact/Application info: " + contactInfo + "\n";
-
-            if (activeStatus)
-            {
-                details += "Status: Active\n";
-            }
-            else
-            {
-                details += "Status: Inactive\n";
-            }
-
-            details += "Note: This is sample information and must be verified.";
-
-            return details;
+            return sLine;
         }
+
 
         public override string ToString()
         {

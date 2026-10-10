@@ -28,21 +28,6 @@ namespace FuturePath.Business
             get { return interestCatName; }
             set { interestCatName = value; }
         }
-
-        // checks if this mapping is for a certain category
-        public bool IsForCategory(string category)
-        {
-            if (interestCatName == null || category == null)
-            {
-                return false;
-            }
-            return interestCatName.ToLower() == category.ToLower();
-        }
-
-        public override string ToString()
-        {
-            return "Degree " + degreeId + " - " + interestCatName;
-        }
     }
 
 }
