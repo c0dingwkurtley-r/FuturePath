@@ -48,6 +48,17 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Business\AdvisorySession.cs" />
+    <Compile Include="Database\AdvisorySessionDA.cs" />
+    <Compile Include="Database\DegreeDA.cs" />
+    <Compile Include="Database\ExportReportDA.cs" />
+    <Compile Include="Database\FacultyDA.cs" />
+    <Compile Include="Database\FundingDA.cs" />
+    <Compile Include="Database\InterestDA.cs" />
+    <Compile Include="Database\LearnerInterestResponeDA.cs" />
+    <Compile Include="Database\LearnerResultDA.cs" />
+    <Compile Include="Database\SubjectDA.cs" />
+    <Compile Include="Database\UserAccountDA.cs" />
     <Compile Include="Business\DegreeProgramme.cs" />
     <Compile Include="Business\FundingOption.cs" />
     <Compile Include="Business\InterestMapping.cs" />
