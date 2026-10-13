@@ -52,26 +52,28 @@ namespace FuturePath.Business
 
         private int calcOverallScore()
         {
-            return 0;
+            int subjectScore = calcSubjectScore();
+            int markScore = calcMarkScore();
+            int interestScore = calcInterestScore();
+            int overall = subjectScore + markScore + interestScore;
+            return overall;
         }
 
         private int calcSubjectScore()
         {
-            return 0;
+            List<string> gaps = calcSubjectGap();
+            return 10 - gaps.Count;
         }
 
         private int calcMarkScore()
         {
-            return 0;
+            List<string> gaps = calcMarkGap();
+            return 10 - gaps.Count;
         }
 
         private int calcInterestScore()
         {
-            return 0;
-        }
 
-        private int calcFacultyScore()
-        {
             return 0;
         }
 
@@ -79,12 +81,35 @@ namespace FuturePath.Business
         {
             List<string> gaps = new List<string>();
 
+            //get all learner subjects
+            List<string> learnerSubjects = new List<string>();
+
+            //get all required subjects for preferred degree
+            List<string> requiredSubjects = new List<string>();
+
+            foreach (string subject in requiredSubjects)
+            {
+                if (!learnerSubjects.Contains(subject))
+                {
+                    gaps.Add(subject);
+                }
+            }
+
             return gaps;
         }
 
         private List<string> calcMarkGap()
         {
             List<string> gaps = new List<string>();
+
+            
+            //get all learner marks
+            List<LearnerResult> learnerMarks = new List<LearnerResult>();
+
+            //get all required marks for preferred degree
+            List<ProgrammeReq> requiredMarks = new List<ProgrammeReq>();
+
+            //logic for finding mark gaps
 
             return gaps;
         }
