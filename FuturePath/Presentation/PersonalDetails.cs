@@ -67,5 +67,15 @@ namespace FuturePath.Presentation
         {
 
         }
+
+        private void rdoGr12_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblReqPassword_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
