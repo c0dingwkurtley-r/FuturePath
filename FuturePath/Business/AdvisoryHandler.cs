@@ -17,6 +17,9 @@ namespace FuturePath.Business
         private LearnerResultDA learnerResultDA;
         private LearnerInterestResponseDA learnerInterestResponseDA;
         private string _email;
+        private List<LearnerResult> _learnerResults;
+        private List<LearnerInterestResponse> _learnerInterestResponses;
+        private List<InterestQuestion> _interestQuestions;
         #endregion
 
         #region Constructor
@@ -28,6 +31,10 @@ namespace FuturePath.Business
             learnerInterestResponseDA = new LearnerInterestResponseDA();
             _interestMapping = interestMapping;
             _email = email;
+
+            _learnerResults = learnerResultDA.getAllResults(email);
+            _learnerInterestResponses = learnerInterestResponseDA.getLearnerInterestResponses(email);
+            _interestQuestions = learnerInterestResponseDA.getInterestQuestions();
         }
         #endregion
 
@@ -50,30 +57,35 @@ namespace FuturePath.Business
 
         #region Calculation Methods
 
-        private int calcOverallScore()
+        private double calcOverallScore()
         {
             int subjectScore = calcSubjectScore();
             int markScore = calcMarkScore();
             int interestScore = calcInterestScore();
             int overall = subjectScore + markScore + interestScore;
+            //softmax total probability
             return overall;
         }
 
-        private int calcSubjectScore()
+        private double calcSubjectScore()
         {
             List<string> gaps = calcSubjectGap();
+            //matching / required total
+
+
             return 10 - gaps.Count;
         }
 
-        private int calcMarkScore()
+        private double calcMarkScore()
         {
             List<string> gaps = calcMarkGap();
+            //matching / required total
             return 10 - gaps.Count;
         }
 
-        private int calcInterestScore()
+        private double calcInterestScore()
         {
-
+            //matching / required total
             return 0;
         }
 
@@ -121,7 +133,7 @@ namespace FuturePath.Business
         public string determineEligibilty()
         {
             string eligibility = "";
-
+            //if any gaps, not eligible, else is
             return eligibility;
         }
 
