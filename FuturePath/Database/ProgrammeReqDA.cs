@@ -26,13 +26,34 @@ namespace FuturePath.Database
 
         public void AddProgrammeReq(ProgrammeReq req)
         {
-            // insert programme requirement           
+            // insert programme requirement
         }
 
 
         public void DeleteProgrammeReq(int degreeId, string subjectName)
         {
-            //delete programe requirement 
+            //delete programe requirement
+            
+        }
+        public List<ProgrammeReq> GetProgrammeReqs(int degreeId)
+        {
+            List<ProgrammeReq> programmeReqs = new List<ProgrammeReq>();
+            string sql = "SELECT DegreeID, SubjectName, MinGrade FROM ProgrammeRequirements WHERE DegreeID = @DegreeID";
+            using (SqlCommand cmd = new SqlCommand(sql, connection))
+            {
+                cmd.Parameters.AddWithValue("@DegreeID", degreeId);
+                connection.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        ProgrammeReq req = new ProgrammeReq(DegreeID = reader.GetInt32(0),SubjectName = reader.GetString(1), MinGrade = reader.GetString(2));
+                        programmeReqs.Add(req);
+                    }
+                }
+                connection.Close();
+            }
+            return programmeReqs;
         }
     }
 }
