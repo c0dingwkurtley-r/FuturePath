@@ -49,6 +49,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Business\AdvisorySession.cs" />
+    <Compile Include="Business\ReportHandler.cs" />
     <Compile Include="Database\AdvisorySessionDA.cs" />
     <Compile Include="Database\DegreeDA.cs" />
     <Compile Include="Database\ExportReportDA.cs" />

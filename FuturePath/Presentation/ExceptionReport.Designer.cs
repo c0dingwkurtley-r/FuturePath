@@ -82,6 +82,7 @@
             this.btnExceptionReportLogOut.TabIndex = 2;
             this.btnExceptionReportLogOut.Text = "Log Out";
             this.btnExceptionReportLogOut.UseVisualStyleBackColor = true;
+            this.btnExceptionReportLogOut.Click += new System.EventHandler(this.btnExceptionReportLogOut_Click);
             // 
             // rtbExceptionReport
             // 
@@ -131,6 +132,7 @@
             this.btnApplyFilter.TabIndex = 9;
             this.btnApplyFilter.Text = "Apply filter";
             this.btnApplyFilter.UseVisualStyleBackColor = true;
+            this.btnApplyFilter.Click += new System.EventHandler(this.btnApplyFilter_Click);
             // 
             // btnClearFilter
             // 
@@ -141,6 +143,7 @@
             this.btnClearFilter.TabIndex = 10;
             this.btnClearFilter.Text = "Clear filter";
             this.btnClearFilter.UseVisualStyleBackColor = true;
+            this.btnClearFilter.Click += new System.EventHandler(this.btnClearFilter_Click);
             // 
             // AdvisorExceptionReport
             // 
@@ -158,6 +161,7 @@
             this.Controls.Add(this.menuStrip1);
             this.Name = "AdvisorExceptionReport";
             this.Text = "AdvisorExceptionReport";
+            this.Load += new System.EventHandler(this.AdvisorExceptionReport_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             this.ResumeLayout(false);

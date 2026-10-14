@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FuturePath.Business;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +13,49 @@ namespace FuturePath.Presentation
 {
     public partial class AdvisorExceptionReport : Form
     {
+        private ReportHandler reportHandler = new ReportHandler();
         public AdvisorExceptionReport()
         {
             InitializeComponent();
+        }
+
+        private void btnExceptionReportLogOut_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void LoadReport(string eligibility)
+        {
+                string reportText = reportHandler.generateExceptionReport(eligibility);
+                rtbExceptionReport.Text = reportText;
+        }
+
+        private void btnClearFilter_Click(object sender, EventArgs e)
+        {
+            cmbGrade.SelectedIndex = -1;
+            cmbEligibility.SelectedIndex = -1;
+            LoadReport( "");
+        }
+
+
+
+        private void AdvisorExceptionReport_Load(object sender, EventArgs e)
+        {
+            cmbGrade.Items.Clear();
+            cmbGrade.Items.Add("Grade 11");
+            cmbGrade.Items.Add("Grade 12");
+            cmbEligibility.Items.Clear();
+            cmbEligibility.Items.Add("Not Currently Eligible");
+            cmbEligibility.Items.Add("More Information Needed");
+            LoadReport("");
+        }
+
+        private void btnApplyFilter_Click(object sender, EventArgs e)
+        {
+            string selectedGrade = cmbGrade.SelectedItem != null ? cmbGrade.SelectedItem.ToString() : "";
+            string selectedEligibility = cmbEligibility.SelectedItem != null ? cmbEligibility.SelectedItem.ToString() : "";
+
+            LoadReport( selectedEligibility);
         }
     }
 }

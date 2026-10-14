@@ -49,26 +49,26 @@
             this.learnerSearchToolStripMenuItem});
             this.menuStrip2.Location = new System.Drawing.Point(0, 0);
             this.menuStrip2.Name = "menuStrip2";
-            this.menuStrip2.Size = new System.Drawing.Size(1271, 28);
+            this.menuStrip2.Size = new System.Drawing.Size(1271, 30);
             this.menuStrip2.TabIndex = 2;
             this.menuStrip2.Text = "menuStripCA";
             // 
             // summaryReportToolStripMenuItem
             // 
             this.summaryReportToolStripMenuItem.Name = "summaryReportToolStripMenuItem";
-            this.summaryReportToolStripMenuItem.Size = new System.Drawing.Size(134, 24);
+            this.summaryReportToolStripMenuItem.Size = new System.Drawing.Size(134, 26);
             this.summaryReportToolStripMenuItem.Text = "Summary Report";
             // 
             // exceptionReportToolStripMenuItem
             // 
             this.exceptionReportToolStripMenuItem.Name = "exceptionReportToolStripMenuItem";
-            this.exceptionReportToolStripMenuItem.Size = new System.Drawing.Size(137, 24);
+            this.exceptionReportToolStripMenuItem.Size = new System.Drawing.Size(137, 26);
             this.exceptionReportToolStripMenuItem.Text = "Exception Report";
             // 
             // learnerSearchToolStripMenuItem
             // 
             this.learnerSearchToolStripMenuItem.Name = "learnerSearchToolStripMenuItem";
-            this.learnerSearchToolStripMenuItem.Size = new System.Drawing.Size(116, 24);
+            this.learnerSearchToolStripMenuItem.Size = new System.Drawing.Size(116, 26);
             this.learnerSearchToolStripMenuItem.Text = "LearnerSearch";
             // 
             // rtbLearnerSearch
@@ -78,6 +78,7 @@
             this.rtbLearnerSearch.Size = new System.Drawing.Size(807, 401);
             this.rtbLearnerSearch.TabIndex = 5;
             this.rtbLearnerSearch.Text = "";
+            this.rtbLearnerSearch.TextChanged += new System.EventHandler(this.rtbLearnerSearch_TextChanged);
             // 
             // lblLearnerSearch
             // 
@@ -109,6 +110,7 @@
             this.btnSearch.TabIndex = 8;
             this.btnSearch.Text = "Search";
             this.btnSearch.UseVisualStyleBackColor = true;
+            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
             // 
             // txtLearnerEmail
             // 
@@ -116,6 +118,7 @@
             this.txtLearnerEmail.Name = "txtLearnerEmail";
             this.txtLearnerEmail.Size = new System.Drawing.Size(271, 22);
             this.txtLearnerEmail.TabIndex = 9;
+            this.txtLearnerEmail.TextChanged += new System.EventHandler(this.txtLearnerEmail_TextChanged);
             // 
             // CALearnerSearch
             // 
