@@ -71,6 +71,7 @@
     <Compile Include="Business\LearnerResult.cs" />
     <Compile Include="Business\SystemAdmin.cs" />
     <Compile Include="Business\User.cs" />
+    <Compile Include="Business\ReportHandler.cs" />
     <Compile Include="Database\AdvisorySessionDA.cs" />
     <Compile Include="Database\DegreeDA.cs" />
     <Compile Include="Database\ExportReportDA.cs" />
