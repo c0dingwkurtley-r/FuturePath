@@ -93,24 +93,46 @@ namespace FuturePath.Database
 
         public List<string> GetDegrees(string faculty)
         {
-            string sql = @"SELECT DegreeName from DegreeProgramme WHERE Faculty = @Faculty";
+            string sql;
+            List<string> degrees = new List<string>();
 
-            List<string > degrees = new List<string>();
+            if (faculty.Equals("All"))
+            {
+                sql = @"SELECT DegreeName FROM DegreeProgramme";
+            }
+            else
+            {
+                sql = @"SELECT DegreeName FROM DegreeProgramme WHERE Faculty = @Faculty";
+            }
+
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@Faculty", faculty);
-                using (SqlDataReader reader = cmd.ExecuteReader())
+                if (faculty != "All")
                 {
-                    while (reader.Read())
+                    cmd.Parameters.AddWithValue("@Faculty", faculty);
+                }
+                conn.Open();
+
+                try
+                {
+                    using (SqlDataReader reader = cmd.ExecuteReader())
                     {
-                        string degreeName = reader["DegreeName"].ToString();
-                        degrees.Add(degreeName);
+                        while (reader.Read())
+                        {
+                            string degreeName = reader["DegreeName"].ToString();
+                            degrees.Add(degreeName);
+                        }
                     }
                 }
+                finally
+                {
+                    conn.Close();
 
+                }
             }
             return degrees;
         }
+
         public List<ProgrammeReq> GetProgrammeReqs(string degreeName)
         {
             int degreeID = GetDegreeID(degreeName);
