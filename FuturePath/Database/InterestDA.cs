@@ -24,7 +24,7 @@ namespace FuturePath.Database
 
         public List<string> ReadInterestQuestions()
         {
-            string sql = "SELECT Question FROM InterestQuestion";
+            string sql = "SELECT Question FROM InterestQuestion ORDER BY QuestionNum";
             List<string> questions = new List<string>();
 
             using (SqlCommand command = new SqlCommand(sql, conn))
