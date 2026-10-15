@@ -19,7 +19,7 @@ namespace FuturePath.Business
 
         #region Properties
 
-        public int Question
+        public int QuestionNum
         {
             get { return _questionNum; }
             set { _questionNum = value; }

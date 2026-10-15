@@ -63,6 +63,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Business\AdvisoryHandler.cs" />
     <Compile Include="Business\AdvisorySession.cs" />
     <Compile Include="Business\CareerAdvisor.cs" />
     <Compile Include="Business\InterestQuestion.cs" />
@@ -323,9 +324,6 @@
       <DependentUpon>FuturePathDB.mdf</DependentUpon>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="obj\Debug\FuturePath.csproj.FileListAbsolute.txt" />
-    <Content Include="obj\Debug\FuturePath.exe" />
-    <Content Include="obj\Debug\FuturePath.pdb" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
@@ -338,9 +336,6 @@
       <ProductName>.NET Framework 3.5 SP1</ProductName>
       <Install>false</Install>
     </BootstrapperPackage>
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="obj\Debug\TempPE\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

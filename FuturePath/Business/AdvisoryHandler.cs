@@ -1,0 +1,251 @@
+﻿using FuturePath.Database;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace FuturePath.Business
+{
+    internal class AdvisoryHandler
+    {
+        #region Variables
+        private AdvisorySessionDA advisorySessionDA;
+        private ProgrammeReqDA programmeReqDA;
+        private LearnerResultDA learnerResultDA;
+        private LearnerInterestResponseDA learnerInterestResponseDA;
+        private DegreeDA degreeDA;
+        private FundingDA fundingDA;
+        private AdvisorySession _advisorySession;
+        private string _email;
+        private List<LearnerResult> _learnerResults;
+        private List<InterestMapping> _interestMappings;
+        private List<LearnerInterestResponse> _learnerInterestResponses;
+        private List<InterestQuestion> _interestQuestions;
+        private List<ProgrammeReq> _programmeReqs;
+        #endregion
+
+        #region Constructor
+        public AdvisoryHandler(AdvisorySession advisorySession)
+        {
+            _advisorySession = advisorySession;
+            advisorySessionDA = new AdvisorySessionDA();
+            programmeReqDA = new ProgrammeReqDA();
+            learnerResultDA = new LearnerResultDA();
+            learnerInterestResponseDA = new LearnerInterestResponseDA();
+            _email = advisorySession.Email;
+
+            _learnerResults = learnerResultDA.getAllResults(email);
+            _learnerInterestResponses = learnerInterestResponseDA.getLearnerInterestResponses(email);
+            _interestQuestions = learnerInterestResponseDA.getInterestQuestions();
+            _interestMappings = degreeDA.GetInterestMaps(advisorySession.Degree); 
+            _programmeReqs = programmeReqDA.GetProgrammeReqs(advisorySession.Degree);         }
+        #endregion
+
+        #region Output Methods
+        public string generateAdvisoryOutcome()
+        {
+            string outcome = "";
+
+            return outcome;
+        }
+
+        public string generateAdvisorySummary()
+        {
+            string summary = "";
+
+            return summary;
+        }
+
+        #endregion
+
+        #region Calculation Methods
+
+        private double calcOverallScore()
+        {
+            int subjectScore = calcSubjectScore();
+            int markScore = calcMarkScore();
+            int interestScore = calcInterestScore();
+
+            //use sum normalisation for overall probability
+            double overall = subjectScore + markScore + interestScore;
+            int normConstant = _programmeReqs.Count + _programmeReqs.Count + _interestMappings.Count;
+
+            overall = overall / normConstant;
+
+            return overall;
+        }
+
+        private double calcSubjectScore()
+        {
+            List<string> gaps = calcSubjectGap();
+
+            int accepted = _programmeReqs.Count - gaps.Count;
+            double score = accepted / (_programmeReqs.Count * 1.0);
+
+            return score;
+        }
+
+        private double calcMarkScore()
+        {
+            List<string> gaps = calcMarkGap();
+
+            //matching / required total
+            int accepted = _programmeReqs.Count - gaps.Count;
+            double score = accepted / (_programmeReqs.Count * 1.0);
+
+            return score;
+        }
+
+        private double calcInterestScore()
+        {
+            List<string> gaps = calcInterestGap();
+
+            //matching / required total
+            int accepted = _interestMappings.Count - gaps.Count;
+            double score = accepted / (_interestMappings.Count * 1.0);
+
+            return 0;
+        }
+        #endregion
+
+        #region Helper Methods
+        private List<string> calcSubjectGap()
+        {
+            List<string> gaps = new List<string>();
+
+            foreach (ProgrammeReq p in _programmeReqs)
+            {
+                bool match = false;
+                int i = 0;
+                while ((!match) && i < _learnerResults.Count)
+                {
+                    if (_learnerResults[i].Subject == p.SubjectName)
+                    {
+                        match = true;
+                    }
+                    i++;
+                }
+
+                if (!match)
+                {
+                    gaps.Add(p.SubjectName);
+                }
+            }
+
+            return gaps;
+        }
+
+        private List<string> calcMarkGap()
+        {
+            List<string> gaps = new List<string>();
+
+            foreach (ProgrammeReq p in _programmeReqs)
+            {
+                bool accept = false;
+                bool found = false;
+                int i = 0;
+                while ((!found) && i < _learnerResults.Count)
+                {
+                    if (_learnerResults[i].Subject == p.SubjectName)
+                    {
+                        accept = _learnerResults[i].Mark >= p.Mark;
+                        found = true;
+                    }
+                    i++;
+                }
+
+                if ((!found) || (!accept))
+                {
+                    gaps.Add(p.SubjectName);
+                }
+            }
+
+            return gaps;
+        }
+
+        private List<string> getLearnerInterestCats()
+        {
+            List<string> interests = new List<string>();
+
+            foreach (InterestQuestion q in _interestQuestions)
+            {
+                int i = 0;
+                bool found = false;
+                bool add = false;
+
+                while ((!found) && i < _learnerInterestResponses.Count)
+                {
+                    if (_learnerInterestResponses[i].QuestionNum == q.QuestionNum)
+                    {
+                        found = true;
+                        add = (_learnerInterestResponses[i].Response == 1);
+
+                        //if learner said true to this question, they have this interest so add to interests
+                        if (add)
+                        {
+                            interests.Add(q.Interest);
+                        }
+                    }
+                    i++;
+                }
+            }
+
+            return interests;
+        }
+
+        private List<string> calcInterestGap()
+        {
+            List<string> gaps = new List<string>();
+
+            List<string> learnerInterests = getLearnerInterestCats();
+
+            foreach (InterestMapping m in _interestMappings)
+            {
+                bool match = false;
+                int i = 0;
+                while ((!match) && i < learnerInterests.Count)
+                {
+                    if (learnerInterests[i] == m.InterestCatName)
+                    {
+                        match = true;
+                    }
+                    i++;
+                }
+
+                if (!match)
+                {
+                    gaps.Add(m.InterestCatName);
+                }
+            }
+
+            return gaps;
+        }
+
+        #endregion
+
+        #region Additional Methods
+
+        public bool determineEligibilty()
+        {
+            //if any gaps, not eligible, else is eligible
+            List<string> missingSubjects = calcSubjectGap();
+            List<string> insufficientMarks = calcMarkGap();
+
+            return (missingSubjects.Count == 0 && insufficientMarks.Count == 0);
+        }
+
+        public List<string> getFundingOptions()
+        {
+            List<string> options = new List<string>();
+
+            fundingDA.ReadFundingOption(_advisorySession.Faculty, degreeDA.GetDegreeID(_advisorySession.Degree));
+
+            return options;
+        }
+
+        #endregion
+    }
+}
