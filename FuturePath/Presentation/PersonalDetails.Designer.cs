@@ -32,14 +32,13 @@
             this.pnlPersonalDetails = new System.Windows.Forms.Panel();
             this.lblReqGrade = new System.Windows.Forms.Label();
             this.lblSchoolError = new System.Windows.Forms.Label();
-            this.lblProvinceError = new System.Windows.Forms.Label();
             this.lblGradeError = new System.Windows.Forms.Label();
             this.lblEmailError = new System.Windows.Forms.Label();
             this.lblSNameError = new System.Windows.Forms.Label();
             this.lblFNameError = new System.Windows.Forms.Label();
             this.grpGrades = new System.Windows.Forms.GroupBox();
-            this.rdoGr12 = new System.Windows.Forms.RadioButton();
-            this.rdoGr11 = new System.Windows.Forms.RadioButton();
+            this.rbGr12 = new System.Windows.Forms.RadioButton();
+            this.rbGr11 = new System.Windows.Forms.RadioButton();
             this.cmbProvince = new System.Windows.Forms.ComboBox();
             this.lblReqEmail = new System.Windows.Forms.Label();
             this.lblReqSName = new System.Windows.Forms.Label();
@@ -64,6 +63,7 @@
             this.lblReqPasswordConfirmation = new System.Windows.Forms.Label();
             this.lblPasswordError = new System.Windows.Forms.Label();
             this.lblPasswordConfirmationError = new System.Windows.Forms.Label();
+            this.lblSubmitConfirmation = new System.Windows.Forms.Label();
             this.pnlPersonalDetails.SuspendLayout();
             this.grpGrades.SuspendLayout();
             this.SuspendLayout();
@@ -95,7 +95,6 @@
             this.pnlPersonalDetails.Controls.Add(this.lblPassword);
             this.pnlPersonalDetails.Controls.Add(this.lblReqGrade);
             this.pnlPersonalDetails.Controls.Add(this.lblSchoolError);
-            this.pnlPersonalDetails.Controls.Add(this.lblProvinceError);
             this.pnlPersonalDetails.Controls.Add(this.lblGradeError);
             this.pnlPersonalDetails.Controls.Add(this.lblEmailError);
             this.pnlPersonalDetails.Controls.Add(this.lblSNameError);
@@ -145,15 +144,6 @@
             this.lblSchoolError.Size = new System.Drawing.Size(0, 25);
             this.lblSchoolError.TabIndex = 23;
             // 
-            // lblProvinceError
-            // 
-            this.lblProvinceError.AutoSize = true;
-            this.lblProvinceError.ForeColor = System.Drawing.Color.Red;
-            this.lblProvinceError.Location = new System.Drawing.Point(680, 334);
-            this.lblProvinceError.Name = "lblProvinceError";
-            this.lblProvinceError.Size = new System.Drawing.Size(0, 25);
-            this.lblProvinceError.TabIndex = 22;
-            // 
             // lblGradeError
             // 
             this.lblGradeError.AutoSize = true;
@@ -193,8 +183,8 @@
             // 
             // grpGrades
             // 
-            this.grpGrades.Controls.Add(this.rdoGr12);
-            this.grpGrades.Controls.Add(this.rdoGr11);
+            this.grpGrades.Controls.Add(this.rbGr12);
+            this.grpGrades.Controls.Add(this.rbGr11);
             this.grpGrades.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grpGrades.ForeColor = System.Drawing.Color.White;
             this.grpGrades.Location = new System.Drawing.Point(321, 180);
@@ -204,31 +194,31 @@
             this.grpGrades.TabStop = false;
             this.grpGrades.Text = "Select grade";
             // 
-            // rdoGr12
+            // rbGr12
             // 
-            this.rdoGr12.AutoSize = true;
-            this.rdoGr12.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rdoGr12.Location = new System.Drawing.Point(200, 24);
-            this.rdoGr12.Name = "rdoGr12";
-            this.rdoGr12.Size = new System.Drawing.Size(114, 29);
-            this.rdoGr12.TabIndex = 16;
-            this.rdoGr12.TabStop = true;
-            this.rdoGr12.Text = "Grade 12";
-            this.rdoGr12.UseVisualStyleBackColor = true;
-            this.rdoGr12.CheckedChanged += new System.EventHandler(this.rdoGr12_CheckedChanged);
+            this.rbGr12.AutoSize = true;
+            this.rbGr12.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbGr12.Location = new System.Drawing.Point(200, 24);
+            this.rbGr12.Name = "rbGr12";
+            this.rbGr12.Size = new System.Drawing.Size(114, 29);
+            this.rbGr12.TabIndex = 16;
+            this.rbGr12.TabStop = true;
+            this.rbGr12.Text = "Grade 12";
+            this.rbGr12.UseVisualStyleBackColor = true;
+            this.rbGr12.CheckedChanged += new System.EventHandler(this.rdoGr12_CheckedChanged);
             // 
-            // rdoGr11
+            // rbGr11
             // 
-            this.rdoGr11.AutoSize = true;
-            this.rdoGr11.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rdoGr11.Location = new System.Drawing.Point(31, 24);
-            this.rdoGr11.Name = "rdoGr11";
-            this.rdoGr11.Size = new System.Drawing.Size(114, 29);
-            this.rdoGr11.TabIndex = 15;
-            this.rdoGr11.TabStop = true;
-            this.rdoGr11.Text = "Grade 11";
-            this.rdoGr11.UseVisualStyleBackColor = true;
-            this.rdoGr11.CheckedChanged += new System.EventHandler(this.rbGr11_CheckedChanged);
+            this.rbGr11.AutoSize = true;
+            this.rbGr11.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rbGr11.Location = new System.Drawing.Point(31, 24);
+            this.rbGr11.Name = "rbGr11";
+            this.rbGr11.Size = new System.Drawing.Size(114, 29);
+            this.rbGr11.TabIndex = 15;
+            this.rbGr11.TabStop = true;
+            this.rbGr11.Text = "Grade 11";
+            this.rbGr11.UseVisualStyleBackColor = true;
+            this.rbGr11.CheckedChanged += new System.EventHandler(this.rbGr11_CheckedChanged);
             // 
             // cmbProvince
             // 
@@ -383,9 +373,11 @@
             this.btnSubmit.TabIndex = 6;
             this.btnSubmit.Text = "SUBMIT";
             this.btnSubmit.UseVisualStyleBackColor = true;
+            this.btnSubmit.Click += new System.EventHandler(this.btnSubmit_Click);
             // 
             // btnNext
             // 
+            this.btnNext.Enabled = false;
             this.btnNext.ForeColor = System.Drawing.Color.Black;
             this.btnNext.Location = new System.Drawing.Point(1139, 577);
             this.btnNext.Name = "btnNext";
@@ -408,6 +400,7 @@
             // 
             this.txtPassword.Location = new System.Drawing.Point(321, 396);
             this.txtPassword.Name = "txtPassword";
+            this.txtPassword.PasswordChar = '*';
             this.txtPassword.Size = new System.Drawing.Size(340, 30);
             this.txtPassword.TabIndex = 26;
             this.txtPassword.UseSystemPasswordChar = true;
@@ -425,6 +418,7 @@
             // 
             this.txtPasswordConfirmation.Location = new System.Drawing.Point(321, 461);
             this.txtPasswordConfirmation.Name = "txtPasswordConfirmation";
+            this.txtPasswordConfirmation.PasswordChar = '*';
             this.txtPasswordConfirmation.Size = new System.Drawing.Size(340, 30);
             this.txtPasswordConfirmation.TabIndex = 28;
             this.txtPasswordConfirmation.UseSystemPasswordChar = true;
@@ -474,12 +468,22 @@
             this.lblPasswordConfirmationError.Size = new System.Drawing.Size(0, 25);
             this.lblPasswordConfirmationError.TabIndex = 32;
             // 
+            // lblSubmitConfirmation
+            // 
+            this.lblSubmitConfirmation.AutoSize = true;
+            this.lblSubmitConfirmation.ForeColor = System.Drawing.Color.Chartreuse;
+            this.lblSubmitConfirmation.Location = new System.Drawing.Point(725, 584);
+            this.lblSubmitConfirmation.Name = "lblSubmitConfirmation";
+            this.lblSubmitConfirmation.Size = new System.Drawing.Size(0, 25);
+            this.lblSubmitConfirmation.TabIndex = 8;
+            // 
             // PersonalDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.MidnightBlue;
             this.ClientSize = new System.Drawing.Size(1271, 630);
+            this.Controls.Add(this.lblSubmitConfirmation);
             this.Controls.Add(this.btnNext);
             this.Controls.Add(this.btnSubmit);
             this.Controls.Add(this.pnlPersonalDetails);
@@ -489,6 +493,7 @@
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "PersonalDetails";
             this.Text = "PersonalDetails";
+            this.Load += new System.EventHandler(this.PersonalDetails_Load);
             this.pnlPersonalDetails.ResumeLayout(false);
             this.pnlPersonalDetails.PerformLayout();
             this.grpGrades.ResumeLayout(false);
@@ -518,12 +523,11 @@
         private System.Windows.Forms.Label lblReqSName;
         private System.Windows.Forms.Label lblReqFName;
         private System.Windows.Forms.ComboBox cmbProvince;
-        private System.Windows.Forms.RadioButton rdoGr12;
-        private System.Windows.Forms.RadioButton rdoGr11;
+        private System.Windows.Forms.RadioButton rbGr12;
+        private System.Windows.Forms.RadioButton rbGr11;
         private System.Windows.Forms.GroupBox grpGrades;
         private System.Windows.Forms.Label lblFNameError;
         private System.Windows.Forms.Label lblSchoolError;
-        private System.Windows.Forms.Label lblProvinceError;
         private System.Windows.Forms.Label lblGradeError;
         private System.Windows.Forms.Label lblEmailError;
         private System.Windows.Forms.Label lblSNameError;
@@ -536,5 +540,6 @@
         private System.Windows.Forms.Label lblReqPassword;
         private System.Windows.Forms.Label lblPasswordConfirmationError;
         private System.Windows.Forms.Label lblPasswordError;
+        private System.Windows.Forms.Label lblSubmitConfirmation;
     }
 }
