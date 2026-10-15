@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace FuturePath.Business
 {
-    internal class LearnerInterestResponse
+    public class LearnerInterestResponse
     {
         private int _questionNum;
 

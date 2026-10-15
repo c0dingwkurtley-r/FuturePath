@@ -5,6 +5,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using FuturePath.Business;
 
 namespace FuturePath.Database
 {
@@ -14,9 +15,11 @@ namespace FuturePath.Database
         private DataSet dataset;
         private SqlDataAdapter adapter;
 
+        private string connString = "";
+
         public LearnerResultDA()
         {
-            //DB connection
+            connectionn = new SqlConnection(connString);
         }
 
         public void submitLearnerResult(string email, string subject, int mark)
@@ -24,5 +27,13 @@ namespace FuturePath.Database
 
         }
 
+
+        public List<LearnerResult> getAllResults(string email)
+        {
+         
+        }
+
+
+        
     }
 }
