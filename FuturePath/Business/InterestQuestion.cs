@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace FuturePath.Business
 {
-    internal class InterestQuestion
+    public class InterestQuestion
     {
         #region Variables
         private string _question, _interest;

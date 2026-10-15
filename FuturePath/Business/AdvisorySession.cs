@@ -15,7 +15,7 @@ namespace FuturePath.Business
         private bool showFunding;
         private string eligibility;
         private string preferredProgramme;
-        private string sessionDate;
+        private DateTime sessionDate;
 
 
         #region Data Members
