@@ -40,5 +40,6 @@ namespace FuturePath.Business
             _question = question;
             _interest = interest;
         }
+        #endregion
     }
 }

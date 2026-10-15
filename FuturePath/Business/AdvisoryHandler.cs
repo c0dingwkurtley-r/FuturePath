@@ -35,11 +35,13 @@ namespace FuturePath.Business
             programmeReqDA = new ProgrammeReqDA();
             learnerResultDA = new LearnerResultDA();
             learnerInterestResponseDA = new LearnerInterestResponseDA();
+            degreeDA = new DegreeDA();
+            fundingDA = new FundingDA();
             _email = advisorySession.Email;
 
-            _learnerResults = learnerResultDA.getAllResults(email);
-            _learnerInterestResponses = learnerInterestResponseDA.getLearnerInterestResponses(email);
-            _interestQuestions = learnerInterestResponseDA.getInterestQuestions();
+            _learnerResults = learnerResultDA.getAllResults(_email);
+            _learnerInterestResponses = learnerInterestResponseDA.GetLearnerInterestResponse(_email);
+            _interestQuestions = learnerInterestResponseDA.GetInterestQuestions();
             _interestMappings = degreeDA.GetInterestMaps(advisorySession.Degree); 
             _programmeReqs = programmeReqDA.GetProgrammeReqs(advisorySession.Degree);         }
         #endregion
@@ -65,9 +67,9 @@ namespace FuturePath.Business
 
         private double calcOverallScore()
         {
-            int subjectScore = calcSubjectScore();
-            int markScore = calcMarkScore();
-            int interestScore = calcInterestScore();
+            double subjectScore = calcSubjectScore();
+            double markScore = calcMarkScore();
+            double interestScore = calcInterestScore();
 
             //use sum normalisation for overall probability
             double overall = subjectScore + markScore + interestScore;
