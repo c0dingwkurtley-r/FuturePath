@@ -17,37 +17,59 @@ namespace FuturePath.Database
 
         public DegreeDA()
         {
-            conn = new SqlConnection("");
+            conn = new SqlConnection("Data Source=(LocalDB)\\MSSQLLocalDB;Initial Catalog=FuturePathDB;Integrated Security=True");
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }
         public int GetDegreeID(string degreeName)
         {
-            string sql = @"SELECT DegreeID from Degrees WHERE DegreeName = @degreeName";
-            using(SqlCommand cmd = new SqlCommand(sql, conn))
+            string sql = @"SELECT DegPID from DegreeProgramme WHERE DegreeName = @DegreeName";
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                using(SqlDataReader reader = new SqlDataReader(cmd))
+                cmd.Parameters.AddWithValue("@DegreeName", degreeName);
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
                 {
-                    int = Convert.ToInt16(reader[DegreeID]);
-
+                    if (reader.Read())
+                    {
+                        int degreeID = Convert.ToInt16(reader["DegPID"]);
+                        return degreeID;
+                    }
                 }
+                conn.Close();
             }
+            throw new ArgumentException("Degree not found");
         }
 
         public List<InterestMapping> GetInterestMaps(string degreeName)
         {
+            int degreeID = GetDegreeID(degreeName);
+            string sql = @"SELECT InterestCatName FROM DegreeInterestMapping WHERE DegreeID = @DegreeID";
 
-            string sql = @"SELECT DegreeId, ";
+            List<InterestMapping> interestMaps = new List<InterestMapping>();
+
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@DegreeID", degreeID);
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        InterestMapping interestMap = new InterestMapping(degreeID, reader["InterestCatName"].ToString());
+                        interestMaps.Add(interestMap);
+                    }
+                }
+            }
+            return interestMaps;
         }
 
         public List<DegreeProgramme> ReadDegreeProgramme()
         {
             List<DegreeProgramme> programmes = new List<DegreeProgramme>();
 
-            string sql = @"SELECT DegreeId, DegreeName, Faculty, IsActive
-                   FROM DegreeProgramme";
+            string sql = @"SELECT DegreeId, DegreeName, Faculty FROM DegreeProgramme";
 
-           
+
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 conn.Open();
@@ -60,9 +82,7 @@ namespace FuturePath.Database
                         Convert.ToInt32(reader["DegreeId"]),
                         reader["DegreeName"].ToString(),
                         reader["Faculty"].ToString()
-                        );
-
-                        programme.IsActive = Convert.ToBoolean(reader["IsActive"]);
+                        );  
 
                         programmes.Add(programme);
                     }
@@ -73,12 +93,12 @@ namespace FuturePath.Database
 
         public List<string> GetDegrees(string faculty)
         {
-            string sql = @"SELECT DegreeName from Degrees WHERE Faculty = @faculty";
+            string sql = @"SELECT DegreeName from DegreeProgramme WHERE Faculty = @Faculty";
 
-            List<string
-                > degrees;
+            List<string > degrees = new List<string>();
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
+                cmd.Parameters.AddWithValue("@Faculty", faculty);
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
@@ -91,5 +111,25 @@ namespace FuturePath.Database
             }
             return degrees;
         }
+        public List<ProgrammeReq> GetProgrammeReqs(string degreeName)
+        {
+            int degreeID = GetDegreeID(degreeName);
+            string sql = @"SELECT SubjectName, MinMark FROM ProgrammeReq WHERE DegPID = @DegreeID";
+            List<ProgrammeReq> requirements = new List<ProgrammeReq>();
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    cmd.Parameters.AddWithValue("@DegreeID", degreeID);
+                    while (reader.Read())
+                    {
+                        ProgrammeReq requirement = new ProgrammeReq(degreeID ,reader["SubjectName"].ToString(), Convert.ToInt16(reader["MinMark"]));
+                        requirements.Add(requirement);
+                    }
+                }
+            }
+            return requirements;
+        }
+
     }
 }

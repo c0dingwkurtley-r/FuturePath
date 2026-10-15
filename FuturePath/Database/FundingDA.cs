@@ -6,6 +6,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using FuturePath.Business;
 
 namespace FuturePath.Database
 {
@@ -20,9 +21,10 @@ namespace FuturePath.Database
             //DB connection
         }
 
-        public FundingOption readFundingOption()
+        public List<FundingOption> ReadFundingOption(string faculty, int degreeId)
         {
 
         }
+
     }
 }
