@@ -27,6 +27,8 @@ namespace FuturePath.Business
 
         private DegreeDA degreeDA;
 
+        private InterestDA interestDA;
+
         #endregion
 
         #region properties
@@ -52,6 +54,7 @@ namespace FuturePath.Business
             facultyDA = new FacultyDA();
             degreeDA = new DegreeDA();
             advisoryDA = new AdvisorySessionDA();
+            interestDA = new InterestDA();
         }
 
         #endregion
@@ -65,7 +68,7 @@ namespace FuturePath.Business
 
         public List<string> GetQuestions()
         {
-            return learnerInterestResponseDA.ReadInterestQuestion();
+            return interestDA.ReadInterestQuestions();
         }
 
         public List<string> GetFaculties()
@@ -76,7 +79,7 @@ namespace FuturePath.Business
         public List<string> GetDegrees(string faculty)
         {
 
-            return degreeDA.readDegreeProgramme(faculty);
+            return degreeDA.GetDegrees(faculty);
 
         }
 
@@ -236,20 +239,23 @@ namespace FuturePath.Business
                 learnerRes.Add(new LearnerResult(subjects[i], marks[i]));
             }
 
-            bool success = learnerResultDA.SubmitAllLearnerResults(learner.Email, learnerRes);
+            bool success = learnerResultDA.SubmitLearnerResult(learner.Email, learnerRes);
 
             if (!success)
             {
                 errors["Database"] = "An error occurred while saving marks to the database.Please try again.";
             }
             else
+            {
                 foreach (LearnerResult lr in learnerRes)
                 {
                     learner.AddResult(lr);
+                }
+            }
 
                     return errors;
                 }
-        }
+        
 
         public Dictionary<string, string> CaptureInterestResponses(List<string> questions, int[] responses)
         {
@@ -272,10 +278,10 @@ namespace FuturePath.Business
 
             for (int i = 0; i < responses.Length; i++)
             {
-                learnerInterests.Add(new LearnerInterestResponse(learnerInterestResponseDA.getQuestionNumber(questions[i]), responses[i]));
+                learnerInterests.Add(new LearnerInterestResponse(interestDA.GetQuestionNumber(questions[i]), responses[i]));
             }
 
-            bool success = learnerInterestResponseDA.SubmitAllInterestResponses(learner.Email, learnerInterests);
+            bool success = learnerInterestResponseDA.SubmitInterestResponse(learner.Email, learnerInterests);
 
             if (!success)
             {
@@ -325,7 +331,7 @@ namespace FuturePath.Business
             session.PreferredProgramme = preferedDegree;
             session.PreferredFaculty = preferedFaculty;
 
-            advisoryDA.saveSession(learner.Email, preferedDegree, preferedFaculty);
+            advisoryDA.SaveSession(learner.Email, preferedDegree, preferedFaculty);
             return errors;
 
         }
