@@ -69,7 +69,6 @@
     <Compile Include="Business\CareerAdvisor.cs" />
     <Compile Include="Business\Learner.cs" />
     <Compile Include="Business\LearnerInterestResponse.cs" />
-    <Compile Include="Business\LearnerResult.cs" />
     <Compile Include="Business\InterestQuestion.cs" />
     <Compile Include="Business\LearnerResult.cs" />
     <Compile Include="Business\ReportHandler.cs" />

@@ -41,11 +41,7 @@ namespace FuturePath.Business
 
         public override string ToString()
         {
-<<<<<<< HEAD
             return $"Question Number: {_questionNum}, Response: {_response}";
-=======
-            return $"Question: {_questionNum}, Response: {_response}";
->>>>>>> origin/main
         }
     }
 }

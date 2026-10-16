@@ -17,7 +17,7 @@ namespace FuturePath.Database
         private string connString = "";
         public FacultyDA()
         {
-            conn = new SqlConnection("Data Source=(LocalDB)\\MSSQLLocalDB;Initial Catalog=FuturePathDB;Integrated Security=True");
+            connString = new SqlConnection("Data Source=(LocalDB)\\MSSQLLocalDB;Initial Catalog=FuturePathDB;Integrated Security=True");
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
             connection = new SqlConnection(connString);
@@ -36,17 +36,18 @@ namespace FuturePath.Database
             {
                 try
                 {
-                    
+
                     while (reader.Read())
                     {
                         string facultyDetails = reader["FacultyName"].ToString();
                         faculties.AddLast(facultyDetails);
-                    conn.Open();
-                    using (SqlDataReader reader = command.ExecuteReader())
-                    {
-                        while (reader.Read())
+                        conn.Open();
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            faculties.Add(reader["FacultyName"].ToString());
+                            while (reader.Read())
+                            {
+                                faculties.Add(reader["FacultyName"].ToString());
+                            }
                         }
                     }
                 }
