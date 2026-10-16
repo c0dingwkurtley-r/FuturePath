@@ -17,45 +17,83 @@ namespace FuturePath.Database
 
         public AdvisorySessionDA()
         {
-            conn = new SqlConnection("");
+            conn = new SqlConnection("Data Source=DESKTOP-0F7J2A9;Initial Catalog=FuturePath;Integrated Security=True");
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }
 
-        public void saveSession(string email, string advisoryOutcome, string preferredOutcome, string fundingInfo)
+        public bool SaveSession(string email, string preferredProgramme, string faculty)
         {
-            string sql = "INSERT INTO AdvisorySession (Email, AdvisoryOutcome, PreferredOutcome, FundingInfo) VALUES (@Email, @AdvisoryOutcome, @PreferredOutcome, @FundingInfo)";
+            string sql = "INSERT INTO AdvisorySession (Email, PreferredProgramme, PreferredFaculty) VALUES (@Email, @PreferredProgramme, @PreferredFaculty)";
            
-            using (SqlCommand command = new SqlCommand(sql, conn))
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                command.Parameters.AddWithValue("@Email", email);
-                command.Parameters.AddWithValue("@AdvisoryOutcome", advisoryOutcome);
-                command.Parameters.AddWithValue("@PreferredOutcome", preferredOutcome);
-                command.Parameters.AddWithValue("@FundingInfo", fundingInfo);
+                cmd.Parameters.AddWithValue("@Email", email);
+                cmd.Parameters.AddWithValue("@PreferredProgramme", preferredProgramme);
+                cmd.Parameters.AddWithValue("PreferredFaculty", faculty);
 
                 conn.Open();
-                command.ExecuteNonQuery();
+                cmd.ExecuteNonQuery();
                 conn.Close();
+                return true;
+            }
+        }
+        public bool UpdateSession(string email, string advisorySummary, bool fundingInfo)
+        {
+            string sql = @"UPDATE AdvisorySession SET Summary = @AdvisorySummary, FundingOption = @FundingOption WHERE Email = @Email";
+            using(SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@Email", email);
+                cmd.Parameters.AddWithValue("@Summary", advisorySummary);
+                cmd.Parameters.AddWithValue("@FundingOption", fundingInfo);
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+                conn.Close();
+                return true;
             }
         }
 
-        public string readSession(string email)
+        public string ReadSession(string email)
         {
-            string sql = @"SELECT SessionID, Email, AdvisorEmail, AdvisoryOutcome,SessionDate, PreferredProgramme, FundingInfo FROM AdvisorySession WHERE Email = @Email ORDER BY SessionDate DESC";
+            string sql = @"SELECT TOP 1 SesID, Email, AdvisorEmail, Summary, SessionTime, PreferredProgramme,FundingInfoFROM AdvisorySession WHERE Email = @Email ORDER BY SessionTime DESC";
+
             using (SqlCommand command = new SqlCommand(sql, conn))
             {
                 command.Parameters.AddWithValue("@Email", email);
+
                 conn.Open();
-                using (SqlDataReader reader = command.ExecuteReader())
+
+                try
                 {
-                    if (reader.Read())
+                    using (SqlDataReader reader = command.ExecuteReader())
                     {
-                        string sessionDetails = $"Session ID: {reader["SessionID"]},\t Email: {reader["Email"]}, \t Advisors Email: {reader["AdvisorEmail"]},\n Advisory Outcome:\n {reader["AdvisoryOutcome"]},\n Session Date: {reader["SessionDate"]},\n Preferred Programme: {reader["PreferredProgramme"]}, \nFunding Information:\n {reader["FundingInfo"]}";
-                        return sessionDetails;
+                        if (reader.Read())
+                        {
+                            string fundingInfo = reader["FundingInfo"] == DBNull.Value ? "No funding information requested" : reader["FundingInfo"].ToString();
+                            string preferredProgramme = reader["PreferredProgramme"] == DBNull.Value ? "Not specified" : reader["PreferredProgramme"].ToString();
+                            string advisoryEmail = reader["AdvisorEmail"] == DBNull.Value ? "No Advisor consulted" : reader["AdvisorEmail"].ToString();
+
+                            string sessionDetails =
+                                $"Session ID: {reader["SesID"]},\n" +
+                                $"Email: {reader["Email"]},\n" + $"Session Time: {reader["SessionTime"].ToString()},\n" +
+                                $"Advisory Summary:\n{reader["Summary"]},\n" + $"Preferred Programme: {preferredProgramme},\n" +
+                                $"Funding Information:\n{fundingInfo}";
+
+                            return sessionDetails;
+                        }
                     }
                 }
-                conn.Close();
+                finally
+                {
+                    conn.Close();
+                }
             }
+
+            return "No advisory session found for this learner.";
         }
+
+
+
     }
 }

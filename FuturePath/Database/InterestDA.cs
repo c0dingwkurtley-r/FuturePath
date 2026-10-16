@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
@@ -16,30 +17,43 @@ namespace FuturePath.Database
 
         public InterestDA()
         {
-            conn = new SqlConnection("");
+            conn = new SqlConnection("Data Source=DESKTOP-0F7J2A9;Initial Catalog=FuturePath;Integrated Security=True");
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }
 
-        public LinkedList<string> readInterestQuestion()
+        public List<string> ReadInterestQuestions()
         {
-            string sql = "SELECT QuestionNumber,InterestCatName, Question FROM InterestQuestion";
+            string sql = "SELECT Question FROM InterestQuestion ORDER BY QuestionNum";
+            List<string> questions = new List<string>();
 
             using (SqlCommand command = new SqlCommand(sql, conn))
             {
                 conn.Open();
                 using (SqlDataReader reader = command.ExecuteReader())
                 {
-                    questions.AddFirst("Question Number: \tInterest Category Name: \tQuestion");
-                    LinkedList<string> questions = new LinkedList<string>();
+                   ;
                     while (reader.Read())
                     {
-                        string questionDetails = $"{reader["QuestionNumber"]},\t {reader["InterestCatName"]},\n {reader["Question"]}";
-                        questions.AddLast(questionDetails);
+                        string questionDetails = $"{reader["Question"]}";
+                        questions.Add(questionDetails);
                     }
                     conn.Close();
                     return questions;
                 }
+            }
+        }
+        
+        public int GetQuestionNumber(string question)
+        {
+            string sql = "SELECT QuestionNum FROM InterestQuestion WHERE Question = @Question";
+            using (SqlCommand command = new SqlCommand(sql, conn))
+            {
+                command.Parameters.AddWithValue("@Question", question);
+                conn.Open();
+                int questionNum = Convert.ToInt32(command.ExecuteScalar());
+                conn.Close();
+                return questionNum;
             }
         }
 

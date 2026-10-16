@@ -16,26 +16,26 @@ namespace FuturePath.Database
 
         public SubjectDA()
         {
-            conn = new SqlConnection("");
+            conn = new SqlConnection("Data Source=DESKTOP-0F7J2A9;Initial Catalog=FuturePath;Integrated Security=True");
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }
 
-        public LinkedList<string> readSubjects()
+        public List<string> ReadSubjects()
         {
-            LinkedList<string> subjects = new LinkedList<string>();
-            string sql = "SELECT SubjectID, SubjectName FROM Subjects ORDER BY SubjectName";
+            List<string> subjects = new List<string>();
+            string sql = "SELECT SubjectName FROM Subjects ORDER BY SubjectName";
             
             using (SqlCommand command = new SqlCommand(sql, conn))
             {
                 conn.Open();
                 using (SqlDataReader reader = command.ExecuteReader())
                 {
-                    subjects.AddFirst("Subject ID: \tSubject Name");
+                    
                     while (reader.Read())
                     {
-                        string subjectDetails = $"{reader["SubjectID"]}:\t {reader["SubjectName"]}";
-                        subjects.AddLast(subjectDetails);
+                        string subject = reader["SubjectName"].ToString();
+                        subjects.Add(subject);
                     }
                 }
                 conn.Close();
