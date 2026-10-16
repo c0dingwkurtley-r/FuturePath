@@ -78,7 +78,7 @@
     <Compile Include="Database\FacultyDA.cs" />
     <Compile Include="Database\FundingDA.cs" />
     <Compile Include="Database\InterestDA.cs" />
-    <Compile Include="Database\LearnerInterestResponeDA.cs" />
+    <Compile Include="Database\LearnerInterestResponseDA.cs" />
     <Compile Include="Database\LearnerResultDA.cs" />
     <Compile Include="Database\SubjectDA.cs" />
     <Compile Include="Database\UserAccountDA.cs" />
