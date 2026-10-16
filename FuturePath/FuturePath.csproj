@@ -63,6 +63,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Business\AdvisoryHandler.cs" />
     <Compile Include="Business\AdvisorySession.cs" />
     <Compile Include="Business\CareerAdvisor.cs" />
     <Compile Include="Business\InterestQuestion.cs" />
@@ -74,11 +75,10 @@
     <Compile Include="Business\User.cs" />
     <Compile Include="Database\AdvisorySessionDA.cs" />
     <Compile Include="Database\DegreeDA.cs" />
-    <Compile Include="Database\ExportReportDA.cs" />
     <Compile Include="Database\FacultyDA.cs" />
     <Compile Include="Database\FundingDA.cs" />
     <Compile Include="Database\InterestDA.cs" />
-    <Compile Include="Database\LearnerInterestResponeDA.cs" />
+    <Compile Include="Database\LearnerInterestResponseDA.cs" />
     <Compile Include="Database\LearnerResultDA.cs" />
     <Compile Include="Database\SubjectDA.cs" />
     <Compile Include="Database\UserAccountDA.cs" />
@@ -279,6 +279,13 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <None Include="Business\.gitkeep" />
+    <None Include="Database\.gitkeep" />
+    <None Include="obj\Debug\DesignTimeResolveAssemblyReferences.cache" />
+    <None Include="obj\Debug\DesignTimeResolveAssemblyReferencesInput.cache" />
+    <None Include="obj\Debug\FuturePath.csproj.AssemblyReference.cache" />
+    <None Include="obj\Debug\FuturePath.csproj.CoreCompileInputs.cache" />
+    <None Include="obj\Debug\FuturePath.csproj.GenerateResource.cache" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

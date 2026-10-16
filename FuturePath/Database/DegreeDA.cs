@@ -5,6 +5,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using FuturePath.Business;
 
 namespace FuturePath.Database
 {
@@ -21,13 +22,13 @@ namespace FuturePath.Database
             adapter = new SqlDataAdapter();
         }
 
-        public List<InterestMapping> ProgrammeReq readDegreeInterestMap()
+        public List<InterestMapping> readDegreeInterestMap()
         {
             string sql = "SELECT * FROM DegreeInterestMap";
 
         }
 
-        public List<Programme> readDegreeProgramme()
+        public List<DegreeProgramme> readDegreeProgramme()
         {
             string sql = "SELECT * FROM ProgrammeReq";
         }

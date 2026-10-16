@@ -6,6 +6,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using FuturePath.Business;
 
 namespace FuturePath.Database
 {
@@ -15,11 +16,17 @@ namespace FuturePath.Database
         private DataSet dataset;
         private SqlDataAdapter adapter;
 
+        private string connString = "";
+
         public LearnerResultDA()
         {
+<<<<<<< HEAD
             conn = new SqlConnection("Data Source=DESKTOP-0J9K7F2;Initial Catalog=FuturePath;Integrated Security=True");
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
+=======
+            connectionn = new SqlConnection(connString);
+>>>>>>> 27f02cec5af0f51357f61b947aaff10923254be6
         }
 
         public List<LearnerResult> getAllResults(string email)
@@ -62,5 +69,13 @@ namespace FuturePath.Database
             }
         }
 
+
+        public List<LearnerResult> getAllResults(string email)
+        {
+         
+        }
+
+
+        
     }
 }

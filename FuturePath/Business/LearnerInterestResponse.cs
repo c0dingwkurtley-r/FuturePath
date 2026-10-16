@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace FuturePath.Business
 {
-    internal class LearnerInterestResponse
+    public class LearnerInterestResponse
     {
         private int _questionNum;
 
@@ -19,7 +19,7 @@ namespace FuturePath.Business
 
         #region Properties
 
-        public int Question
+        public int QuestionNum
         {
             get { return _questionNum; }
             set { _questionNum = value; }
