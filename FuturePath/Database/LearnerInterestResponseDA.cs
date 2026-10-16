@@ -40,6 +40,68 @@ namespace FuturePath.Database
                 }
             }
         }
+        public List<LearnerInterestResponse> GetLearnerInterestResponse(string email)
+        {
+            List<LearnerInterestResponse> responses = new List<LearnerInterestResponse>();
+            string sql = "SELECT QuestNum, Response FROM LearnerInterestResponse WHERE Email = @Email";
+
+            using (SqlConnection conn = new SqlConnection(connString))
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@Email", email);
+                try
+                {
+                    conn.Open();
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int questNum = Convert.ToInt32(reader["QuestNum"]);
+                            int responseValue = Convert.ToInt32(reader["Response"]);// stored as integer[ -1 0, 1]
+
+                            responses.Add(new LearnerInterestResponse(questNum, responseValue));
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("Error reading learner interest responses: " + ex.Message, ex);
+                }
+            }
+
+            return responses;
+        }
+
+        public List<InterestQuestion> GetInterestQuestions()
+        {
+            List<InterestQuestion> questions = new List<InterestQuestion>();
+            string sql = "SELECT QuestNum, Quest, InterestCatName FROM InterestQuestionnaire";
+
+            using (SqlConnection conn = new SqlConnection(connString))
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                try
+                {
+                    conn.Open();
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int questNum = (int)reader["QuestNum"];
+                            string quest = reader["Quest"].ToString();
+                            string interest = reader["InterestCatName"].ToString();
+                            questions.Add(new InterestQuestion(questNum, quest, interest));
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("Error reading interest questions: " + ex.Message, ex);
+                }
+            }
+
+            return questions;
+        }
 
 
     }

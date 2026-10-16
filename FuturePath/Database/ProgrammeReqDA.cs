@@ -51,8 +51,9 @@ namespace FuturePath.Database
                 conn.Close();
             }
         }
-        public List<ProgrammeReq> GetProgrammeReqs(int degreeId)
+        public List<ProgrammeReq> GetProgrammeReqs(string degreeName)
         {
+            int degreeId = DegreeDA.GetDegreeID(degreeName);
             List<ProgrammeReq> programmeReqs = new List<ProgrammeReq>();
             string sql = "SELECT DegreeID, SubjectName, MinGrade FROM ProgrammeRequirements WHERE DegreeID = @DegreeID";
             using (SqlCommand cmd = new SqlCommand(sql, conn))
