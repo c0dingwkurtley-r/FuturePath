@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace FuturePath.Business
 {
-    internal class LearnerInterestResponse
+    public class LearnerInterestResponse
     {
-        private string _question;
+        private int _questionNum;
 
         /* The learner's response to the question is mapped as follows:
          * -1 = Neither
@@ -19,10 +19,10 @@ namespace FuturePath.Business
 
         #region Properties
 
-        public string Question
+        public int QuestionNum
         {
-            get { return _question; }
-            set { _question = value; }
+            get { return _questionNum; }
+            set { _questionNum = value; }
         }
 
         public int Response
@@ -33,15 +33,15 @@ namespace FuturePath.Business
 
         #endregion
 
-        public LearnerInterestResponse(string question, int response)
+        public LearnerInterestResponse(int questionNum, int response)
         {
-            _question = question;
+            _questionNum = questionNum;
             _response = response;
         }
 
         public override string ToString()
         {
-            return $"Question: {_question}, Response: {_response}";
+            return $"Question: {_questionNum}, Response: {_response}";
         }
     }
 }

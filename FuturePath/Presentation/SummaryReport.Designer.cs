@@ -86,7 +86,7 @@
             this.lblSummaryReport.ForeColor = System.Drawing.Color.Transparent;
             this.lblSummaryReport.Location = new System.Drawing.Point(461, 73);
             this.lblSummaryReport.Name = "lblSummaryReport";
-            this.lblSummaryReport.Size = new System.Drawing.Size(273, 39);
+            this.lblSummaryReport.Size = new System.Drawing.Size(264, 38);
             this.lblSummaryReport.TabIndex = 2;
             this.lblSummaryReport.Text = "Summary Report";
             // 
@@ -110,6 +110,7 @@
             this.Controls.Add(this.menuStripCA);
             this.Name = "SummaryReport";
             this.Text = "SummaryReport";
+            this.Load += new System.EventHandler(this.SummaryReport_Load);
             this.menuStripCA.ResumeLayout(false);
             this.menuStripCA.PerformLayout();
             this.ResumeLayout(false);

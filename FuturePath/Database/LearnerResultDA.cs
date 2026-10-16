@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FuturePath.Business;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -10,19 +11,59 @@ namespace FuturePath.Database
 {
     public class LearnerResultDA
     {
-        private SqlConnection connection;
+        private SqlConnection conn;
         private DataSet dataset;
         private SqlDataAdapter adapter;
 
+        private string connString = "";
+
         public LearnerResultDA()
         {
-            //DB connection
+            conn = new SqlConnection("Data Source=DESKTOP-0J9K7F2;Initial Catalog=FuturePath;Integrated Security=True");
+            dataset = new DataSet();
+            adapter = new SqlDataAdapter();
         }
 
-        public void submitLearnerResult(string email, string subject, int mark)
+        public List<LearnerResult> getAllResults(string email)
         {
+            List<LearnerResult> results = new List<LearnerResult>();
+            string sql = "SELECT Subject, Mark FROM LearnerSubject WHERE Email = @Email";
 
+            using(SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                using(SqlDataReader reader = new SqlDataReader(cmd))
+                {
+                    cmd.Parameters.AddWithValue("@Email", email);
+                    while (reader.Read())
+                    {
+                        string subject = reader["Subject"].ToString();
+                        int mark = Convert.ToInt16(reader["Mark"]);
+                        LearnerResult result = new LearnerResult(subject, mark);
+                        results.Add(result);
+
+                    }
+                }
+
+            }
+
+            return results;
         }
 
+        public bool submitLearnerResult(string email, string subject, int mark)
+        {
+            bool success = false;
+
+            string sql = @"INSERT INTO LearnerSubject (LearnerEmail, Subject, Mark) VALUES (@email, @subject, @mark) ";
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue(@"LearnerEmail", email);
+                cmd.Parameters.AddWithValue(@"Subject", subject);
+                cmd.Parameters.AddWithValue(@"Mark", mark);
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+        
     }
 }

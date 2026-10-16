@@ -5,40 +5,44 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using FuturePath.Business;
 
 namespace FuturePath.Database
 {
     public class FacultyDA
     {
-        private SqlConnection conn;
+        private SqlConnection connection;
         private DataSet dataset;
         private SqlDataAdapter adapter;
-
+        private string connString = "";
         public FacultyDA()
         {
-            conn = new SqlConnection("");
-            dataset = new DataSet();
-            adapter = new SqlDataAdapter();
+            connection = new SqlConnection(connString);
         }
 
-        public LinkedList<string> readFaculties()
+        public List<string> readFaculties()
         {
+            List<string> faculties = new List<string>();
             string sql = "SELECT FacultyID, FacultyName FROM Faculties ORDER BY FacultyName";
-            LinkedList<string> faculties = new LinkedList<string>();
 
+            using (SqlConnection conn = new SqlConnection(connString))
             using (SqlCommand command = new SqlCommand(sql, conn))
             {
-                conn.Open();
-                using (SqlDataReader reader = command.ExecuteReader())
+                try
                 {
-                    faculties.AddFirst("Faculty ID: \tFaculty Name");
-                    while (reader.Read())
+                    conn.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
                     {
-                        string facultyDetails = $"{reader["FacultyID"]},\t {reader["FacultyName"]}";
-                        faculties.AddLast(facultyDetails);
+                        while (reader.Read())
+                        {
+                            faculties.Add(reader["FacultyName"].ToString());
+                        }
                     }
                 }
-                conn.Close();
+                catch (Exception ex)
+                {
+                    throw new Exception("Error reading faculties: " + ex.Message, ex);
+                }
             }
 
             return faculties;
