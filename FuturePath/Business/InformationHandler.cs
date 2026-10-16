@@ -249,6 +249,7 @@ namespace FuturePath.Business
 
                     return errors;
                 }
+        }
 
         public Dictionary<string, string> CaptureInterestResponses(List<string> questions, int[] responses)
         {
@@ -296,13 +297,13 @@ namespace FuturePath.Business
         {
             Dictionary<string, string> errors = new Dictionary<string, string>();
 
-            if (string.IsNullOrWhiteSpace(preferedFaculty) || preferedFaculty.Equals("Select faculty...")
+            if (string.IsNullOrWhiteSpace(preferedFaculty) || preferedFaculty.Equals("Select faculty..."))
             {
                 errors["Faculty"] = "Faculty choice is required.";
 
             }
 
-            if (string.IsNullOrWhiteSpace(preferedDegree) || preferedDegree.Equals("Select degree...")
+            if (string.IsNullOrWhiteSpace(preferedDegree) || preferedDegree.Equals("Select degree..."))
             {
                 errors["Degree"] = "Degree choice is required.";
 

@@ -204,5 +204,4 @@ namespace FuturePath.Presentation
             UpdateComboBoxChoices();
         }
     }
-    }
 }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace FuturePath.Business
 {
-    internal abstract class User
+    public abstract class User
     {
         private String _name, _surname, _email, _password;
 

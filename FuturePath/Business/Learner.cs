@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace FuturePath.Business
 {
-    internal class Learner : User
+    public class Learner : User
     {
         private string _schoolName, _province;
         private int _grade;

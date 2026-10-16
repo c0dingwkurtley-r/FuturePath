@@ -133,7 +133,7 @@ namespace FuturePath.Presentation
             string faculty = cmbFaculty.SelectedItem?.ToString();
             string degree = cmbDegree.SelectedItem?.ToString();
 
-                Dictionary <string, string> errors = infoHandler.CapturePreferredProgramme(faculty, degree);
+            Dictionary<string, string> errors = infoHandler.CapturePreferredProgramme(faculty, degree);
 
             if (errors.Count > 0)
             {
@@ -147,5 +147,7 @@ namespace FuturePath.Presentation
                 btnSubmit.Enabled = false;
                 btnNext.Enabled = true;
             }
+        }
     }
 }
+
