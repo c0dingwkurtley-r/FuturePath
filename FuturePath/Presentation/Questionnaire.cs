@@ -212,7 +212,7 @@ namespace FuturePath.Presentation
             ClearErrorLabels();
             btnNext.Enabled = false; // Disabled until successful submission
 
-            questions = infoHandler.getQuestions();
+            questions = infoHandler.GetQuestions();
 
             for(int i=0; i< questionLabels.Length; i++)
             {

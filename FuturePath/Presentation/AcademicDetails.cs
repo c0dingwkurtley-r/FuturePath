@@ -20,7 +20,9 @@ namespace FuturePath.Presentation
         private System.Windows.Forms.ComboBox[] boxes;
         private NumericUpDown[] marks;
         private bool update = false; //for combo box subjects
-        
+        private Label[] subjectErrors;
+
+
         public AcademicDetails(InformationHandler iH)
         {
             InitializeComponent();
@@ -182,13 +184,13 @@ namespace FuturePath.Presentation
 
         private void AcademicDetails_Load(object sender, EventArgs e)
         {
-            subjects = infohandler.getSubjects();
+            subjects = infohandler.GetSubjects();
             boxes = new System.Windows.Forms.ComboBox[] { cmbSubjectChoice1, cmbSubjectChoice2, cmbSubjectChoice3, cmbSubjectChoice4, cmbSubjectChoice5, cmbSubjectChoice6, cmbSubjectChoice7 };
             marks = new NumericUpDown[] { nudMark1, nudMark2, nudMark3, nudMark4, nudMark5, nudMark6, nudMark7 };
             subjectErrors = new Label[] { lblSubject1Error, lblSubject2Error, lblSubject3Error, lblSubject4Error, lblSubject5Error, lblSubject6Error, lblSubject7Error };
             btnNext.Enabled = false;
 
-            foreach (ComboBox cb in boxes)
+            foreach (System.Windows.Forms.ComboBox cb in boxes)
             {
                 cb.SelectedIndexChanged += ComboBox_SelectedIndexChanged;
             }

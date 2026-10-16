@@ -37,7 +37,7 @@ namespace FuturePath.Presentation
         {
 
         }
-
+        //
         private void FacultyAndDegree_Load(object sender, EventArgs e)
         {
             cmbDegree.Enabled = false;
