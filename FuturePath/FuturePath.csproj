@@ -65,6 +65,7 @@
   <ItemGroup>
     <Compile Include="Business\AdvisoryHandler.cs" />
     <Compile Include="Business\AdvisorySession.cs" />
+    <Compile Include="Business\InformationHandler.cs" />
     <Compile Include="Business\CareerAdvisor.cs" />
     <Compile Include="Business\Learner.cs" />
     <Compile Include="Business\LearnerInterestResponse.cs" />
@@ -89,12 +90,6 @@
     <Compile Include="Business\ProgrammeReq.cs" />
     <Compile Include="Database\ExportReportDA.cs" />
     <Compile Include="Database\ProgrammeReqDA.cs" />
-    <Compile Include="Form2.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Form2.Designer.cs">
-      <DependentUpon>Form2.cs</DependentUpon>
-    </Compile>
     <Compile Include="Presentation\AcademicDetails.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -148,12 +143,6 @@
     </Compile>
     <Compile Include="Presentation\FacultyAndDegree.Designer.cs">
       <DependentUpon>FacultyAndDegree.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Presentation\Form1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Presentation\Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
     <Compile Include="Presentation\frmStudentLogin.cs">
       <SubType>Form</SubType>
@@ -211,9 +200,6 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Form2.resx">
-      <DependentUpon>Form2.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Presentation\AcademicDetails.resx">
       <DependentUpon>AcademicDetails.cs</DependentUpon>
     </EmbeddedResource>
@@ -240,9 +226,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Presentation\FacultyAndDegree.resx">
       <DependentUpon>FacultyAndDegree.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Presentation\Form1.resx">
-      <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Presentation\frmStudentLogin.resx">
       <DependentUpon>frmStudentLogin.cs</DependentUpon>
