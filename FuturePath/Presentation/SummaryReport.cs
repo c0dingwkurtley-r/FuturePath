@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FuturePath.Business;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +16,21 @@ namespace FuturePath.Presentation
         public SummaryReport()
         {
             InitializeComponent();
+        }
+
+        private void SummaryReport_Load(object sender, EventArgs e)
+        {
+            try
+            {
+                ReportHandler reportHandler = new ReportHandler();
+
+                rtbSummaryReport.Text = reportHandler.generateAdvisorySummary();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error generating summary report: " + ex.Message);
+            }
+
         }
     }
 }

@@ -15,9 +15,6 @@ namespace FuturePath.Business
         private string requiredDocuments;
         private DateTime closingDate;
         private string contactInfo;
-        private bool activeStatus;
-        private List<DegreeProgramme> linkedProgrammes;
-        private List<string> linkedFaculties;
 
         public FundingOption(int fundingId, string fundingName, string fundingType,
                              string eligibility, string requiredDocuments,
@@ -30,9 +27,6 @@ namespace FuturePath.Business
             this.requiredDocuments = requiredDocuments;
             this.closingDate = closingDate;
             this.contactInfo = contactInfo;
-            this.activeStatus = true;
-            linkedProgrammes = new List<DegreeProgramme>();
-            linkedFaculties = new List<string>();
         }
 
         public int FundingId

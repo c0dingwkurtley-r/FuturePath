@@ -6,6 +6,7 @@ using FuturePath.Business;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using FuturePath.Business;
 
 namespace FuturePath.Database
 {
@@ -21,7 +22,12 @@ namespace FuturePath.Database
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }
+<<<<<<< HEAD
         public int GetDegreeID(string degreeName)
+=======
+
+        public List<InterestMapping> readDegreeInterestMap()
+>>>>>>> origin/main
         {
             string sql = @"SELECT DegPID from DegreeProgramme WHERE DegreeName = @DegreeName";
             using (SqlCommand cmd = new SqlCommand(sql, conn))
@@ -41,7 +47,11 @@ namespace FuturePath.Database
             throw new ArgumentException("Degree not found");
         }
 
+<<<<<<< HEAD
         public List<InterestMapping> GetInterestMaps(string degreeName)
+=======
+        public List<DegreeProgramme> readDegreeProgramme()
+>>>>>>> origin/main
         {
             int degreeID = GetDegreeID(degreeName);
             string sql = @"SELECT InterestCatName FROM DegreeInterestMapping WHERE DegreeID = @DegreeID";

@@ -1,6 +1,6 @@
 ﻿namespace FuturePath.Presentation
 {
-    partial class AdminLearnerSearch
+    partial class LearnerSearch
     {
         /// <summary>
         /// Required designer variable.

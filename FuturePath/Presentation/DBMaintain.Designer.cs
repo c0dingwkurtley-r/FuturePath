@@ -116,6 +116,7 @@
             this.btnAdd.TabIndex = 5;
             this.btnAdd.Text = "Add";
             this.btnAdd.UseVisualStyleBackColor = true;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // btnDelete
             // 
@@ -126,6 +127,7 @@
             this.btnDelete.TabIndex = 6;
             this.btnDelete.Text = "Delete";
             this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // btnMakeUpdates
             // 
@@ -136,6 +138,7 @@
             this.btnMakeUpdates.TabIndex = 7;
             this.btnMakeUpdates.Text = "Make Updates";
             this.btnMakeUpdates.UseVisualStyleBackColor = true;
+            this.btnMakeUpdates.Click += new System.EventHandler(this.btnMakeUpdates_Click);
             // 
             // btnUndo
             // 
@@ -146,6 +149,7 @@
             this.btnUndo.TabIndex = 8;
             this.btnUndo.Text = "Undo Changes";
             this.btnUndo.UseVisualStyleBackColor = true;
+            this.btnUndo.Click += new System.EventHandler(this.btnUndo_Click);
             // 
             // cbxTable
             // 
@@ -156,6 +160,7 @@
             this.cbxTable.Size = new System.Drawing.Size(348, 28);
             this.cbxTable.TabIndex = 10;
             this.cbxTable.Text = "Table select";
+            this.cbxTable.SelectedIndexChanged += new System.EventHandler(this.cbxTable_SelectedIndexChanged);
             // 
             // btnOK
             // 
@@ -166,6 +171,7 @@
             this.btnOK.TabIndex = 11;
             this.btnOK.Text = "OK";
             this.btnOK.UseVisualStyleBackColor = true;
+            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // btnLogOut
             // 
@@ -176,6 +182,7 @@
             this.btnLogOut.TabIndex = 12;
             this.btnLogOut.Text = "Log Out";
             this.btnLogOut.UseVisualStyleBackColor = true;
+            this.btnLogOut.Click += new System.EventHandler(this.btnLogOut_Click);
             // 
             // btnSaveChanges
             // 
@@ -186,6 +193,7 @@
             this.btnSaveChanges.TabIndex = 13;
             this.btnSaveChanges.Text = "Save Changes";
             this.btnSaveChanges.UseVisualStyleBackColor = true;
+            this.btnSaveChanges.Click += new System.EventHandler(this.btnSaveChanges_Click);
             // 
             // DBMaintain
             // 
