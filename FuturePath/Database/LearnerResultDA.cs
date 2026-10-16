@@ -6,7 +6,6 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using FuturePath.Business;
 
 namespace FuturePath.Database
 {
@@ -20,24 +19,21 @@ namespace FuturePath.Database
 
         public LearnerResultDA()
         {
-<<<<<<< HEAD
             conn = new SqlConnection("Data Source=DESKTOP-0J9K7F2;Initial Catalog=FuturePath;Integrated Security=True");
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
-=======
-            connectionn = new SqlConnection(connString);
->>>>>>> 27f02cec5af0f51357f61b947aaff10923254be6
         }
 
         public List<LearnerResult> getAllResults(string email)
         {
             List<LearnerResult> results = new List<LearnerResult>();
-            sql = "SELECT Subject, Mark FROM LearnerSubject WHERE Email = @Email";
+            string sql = "SELECT Subject, Mark FROM LearnerSubject WHERE Email = @Email";
 
             using(SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 using(SqlDataReader reader = new SqlDataReader(cmd))
                 {
+                    cmd.Parameters.AddWithValue("@Email", email);
                     while (reader.Read())
                     {
                         string subject = reader["Subject"].ToString();
@@ -68,14 +64,6 @@ namespace FuturePath.Database
                 cmd.ExecuteNonQuery();
             }
         }
-
-
-        public List<LearnerResult> getAllResults(string email)
-        {
-         
-        }
-
-
         
     }
 }
