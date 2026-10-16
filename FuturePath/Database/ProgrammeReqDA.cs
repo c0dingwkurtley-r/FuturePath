@@ -63,7 +63,7 @@ namespace FuturePath.Database
                 {
                     while (reader.Read())
                     {
-                        ProgrammeReq req = new ProgrammeReq( reader.GetInt32(0), reader.GetString(1), reader.GetInt32(2));
+                        ProgrammeReq req = new ProgrammeReq(Convert.ToInt16(reader["DegreeID"]), reader["SubjectName"].ToString(), Convert.ToInt32(reader["MinGrade"]));
                         programmeReqs.Add(req);
                     }
                 }

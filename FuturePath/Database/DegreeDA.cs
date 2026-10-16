@@ -22,12 +22,25 @@ namespace FuturePath.Database
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }
-<<<<<<< HEAD
         public int GetDegreeID(string degreeName)
-=======
+        {
+            string sql = @"SELECT DegPID FROM DegreeProgramme WHERE DegreeName = @DegreeName";
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@DegreeName", degreeName);
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        return Convert.ToInt16(reader["DegPID"]);
+                    }
+                }
+                conn.Close();
+            }
+        }
 
-        public List<InterestMapping> readDegreeInterestMap()
->>>>>>> origin/main
+        public List<InterestMapping> ReadDegreeInterestMap()
         {
             string sql = @"SELECT DegPID from DegreeProgramme WHERE DegreeName = @DegreeName";
             using (SqlCommand cmd = new SqlCommand(sql, conn))
@@ -47,11 +60,7 @@ namespace FuturePath.Database
             throw new ArgumentException("Degree not found");
         }
 
-<<<<<<< HEAD
         public List<InterestMapping> GetInterestMaps(string degreeName)
-=======
-        public List<DegreeProgramme> readDegreeProgramme()
->>>>>>> origin/main
         {
             int degreeID = GetDegreeID(degreeName);
             string sql = @"SELECT InterestCatName FROM DegreeInterestMapping WHERE DegreeID = @DegreeID";

@@ -16,18 +16,15 @@ namespace FuturePath.Database
         private DataSet dataset;
         private SqlDataAdapter adapter;
 
-        private string connString = "";
 
         public LearnerResultDA()
         {
-<<<<<<< HEAD
+ 
             conn = new SqlConnection("Data Source=DESKTOP-0F7J2A9;Initial Catalog=FuturePath;Integrated Security=True");
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
 
-=======
-            connectionn = new SqlConnection(connString);
->>>>>>> origin/main
+
         }
 
         public bool SubmitLearnerResult(string email, List<LearnerResult> results)
@@ -38,9 +35,9 @@ namespace FuturePath.Database
             {
                 using (SqlCommand cmd = new SqlCommand(sql, conn))
                 {
-                    cmd.Parameters.AddWithValue("@email", email);
-                    cmd.Parameters.AddWithValue("@subject", result.Subject);
-                    cmd.Parameters.AddWithValue("@mark", result.Mark);
+                    cmd.Parameters.AddWithValue("@LearnerEmail", email);
+                    cmd.Parameters.AddWithValue("@Subject", result.Subject);
+                    cmd.Parameters.AddWithValue("@Mark", result.Mark);
                     conn.Open();
                     cmd.ExecuteNonQuery();
                     conn.Close();
@@ -70,15 +67,15 @@ namespace FuturePath.Database
             return responses;
         }
 
-<<<<<<< HEAD
         public List<string> GetLearnerSubjects(string email)
         {
             List<string> subjects = new List<string>();
-            string sql = @"SELECT DISTINCT Subject FROM LearnerSubject WHERE Email = @email";
+            string sql = @"SELECT DISTINCT Subject FROM LearnerSubject WHERE Email = @Email";
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
+                    cmd.Parameters.AddWithValue("@Email", email);
                     while (reader.Read())
                     {
                         subjects.Add(reader["Subject"].ToString());
@@ -91,10 +88,11 @@ namespace FuturePath.Database
         {
             List<LearnerResult> results = new List<LearnerResult>();
 
-            string sql = @"SELECT Subject, Mark FROM LearnerSubject WHERE Email = @email";
+            string sql = @"SELECT Subject, Mark FROM LearnerSubject WHERE Email = @Email";
 
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
+                cmd.Parameters.AddWithValue("@Email", email);
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
@@ -107,16 +105,5 @@ namespace FuturePath.Database
             return results;
         }
 
-
-=======
-
-        public List<LearnerResult> getAllResults(string email)
-        {
-         
-        }
-
-
-        
->>>>>>> origin/main
     }
 }
