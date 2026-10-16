@@ -46,7 +46,7 @@ namespace FuturePath.Database
 
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                using (SqlDataReader reader = new SqlDataReader(cmd))
+                using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     cmd.Parameters.AddWithValue("@Email", email);
                     while (reader.Read())
