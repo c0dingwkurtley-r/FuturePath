@@ -70,43 +70,9 @@ namespace FuturePath.Business
             get { return contactInfo; }
             set { contactInfo = value; }
         }
-
-        public bool ActiveStatus
-        {
-            get { return activeStatus; }
-            set { activeStatus = value; }
-        }
-
-        public List<DegreeProgramme> LinkedProgrammes
-        {
-            get { return linkedProgrammes; }
-            set { linkedProgrammes = value; }
-        }
-
-        public List<string> LinkedFaculties
-        {
-            get { return linkedFaculties; }
-            set { linkedFaculties = value; }
-        }
-
-        public void AddLinkedProgramme(DegreeProgramme degree)
-        {
-            linkedProgrammes.Add(degree);
-        }
-
         public string GetClosingDateText()
         {
             return closingDate.ToString("dd/MM/yyyy");
-        }
-
-       
-        public bool IsAvailable()
-        {
-            if (activeStatus == true && closingDate >= DateTime.Today)
-            {
-                return true;
-            }
-            return false;
         }
 
         public string GetDetails()
