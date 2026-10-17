@@ -29,13 +29,13 @@
         private void InitializeComponent()
         {
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.Outcome = new System.Windows.Forms.TextBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.Alternatives = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
-            this.Outcome = new System.Windows.Forms.TextBox();
-            this.Alternatives = new System.Windows.Forms.TextBox();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.SuspendLayout();
@@ -51,6 +51,14 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Advisory Outcome";
             // 
+            // Outcome
+            // 
+            this.Outcome.Location = new System.Drawing.Point(6, 21);
+            this.Outcome.Multiline = true;
+            this.Outcome.Name = "Outcome";
+            this.Outcome.Size = new System.Drawing.Size(510, 377);
+            this.Outcome.TabIndex = 0;
+            // 
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.Alternatives);
@@ -62,6 +70,14 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Alternatives";
             // 
+            // Alternatives
+            // 
+            this.Alternatives.Location = new System.Drawing.Point(6, 21);
+            this.Alternatives.Multiline = true;
+            this.Alternatives.Name = "Alternatives";
+            this.Alternatives.Size = new System.Drawing.Size(456, 377);
+            this.Alternatives.TabIndex = 0;
+            // 
             // label1
             // 
             this.label1.AutoSize = true;
@@ -69,7 +85,7 @@
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.Location = new System.Drawing.Point(426, 43);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(379, 52);
+            this.label1.Size = new System.Drawing.Size(375, 51);
             this.label1.TabIndex = 2;
             this.label1.Text = "Advisory Outcome";
             // 
@@ -103,23 +119,7 @@
             this.button3.Text = "View Summary";
             this.button3.UseVisualStyleBackColor = true;
             // 
-            // Outcome
-            // 
-            this.Outcome.Location = new System.Drawing.Point(6, 21);
-            this.Outcome.Multiline = true;
-            this.Outcome.Name = "Outcome";
-            this.Outcome.Size = new System.Drawing.Size(510, 377);
-            this.Outcome.TabIndex = 0;
-            // 
-            // Alternatives
-            // 
-            this.Alternatives.Location = new System.Drawing.Point(6, 21);
-            this.Alternatives.Multiline = true;
-            this.Alternatives.Name = "Alternatives";
-            this.Alternatives.Size = new System.Drawing.Size(456, 377);
-            this.Alternatives.TabIndex = 0;
-            // 
-            // AdvisoryOutcome
+            // LearnerAdvisoryOutcome
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -131,8 +131,9 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
-            this.Name = "AdvisoryOutcome";
+            this.Name = "LearnerAdvisoryOutcome";
             this.Text = "Advisory Outcome";
+            this.Load += new System.EventHandler(this.LearnerAdvisoryOutcome_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);

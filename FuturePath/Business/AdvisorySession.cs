@@ -61,7 +61,7 @@ namespace FuturePath.Business
             set { preferredFaculty = value; }   
         }
 
-        public string SessionDate
+        public DateTime SessionDate
         {
             get { return sessionDate; }
             set { sessionDate = value; }
