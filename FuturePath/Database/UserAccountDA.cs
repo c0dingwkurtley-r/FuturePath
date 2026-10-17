@@ -23,7 +23,7 @@ namespace FuturePath.Database
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }
-        public Learner AddLearner(string name, string surname, string email, string password, int grade)
+        public bool AddLearner(string name, string surname, string email, string password, int grade)
         {
             try
             {
@@ -39,19 +39,19 @@ namespace FuturePath.Database
                 int rowsAffected = command.ExecuteNonQuery();
                 if (rowsAffected > 0)
                 {
-                    Console.WriteLine("Learner added successfully.");
-                    return new Learner(name, surname, email, password, null, null, grade);
+                    //Console.WriteLine("Learner added successfully.");
+                    return true;
                 }
                 else
                 {
-                    Console.WriteLine("Failed to add learner.");
-                    return null;
+                    //Console.WriteLine("Failed to add learner.");
+                    return false;
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Error: " + ex.Message);
-                return null;
+                //Console.WriteLine("Error: " + ex.Message);
+                return false;
             }
             finally
             {
@@ -62,7 +62,7 @@ namespace FuturePath.Database
             }
         }
 
-        public Learner AddLearner(string name, string surname, string email, string password, string school, string province, int grade)
+        public bool AddLearner(string name, string surname, string email, string password, string school, string province, int grade)
         {
             try
             {
@@ -79,22 +79,22 @@ namespace FuturePath.Database
                 int rowsAffected = command.ExecuteNonQuery();
                 if (rowsAffected > 0)
                 {
-                    Console.WriteLine("Learner added successfully.");
-                    return new Learner(name, surname, email, password, school, province, grade);
+                    //Console.WriteLine("Learner added successfully.");
+                    return true;
                 }
                 else
                 {
-                    Console.WriteLine("Failed to add learner.");
-                    return null;
+                    //Console.WriteLine("Failed to add learner.");
+                    return false;
 
                 }
-                return null;
+                
 
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Error: " + ex.Message);
-                return null;
+                //Console.WriteLine("Error: " + ex.Message);
+                return false;
             }
             finally
             {
