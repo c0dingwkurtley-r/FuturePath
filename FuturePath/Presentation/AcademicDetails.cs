@@ -98,7 +98,7 @@ namespace FuturePath.Presentation
 
                 //chosen subjects so far
                 List<string> chosenSubjects = new List<string>();
-                foreach (ComboBox cb in boxes)
+                foreach (System.Windows.Forms.ComboBox cb in boxes)
                 {
                     if (cb.SelectedItem != null)
                     {
@@ -106,7 +106,7 @@ namespace FuturePath.Presentation
                     }
                 }
 
-                foreach (ComboBox cb in boxes)
+                foreach (System.Windows.Forms.ComboBox cb in boxes)
                 {
                     string currentPick = cb.SelectedItem?.ToString(); //remember current subject choice to put back later
                     cb.Items.Clear();
