@@ -1,8 +1,10 @@
-﻿using System;
+﻿using FuturePath.Business;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -10,60 +12,63 @@ namespace FuturePath.Database
 {
     public class UserAccountDA
     {
-        private SqlConnection connection;
+        private SqlConnection conn;
         private DataSet dataset;
         private SqlDataAdapter adapter;
 
 
         public UserAccountDA()
         {
-            //DB connection
+            conn = new SqlConnection("Data Source=DESKTOP-3J9K0F2;Initial Catalog=FuturePath;Integrated Security=True");
+            dataset = new DataSet();
+            adapter = new SqlDataAdapter();
         }
-        public void addLearner(string name, string surname, string email, string password)
+        public Learner AddLearner(string name, string surname, string email, string password, int grade)
         {
             try
             {
-                connection = new SqlConnection("Data Source=DESKTOP-3J9K0F2;Initial Catalog=FuturePath;Integrated Security=True");
-                connection.Open();
-                string query = "INSERT INTO Learners (Name, Surname, Email, Password) VALUES (@Name, @Surname, @Email, @Password)";
-                SqlCommand command = new SqlCommand(query, connection);
+                conn.Open();
+                string query = @"INSERT INTO Learners (Name, Surname, Email, Password, Grade) VALUES (@Name, @Surname, @Email, @Password, @Grade)";
+                SqlCommand command = new SqlCommand(query, conn);
                 command.Parameters.AddWithValue("@Name", name);
                 command.Parameters.AddWithValue("@Surname", surname);
                 command.Parameters.AddWithValue("@Email", email);
                 command.Parameters.AddWithValue("@Password", password);
-             
-      
+                command.Parameters.AddWithValue("@Grade", grade);
+
                 int rowsAffected = command.ExecuteNonQuery();
                 if (rowsAffected > 0)
                 {
                     Console.WriteLine("Learner added successfully.");
+                    return new Learner(name, surname, email, password, null, null, grade);
                 }
                 else
                 {
                     Console.WriteLine("Failed to add learner.");
+                    return null;
                 }
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Error: " + ex.Message);
+                return null;
             }
             finally
             {
-                if (connection != null && connection.State == ConnectionState.Open)
+                if (conn != null && conn.State == ConnectionState.Open)
                 {
-                    connection.Close();
+                    conn.Close();
                 }
             }
         }
 
-        public void addLearner(string name, string surname, string email, string password, string school, string province, int grade)
+        public Learner AddLearner(string name, string surname, string email, string password, string school, string province, int grade)
         {
             try
             {
-                connection = new SqlConnection("Data Source=DESKTOP-3J9K0F2;Initial Catalog=FuturePath;Integrated Security=True");
-                connection.Open();
-                string query = "INSERT INTO Learners (Name, Surname, Email, Password, School, Province, Grade) VALUES (@Name, @Surname, @Email, @Password, @School, @Province, @Grade)";
-                SqlCommand command = new SqlCommand(query, connection);
+                conn.Open();
+                string query = @"INSERT INTO Learners (Name, Surname, Email, Password, School, Province, Grade) VALUES (@Name, @Surname, @Email, @Password, @School, @Province, @Grade)";
+                SqlCommand command = new SqlCommand(query, conn);
                 command.Parameters.AddWithValue("@Name", name);
                 command.Parameters.AddWithValue("@Surname", surname);
                 command.Parameters.AddWithValue("@Email", email);
@@ -75,91 +80,134 @@ namespace FuturePath.Database
                 if (rowsAffected > 0)
                 {
                     Console.WriteLine("Learner added successfully.");
+                    return new Learner(name, surname, email, password, school, province, grade);
                 }
                 else
                 {
                     Console.WriteLine("Failed to add learner.");
+                    return null;
+
                 }
+                return null;
+
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Error: " + ex.Message);
+                return null;
             }
             finally
             {
-                if (connection != null && connection.State == ConnectionState.Open)
+                if (conn != null && conn.State == ConnectionState.Open)
                 {
-                    connection.Close();
+                    conn.Close();
                 }
             }
         }
 
-        public void verifyLogin(string email, string password)
+        public Learner VerifyLogin(string email, string password)
         {
-            try
+            //student login
+            string sql = @"SELECT FirstName, Surname, Password, LearnerEmail, Grade, School, Province FROM Learner WHERE Email = @Email";
+
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                connection = new SqlConnection("Data Source=DESKTOP-3J9K0F2;Initial Catalog=FuturePath;Integrated Security=True");
-                connection.Open();
-                string query = "SELECT COUNT(*) FROM Learners WHERE Email = @Email AND Password = @Password";
-                SqlCommand command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@Email", email);
-                command.Parameters.AddWithValue("@Password", password);
-                int count = (int)command.ExecuteScalar();
-                if (count > 0)
+                cmd.Parameters.AddWithValue("@Email", email);
+                conn.Open();
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
                 {
-                    Console.WriteLine("Login successful.");
-                }
-                else
-                {
-                    Console.WriteLine("Invalid email or password.");
+                    if (reader.Read())
+                    {
+                        string storedPassword = reader["Password"].ToString();
+                        if (storedPassword == password)
+                        {
+                            string school = reader["School"] == DBNull.Value ? null : reader["School"].ToString();
+                            string province = reader["Province"] == DBNull.Value ? null : reader["Province"].ToString();
+
+                            return new Learner(reader["FirstName"].ToString(), reader["Surname"].ToString(), reader["LearnerEmail"].ToString(),password, school, province, Convert.ToInt32(reader["Grade"]));
+
+                        }
+                        else
+                        {
+                            return null;// wrong password
+                        }
+                    }
+                    else
+                    {
+                        return null; //user not found
+                    }
                 }
             }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Error: " + ex.Message);
-            }
-            finally
-            {
-                if (connection != null && connection.State == ConnectionState.Open)
-                {
-                    connection.Close();
-                }
-            }
+
         }
-        public void verifyLogin(string email, string id, string password)
+        public bool VerifyLogin(string email, string id, string password)
         {
-            try
+            //admin & advisor login
+            string sql = @"SELECT Password FROM Admin WHERE Email = @Email AND ID = @ID";
+
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                connection = new SqlConnection("Data Source=DESKTOP-3J9K0F2;Initial Catalog=FuturePath;Integrated Security=True");
-                connection.Open();
-                string query = "SELECT COUNT(*) FROM Learners WHERE Email = @Email AND ID = @ID AND Password = @Password";
-                SqlCommand command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@Email", email);
-                command.Parameters.AddWithValue("@ID", id);
-                command.Parameters.AddWithValue("@Password", password);
-                int count = (int)command.ExecuteScalar();
-                if (count > 0)
+                cmd.Parameters.AddWithValue("@Email", email);
+                cmd.Parameters.AddWithValue("@ID", id);
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
                 {
-                    Console.WriteLine("Login successful.");
-                }
-                else
-                {
-                    Console.WriteLine("Invalid email, ID, or password.");
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Error: " + ex.Message);
-            }
-            finally
-            {
-                if (connection != null && connection.State == ConnectionState.Open)
-                {
-                    connection.Close();
+                    if (reader.Read())
+                    {
+                        string storedPassword = reader["Password"].ToString();
+                        if (storedPassword == password)
+                        {
+                            return true;
+                        }
+                        else
+                        {
+                            return false;// wrong password
+                        }
+                    }
+                    else
+                    {
+                        return false; //user not found
+                    }
                 }
             }
+
+        }
+        public bool FindLearner(string email)
+        {
+            string sql = @"SELECT FirstName, Surname, Password, LearnerEmail, Grade, School, Province FROM Learner WHERE Email = @Email";
+
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@Email", email);
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        if (reader["LearnerEmail"].ToString() == email)
+                        {
+                            return true; // Learner exists
+                        }
+
+                    }
+                    else
+                    {
+                        return false; // Learner does not exist
+                    }
+
+                }
+                return false;
+            }
+
+
         }
 
     }
-    
 }
+
+
+
+    
+    
+    

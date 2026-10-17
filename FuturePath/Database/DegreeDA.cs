@@ -6,7 +6,6 @@ using FuturePath.Business;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using FuturePath.Business;
 
 namespace FuturePath.Database
 {
@@ -39,6 +38,24 @@ namespace FuturePath.Database
                 conn.Close();
             }
             return 0;
+        }
+        public string GetDegreeName(int degreeID)
+        {
+            string sql = @"SELECT DegreeName FROM DegreeProgramme WHERE DegPID = @DegreeID";
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@DegreeID", degreeID);
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        return reader["DegreeName"].ToString();
+                    }
+                }
+                conn.Close();
+            }
+            return null;
         }
 
         public List<InterestMapping> GetInterestMaps(string degreeName)

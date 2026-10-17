@@ -24,7 +24,7 @@ namespace FuturePath.Database
 
         public bool SaveSession(string email, string preferredProgramme, string faculty)
         {
-            string sql = "INSERT INTO AdvisorySession (Email, PreferredProgramme, PreferredFaculty) VALUES (@Email, @PreferredProgramme, @PreferredFaculty)";
+            string sql = @"INSERT INTO AdvisorySession (Email, PreferredProgramme, PreferredFaculty) VALUES (@Email, @PreferredProgramme, @PreferredFaculty)";
            
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
@@ -71,7 +71,8 @@ namespace FuturePath.Database
                         if (reader.Read())
                         {
                             string fundingInfo = reader["FundingInfo"] == DBNull.Value ? "No funding information requested" : reader["FundingInfo"].ToString();
-                            string preferredProgramme = reader["PreferredProgramme"] == DBNull.Value ? "Not specified" : reader["PreferredProgramme"].ToString();
+                            var degreeDA = new DegreeDA();
+                            string preferredProgramme = reader["PreferredProgramme"] == DBNull.Value ? "Not specified" : degreeDA.GetDegreeName(Convert.ToInt32(reader["PreferredProgramme"]));
                             string advisoryEmail = reader["AdvisorEmail"] == DBNull.Value ? "No Advisor consulted" : reader["AdvisorEmail"].ToString();
 
                             string sessionDetails =

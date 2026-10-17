@@ -44,20 +44,6 @@ namespace FuturePath.Database
             }
             return true;
 
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
-            {
-                using (SqlDataReader reader = cmd.ExecuteReader())
-                {
-                    cmd.Parameters.AddWithValue("@Email", email);
-                    while (reader.Read())
-                    {
-                        string subject = reader["Subject"].ToString();
-                        int mark = Convert.ToInt16(reader["Mark"]);
-                        LearnerResult result = new LearnerResult(subject, mark);
-                        results.Add(result);
-                    }
-                }
-            }
         }
         public List<LearnerInterestResponse> GetLearnerInterestResponse(string email)
         {
