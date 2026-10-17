@@ -41,7 +41,7 @@
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.Location = new System.Drawing.Point(465, 39);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(341, 52);
+            this.label1.Size = new System.Drawing.Size(338, 51);
             this.label1.TabIndex = 0;
             this.label1.Text = "Funding Options";
             // 
@@ -64,6 +64,7 @@
             this.button1.TabIndex = 2;
             this.button1.Text = "View Summary";
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // funding
             // 

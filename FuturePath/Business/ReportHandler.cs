@@ -35,7 +35,7 @@ namespace FuturePath.Business
                 throw new ArgumentException("Email must contain @ and end in gmail.com, icloud.com, outlook.com, yahoo.com or hotmail.com.");
             }
 
-            string details = advisorySession.readSession(email);
+            string details = advisorySession.ReadSession(email);
             if (details == null)
             {
                 return null;
