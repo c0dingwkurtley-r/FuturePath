@@ -1,4 +1,5 @@
-﻿using FuturePath.Presentation;
+﻿using FuturePath.Business;
+using FuturePath.Presentation;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -92,6 +93,43 @@ namespace FuturePath.Database
             }
 
             return "No advisory session found for this learner.";
+        }
+        public AdvisorySession GetAdvisorySession(string email)
+        {
+            string sql = @"SELECT TOP 1 SesID, Email, AdvisorEmail, Summary, SessionTime, PreferredProgramme, FundingInfo FROM AdvisorySession WHERE Email = @Email ORDER BY SessionTime DESC";
+            using (SqlCommand command = new SqlCommand(sql, conn))
+            {
+                command.Parameters.AddWithValue("@Email", email);
+                conn.Open();
+                try
+                {
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            var degreeDA = new DegreeDA();
+                            string preferredProgramme = reader["PreferredProgramme"] == DBNull.Value ? "Not specified" : degreeDA.GetDegreeName(Convert.ToInt32(reader["PreferredProgramme"]));
+                            string faculty = reader["PreferredFaculty"] == DBNull.Value ? "Not specified" : reader["PreferredFaculty"].ToString();
+                            string advisoryEmail = reader["AdvisorEmail"] == DBNull.Value ? "No Advisor consulted" : reader["AdvisorEmail"].ToString();
+                            bool fundingInfo = reader["FundingInfo"] != DBNull.Value && Convert.ToBoolean(reader["FundingInfo"]);
+                            int sesId = Convert.ToInt32(reader["SesID"]);
+                            string Email = reader["Email"].ToString();
+                            string AdvisoryOutcome = reader["Summary"].ToString();
+                            string PreferredProgramme = preferredProgramme;
+                            
+
+                            AdvisorySession session = new AdvisorySession(sesId, Email, PreferredProgramme, faculty, AdvisoryOutcome, fundingInfo, Convert.ToDateTime(reader["SessionTime"]));
+
+                            return session;
+                        }
+                    }
+                }
+                finally
+                {
+                    conn.Close();
+                }
+            }
+            return null;
         }
 
 

@@ -7,6 +7,8 @@ using System.Linq;
 using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
 
 namespace FuturePath.Database
 {
@@ -144,8 +146,8 @@ namespace FuturePath.Database
         public bool VerifyLogin(string email, string id, string password)
         {
             //admin & advisor login
-            string sql = @"SELECT Password FROM Admin WHERE Email = @Email AND ID = @ID";
-
+            string sql = @"SELECT Password FROM Admin WHERE Email = @Email AND ID = @ID UNION ALL SELECT Password FROM Advisor WHERE Email = @Email AND ID = @ID";
+   
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@Email", email);
