@@ -10,7 +10,7 @@ namespace FuturePath.Business
     {
         private string email;
         private string degree;
-        private string faculty;
+        private string preferredFaculty;
         private string advisoryOutcome;
         private bool showFunding;
         private string eligibility;
@@ -53,6 +53,12 @@ namespace FuturePath.Business
         {
             get { return preferredProgramme; }
             set { preferredProgramme = value; }
+        }
+
+        public string PreferredFaculty
+        {
+            get { return preferredFaculty; }
+            set { preferredFaculty = value; }   
         }
 
         public string SessionDate
