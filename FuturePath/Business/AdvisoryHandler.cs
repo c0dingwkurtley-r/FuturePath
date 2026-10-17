@@ -43,7 +43,8 @@ namespace FuturePath.Business
             _learnerInterestResponses = learnerInterestResponseDA.GetLearnerInterestResponse(_email);
             _interestQuestions = learnerInterestResponseDA.GetInterestQuestions();
             _interestMappings = degreeDA.GetInterestMaps(advisorySession.Degree); 
-            _programmeReqs = degreeDA.GetProgrammeReqs(advisorySession.Degree);         }
+            _programmeReqs = degreeDA.GetProgrammeReqs(advisorySession.Degree);         
+        }
         #endregion
 
         #region Output Methods
