@@ -27,7 +27,7 @@ namespace FuturePath.Database
         }
 
         public bool SubmitLearnerResult(string email, List<LearnerResult> results)
-        {   
+        {
 
             string sql = @"INSERT INTO LearnerSubject (LearnerEmail, Subject, Mark) VALUES (@result.LearnerEmail, @result.Subject, @result.Mark)";
             foreach (LearnerResult result in results)
@@ -44,9 +44,9 @@ namespace FuturePath.Database
             }
             return true;
 
-            using(SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                using(SqlDataReader reader = new SqlDataReader(cmd))
+                using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     cmd.Parameters.AddWithValue("@Email", email);
                     while (reader.Read())
@@ -55,7 +55,10 @@ namespace FuturePath.Database
                         int mark = Convert.ToInt16(reader["Mark"]);
                         LearnerResult result = new LearnerResult(subject, mark);
                         results.Add(result);
-
+                    }
+                }
+            }
+        }
         public List<LearnerInterestResponse> GetLearnerInterestResponse(string email)
         {
             List<LearnerInterestResponse> responses = new List<LearnerInterestResponse>();

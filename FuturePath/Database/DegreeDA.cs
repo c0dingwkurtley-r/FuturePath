@@ -38,26 +38,7 @@ namespace FuturePath.Database
                 }
                 conn.Close();
             }
-        }
-
-        public List<InterestMapping> ReadDegreeInterestMap()
-        {
-            string sql = @"SELECT DegPID from DegreeProgramme WHERE DegreeName = @DegreeName";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
-            {
-                cmd.Parameters.AddWithValue("@DegreeName", degreeName);
-                conn.Open();
-                using (SqlDataReader reader = cmd.ExecuteReader())
-                {
-                    if (reader.Read())
-                    {
-                        int degreeID = Convert.ToInt16(reader["DegPID"]);
-                        return degreeID;
-                    }
-                }
-                conn.Close();
-            }
-            throw new ArgumentException("Degree not found");
+            return 0;
         }
 
         public List<InterestMapping> GetInterestMaps(string degreeName)

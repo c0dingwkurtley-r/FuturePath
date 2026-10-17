@@ -22,7 +22,7 @@ namespace FuturePath.Database
             adapter = new SqlDataAdapter();
         }
 
-        public void SubmitInterestResponse(string email, List<LearnerInterestResponse> responses)
+        public bool SubmitInterestResponse(string email, List<LearnerInterestResponse> responses)
         {
             string sql = "INSERT INTO LearnerInterestResponse (Email, QuestionNum, Response) VALUES (@Email, @QuestionNum, @Response)";
 
@@ -38,6 +38,7 @@ namespace FuturePath.Database
                     cmd.ExecuteNonQuery();
                     conn.Close();
                 }
+                return true;
             }
         }
         public List<LearnerInterestResponse> GetLearnerInterestResponse(string email)
