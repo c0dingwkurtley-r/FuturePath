@@ -17,6 +17,7 @@ namespace FuturePath.Presentation
         private FundingOptions _fundingForm;
         private LearnerAdvisorySummary _summaryForm;
         private FacultyAndDegree _facultyForm;
+        private frmStudentLogin _loginForm;
         private AdvisoryHandler _handler;
         #endregion
 
@@ -37,7 +38,12 @@ namespace FuturePath.Presentation
             _handler = new AdvisoryHandler(session);
             _facultyForm = prev;
         }
-
+        public LearnerAdvisoryOutcome(AdvisorySession session, frmStudentLogin prev)
+        {
+            InitializeComponent();
+            _handler = new AdvisoryHandler(session);
+            _loginForm = prev;
+        }
         private void LearnerAdvisoryOutcome_Load(object sender, EventArgs e)
         {
             tbxOutcome.Text = _handler.generateAdvisoryOutcome();
