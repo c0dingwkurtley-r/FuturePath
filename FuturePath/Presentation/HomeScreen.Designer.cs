@@ -1,4 +1,4 @@
-﻿namespace FuturePath
+﻿namespace FuturePath.Presentation
 {
     partial class HomeScreen
     {

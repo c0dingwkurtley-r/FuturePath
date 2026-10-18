@@ -16,6 +16,7 @@ namespace FuturePath.Presentation
         #region Varibles
         private FundingOptions _fundingForm;
         private LearnerAdvisorySummary _summaryForm;
+        private FacultyAndDegree _facultyForm;
         private AdvisoryHandler _handler;
         #endregion
 
@@ -30,10 +31,11 @@ namespace FuturePath.Presentation
             InitializeComponent();
         }
 
-        public LearnerAdvisoryOutcome(AdvisorySession session)
+        public LearnerAdvisoryOutcome(AdvisorySession session, FacultyAndDegree prev)
         {
             InitializeComponent();
             _handler = new AdvisoryHandler(session);
+            _facultyForm = prev;
         }
 
         private void LearnerAdvisoryOutcome_Load(object sender, EventArgs e)
@@ -62,6 +64,15 @@ namespace FuturePath.Presentation
 
             _summaryForm.Show();
             this.Hide();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (_facultyForm != null)
+            {
+                _facultyForm.Show();
+                this.Hide();
+            }
         }
     }
 }
