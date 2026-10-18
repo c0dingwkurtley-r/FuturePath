@@ -100,6 +100,7 @@ namespace FuturePath.Business
 
             //if all criteria are met
             outcome.AppendLine("You are a strong match for this degree!");
+            outcome.AppendLine("You are a " + (calcOverallScore() * 100) + "% match with this degree.");
             outcome.AppendLine("===================================");
             outcome.AppendLine();
             outcome.AppendLine("Additionally, some alternative degrees that you may be interested in are listed alongside.");
@@ -128,9 +129,31 @@ namespace FuturePath.Business
 
         public string generateAlternatives()
         {
-            string alternatives = "";
+            List<string> alternatives = new List<string>();
 
-            return alternatives;
+            List<string> learnerInterests = getLearnerInterestCats();
+
+            foreach (string interest in learnerInterests)
+            {
+                List<int> degreeIDS = degreeDA.InterestDegree(interest);
+                List<int> uniqueDegreeIDS = degreeIDS.Distinct().ToList();
+
+                foreach (int ID in uniqueDegreeIDS)
+                {
+                    alternatives.Add(degreeDA.GetDegreeName(ID));
+                }
+            }
+
+            List<string> uniqueAlts = alternatives.Distinct().ToList();
+
+            StringBuilder output = new StringBuilder();
+
+            foreach (string alt in uniqueAlts)
+            {
+                output.AppendLine(alt);
+            }
+
+            return output.ToString();
         }
 
         #endregion
