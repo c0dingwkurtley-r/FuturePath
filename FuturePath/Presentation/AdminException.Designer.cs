@@ -36,8 +36,8 @@
             this.databaseMaintenanceToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tbxException = new System.Windows.Forms.TextBox();
             this.btnLogOut = new System.Windows.Forms.Button();
-            this.cbxGrade = new System.Windows.Forms.ComboBox();
-            this.cbxEligibility = new System.Windows.Forms.ComboBox();
+            this.cmbGrade = new System.Windows.Forms.ComboBox();
+            this.cmbEligibility = new System.Windows.Forms.ComboBox();
             this.btnFilter = new System.Windows.Forms.Button();
             this.btnClearFilter = new System.Windows.Forms.Button();
             this.msException.SuspendLayout();
@@ -110,24 +110,27 @@
             this.btnLogOut.TabIndex = 4;
             this.btnLogOut.Text = "Log Out";
             this.btnLogOut.UseVisualStyleBackColor = true;
+            this.btnLogOut.Click += new System.EventHandler(this.btnLogOut_Click);
             // 
-            // cbxGrade
+            // cmbGrade
             // 
-            this.cbxGrade.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbxGrade.FormattingEnabled = true;
-            this.cbxGrade.Location = new System.Drawing.Point(631, 120);
-            this.cbxGrade.Name = "cbxGrade";
-            this.cbxGrade.Size = new System.Drawing.Size(149, 28);
-            this.cbxGrade.TabIndex = 5;
+            this.cmbGrade.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbGrade.FormattingEnabled = true;
+            this.cmbGrade.Location = new System.Drawing.Point(279, 120);
+            this.cmbGrade.Name = "cmbGrade";
+            this.cmbGrade.Size = new System.Drawing.Size(149, 28);
+            this.cmbGrade.TabIndex = 5;
+            this.cmbGrade.Text = "Grade";
             // 
-            // cbxEligibility
+            // cmbEligibility
             // 
-            this.cbxEligibility.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbxEligibility.FormattingEnabled = true;
-            this.cbxEligibility.Location = new System.Drawing.Point(786, 120);
-            this.cbxEligibility.Name = "cbxEligibility";
-            this.cbxEligibility.Size = new System.Drawing.Size(191, 28);
-            this.cbxEligibility.TabIndex = 6;
+            this.cmbEligibility.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbEligibility.FormattingEnabled = true;
+            this.cmbEligibility.Location = new System.Drawing.Point(616, 119);
+            this.cmbEligibility.Name = "cmbEligibility";
+            this.cmbEligibility.Size = new System.Drawing.Size(191, 28);
+            this.cmbEligibility.TabIndex = 6;
+            this.cmbEligibility.Text = "Eligibility";
             // 
             // btnFilter
             // 
@@ -138,6 +141,7 @@
             this.btnFilter.TabIndex = 7;
             this.btnFilter.Text = "Filter";
             this.btnFilter.UseVisualStyleBackColor = true;
+            this.btnFilter.Click += new System.EventHandler(this.btnFilter_Click);
             // 
             // btnClearFilter
             // 
@@ -148,6 +152,7 @@
             this.btnClearFilter.TabIndex = 8;
             this.btnClearFilter.Text = "Clear Filter";
             this.btnClearFilter.UseVisualStyleBackColor = true;
+            this.btnClearFilter.Click += new System.EventHandler(this.btnClearFilter_Click);
             // 
             // AdminException
             // 
@@ -157,8 +162,8 @@
             this.ClientSize = new System.Drawing.Size(1271, 630);
             this.Controls.Add(this.btnClearFilter);
             this.Controls.Add(this.btnFilter);
-            this.Controls.Add(this.cbxEligibility);
-            this.Controls.Add(this.cbxGrade);
+            this.Controls.Add(this.cmbEligibility);
+            this.Controls.Add(this.cmbGrade);
             this.Controls.Add(this.btnLogOut);
             this.Controls.Add(this.tbxException);
             this.Controls.Add(this.label1);
@@ -166,6 +171,7 @@
             this.MainMenuStrip = this.msException;
             this.Name = "AdminException";
             this.Text = "AdminException";
+            this.Load += new System.EventHandler(this.AdminException_Load);
             this.msException.ResumeLayout(false);
             this.msException.PerformLayout();
             this.ResumeLayout(false);
@@ -183,8 +189,8 @@
         private System.Windows.Forms.ToolStripMenuItem databaseMaintenanceToolStripMenuItem;
         private System.Windows.Forms.TextBox tbxException;
         private System.Windows.Forms.Button btnLogOut;
-        private System.Windows.Forms.ComboBox cbxGrade;
-        private System.Windows.Forms.ComboBox cbxEligibility;
+        private System.Windows.Forms.ComboBox cmbGrade;
+        private System.Windows.Forms.ComboBox cmbEligibility;
         private System.Windows.Forms.Button btnFilter;
         private System.Windows.Forms.Button btnClearFilter;
     }

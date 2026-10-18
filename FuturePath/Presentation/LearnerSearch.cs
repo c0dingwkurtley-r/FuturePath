@@ -47,5 +47,32 @@ namespace FuturePath.Presentation
         {
 
         }
+
+        private void btnLearnerSearchLogOut_Click(object sender, EventArgs e)
+        {
+            HomeScreen home = new HomeScreen();
+            home.Show();
+            this.Hide();
+        }
+
+        private void exceptionReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AdvisorExceptionReport exceptionReportForm = new AdvisorExceptionReport();
+            exceptionReportForm.Show();
+            this.Hide();
+
+        }
+
+        private void learnerSearchToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void summaryReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SummaryReport SummaryReportForm = new SummaryReport();
+            SummaryReportForm.Show();
+            this.Hide();
+        }
     }
 }

@@ -75,18 +75,21 @@
             this.exceptionReportToolStripMenuItem.Name = "exceptionReportToolStripMenuItem";
             this.exceptionReportToolStripMenuItem.Size = new System.Drawing.Size(137, 24);
             this.exceptionReportToolStripMenuItem.Text = "Exception Report";
+            this.exceptionReportToolStripMenuItem.Click += new System.EventHandler(this.exceptionReportToolStripMenuItem_Click);
             // 
             // learnerSearchToolStripMenuItem
             // 
             this.learnerSearchToolStripMenuItem.Name = "learnerSearchToolStripMenuItem";
             this.learnerSearchToolStripMenuItem.Size = new System.Drawing.Size(120, 24);
             this.learnerSearchToolStripMenuItem.Text = "Learner Search";
+            this.learnerSearchToolStripMenuItem.Click += new System.EventHandler(this.learnerSearchToolStripMenuItem_Click);
             // 
             // dataMaintenanceToolStripMenuItem
             // 
             this.dataMaintenanceToolStripMenuItem.Name = "dataMaintenanceToolStripMenuItem";
             this.dataMaintenanceToolStripMenuItem.Size = new System.Drawing.Size(144, 24);
             this.dataMaintenanceToolStripMenuItem.Text = "Data Maintenance";
+            this.dataMaintenanceToolStripMenuItem.Click += new System.EventHandler(this.dataMaintenanceToolStripMenuItem_Click);
             // 
             // tbxSummary
             // 
@@ -105,6 +108,7 @@
             this.btnLogOut.TabIndex = 3;
             this.btnLogOut.Text = "Log Out";
             this.btnLogOut.UseVisualStyleBackColor = true;
+            this.btnLogOut.Click += new System.EventHandler(this.btnLogOut_Click);
             // 
             // AdminSummary
             // 

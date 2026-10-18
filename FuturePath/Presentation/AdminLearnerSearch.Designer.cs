@@ -35,7 +35,7 @@
             this.learnerSearchToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.dataMaintenanceToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.label2 = new System.Windows.Forms.Label();
-            this.tbxSearch = new System.Windows.Forms.TextBox();
+            this.txtSearch = new System.Windows.Forms.TextBox();
             this.btnSearch = new System.Windows.Forms.Button();
             this.tbxLearnerSearch = new System.Windows.Forms.TextBox();
             this.btnLogOut = new System.Windows.Forms.Button();
@@ -72,12 +72,14 @@
             this.summaryReportToolStripMenuItem.Name = "summaryReportToolStripMenuItem";
             this.summaryReportToolStripMenuItem.Size = new System.Drawing.Size(134, 24);
             this.summaryReportToolStripMenuItem.Text = "Summary Report";
+            this.summaryReportToolStripMenuItem.Click += new System.EventHandler(this.summaryReportToolStripMenuItem_Click);
             // 
             // exceptionReportToolStripMenuItem
             // 
             this.exceptionReportToolStripMenuItem.Name = "exceptionReportToolStripMenuItem";
             this.exceptionReportToolStripMenuItem.Size = new System.Drawing.Size(137, 24);
             this.exceptionReportToolStripMenuItem.Text = "Exception Report";
+            this.exceptionReportToolStripMenuItem.Click += new System.EventHandler(this.exceptionReportToolStripMenuItem_Click);
             // 
             // learnerSearchToolStripMenuItem
             // 
@@ -90,6 +92,7 @@
             this.dataMaintenanceToolStripMenuItem.Name = "dataMaintenanceToolStripMenuItem";
             this.dataMaintenanceToolStripMenuItem.Size = new System.Drawing.Size(144, 24);
             this.dataMaintenanceToolStripMenuItem.Text = "Data Maintenance";
+            this.dataMaintenanceToolStripMenuItem.Click += new System.EventHandler(this.dataMaintenanceToolStripMenuItem_Click);
             // 
             // label2
             // 
@@ -103,13 +106,13 @@
             this.label2.Text = "Find learner";
             this.label2.Click += new System.EventHandler(this.label2_Click);
             // 
-            // tbxSearch
+            // txtSearch
             // 
-            this.tbxSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbxSearch.Location = new System.Drawing.Point(105, 137);
-            this.tbxSearch.Name = "tbxSearch";
-            this.tbxSearch.Size = new System.Drawing.Size(800, 27);
-            this.tbxSearch.TabIndex = 4;
+            this.txtSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSearch.Location = new System.Drawing.Point(105, 137);
+            this.txtSearch.Name = "txtSearch";
+            this.txtSearch.Size = new System.Drawing.Size(800, 27);
+            this.txtSearch.TabIndex = 4;
             // 
             // btnSearch
             // 
@@ -120,6 +123,7 @@
             this.btnSearch.TabIndex = 5;
             this.btnSearch.Text = "Search";
             this.btnSearch.UseVisualStyleBackColor = true;
+            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
             // 
             // tbxLearnerSearch
             // 
@@ -138,6 +142,7 @@
             this.btnLogOut.TabIndex = 7;
             this.btnLogOut.Text = "Log Out";
             this.btnLogOut.UseVisualStyleBackColor = true;
+            this.btnLogOut.Click += new System.EventHandler(this.btnLogOut_Click);
             // 
             // LearnerSearch
             // 
@@ -148,7 +153,7 @@
             this.Controls.Add(this.btnLogOut);
             this.Controls.Add(this.tbxLearnerSearch);
             this.Controls.Add(this.btnSearch);
-            this.Controls.Add(this.tbxSearch);
+            this.Controls.Add(this.txtSearch);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.msLearnerSearch);
             this.Controls.Add(this.label1);
@@ -170,7 +175,7 @@
         private System.Windows.Forms.ToolStripMenuItem learnerSearchToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem dataMaintenanceToolStripMenuItem;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox tbxSearch;
+        private System.Windows.Forms.TextBox txtSearch;
         private System.Windows.Forms.Button btnSearch;
         private System.Windows.Forms.TextBox tbxLearnerSearch;
         private System.Windows.Forms.Button btnLogOut;
