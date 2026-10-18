@@ -18,7 +18,6 @@ namespace FuturePath.Presentation
 
         private InformationHandler infoHandler;
         private HomeScreen home;
-        private SummaryReport summary;
 
 
         public AdminLogin()
@@ -103,12 +102,9 @@ namespace FuturePath.Presentation
             }
             else
             {
-                if (summary == null || summary.IsDisposed)
-                {
-                    summary = new SummaryReport(this);
-                }
+                AdminSummary summary = new AdminSummary();
                 summary.Show();
-                this.Hide();
+                this.Close();
             }
         }
 
@@ -119,7 +115,13 @@ namespace FuturePath.Presentation
             {
                 home.Show();
                 this.Hide();
-        }
+            }
+            else
+            {
+                home = new HomeScreen();
+                home.Show();
+                this.Hide();
+            }
     }
     }
 }

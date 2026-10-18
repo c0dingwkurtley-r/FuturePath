@@ -45,6 +45,12 @@ namespace FuturePath.Presentation
                 home.Show();
                 this.Hide();
             }
+            else
+            {
+                home = new HomeScreen();
+                home.Show();
+                this.Hide();
+            }
         }
 
         private void ClearErrorLabels()
@@ -95,13 +101,10 @@ namespace FuturePath.Presentation
                 ShowErrorLabels(errors);
             }
             else
-            {
-                if (summary == null || summary.IsDisposed)
-                {
-                    summary = new SummaryReport(this);
-                }
+            {                
+                summary = new SummaryReport();                
                 summary.Show();
-                this.Hide();
+                this.Close();
             }
         }
 
