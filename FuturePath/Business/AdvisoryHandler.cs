@@ -135,7 +135,7 @@ namespace FuturePath.Business
 
             foreach (string interest in learnerInterests)
             {
-                List<int> degreeIDS = degreeDA.InterestDegree(interest);
+                List<int> degreeIDS = degreeDA.GetInterestDegrees(interest);
                 List<int> uniqueDegreeIDS = degreeIDS.Distinct().ToList();
 
                 foreach (int ID in uniqueDegreeIDS)
