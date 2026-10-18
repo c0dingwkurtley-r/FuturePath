@@ -27,6 +27,8 @@ namespace FuturePath.Presentation
         private SqlDataAdapter adapter;
         private SqlConnection connection;
         private string tableName = "";
+        private int previousTableIndex = -1;
+
 
         public DBMaintain()
         {
@@ -124,7 +126,7 @@ namespace FuturePath.Presentation
 
         private void btnUndo_Click(object sender, EventArgs e)
         {
-            if (tableName == "")
+            if (tableName == "" || !ds.Tables.Contains(tableName))
             {
                 MessageBox.Show("Please select a table first.");
                 return;
@@ -132,12 +134,17 @@ namespace FuturePath.Presentation
 
             dataGridView1.CancelEdit();
             dataGridView1.EndEdit();
+
             ds.Tables[tableName].RejectChanges();
+
             dataGridView1.ReadOnly = true;
             dataGridView1.AllowUserToAddRows = false;
+
             mode = Mode.None;
+
             MessageBox.Show("Changes undone.");
         }
+
 
         private void btnSaveChanges_Click(object sender, EventArgs e)
         {
