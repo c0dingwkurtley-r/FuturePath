@@ -55,12 +55,7 @@ namespace FuturePath.Presentation
             }
         }
 
-        public frmStudentLogin(HomeScreen home)
-        {
-            InitializeComponent();
-            _home = home;
-        }
-
+       
         private void btnStudentLogin_Click(object sender, EventArgs e)
         {
             ClearErrorLabels();
@@ -76,7 +71,7 @@ namespace FuturePath.Presentation
                 {
                     if (outcome == null || outcome.IsDisposed)
                     {
-                        outcome = new LearnerAdvisoryOutcome(infoHandler.Session, null, infoHandler.Learner);
+                        outcome = new LearnerAdvisoryOutcome(infoHandler.Session, this, infoHandler.Learner);
                     }
                     outcome.Show();
                 }

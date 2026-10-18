@@ -39,6 +39,10 @@
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.btnBack = new System.Windows.Forms.Button();
+            this.lblEmailError = new System.Windows.Forms.Label();
+            this.lblIDError = new System.Windows.Forms.Label();
+            this.lblPasswordError = new System.Windows.Forms.Label();
+            this.lblSubmitConfirmation = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // button1
@@ -205,6 +209,10 @@
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.Controls.Add(this.lblSubmitConfirmation);
+            this.Controls.Add(this.lblPasswordError);
+            this.Controls.Add(this.lblIDError);
+            this.Controls.Add(this.lblEmailError);
             this.Name = "AdvisorLogin";
             this.Text = "Career Advisor Login";
             this.Load += new System.EventHandler(this.AdvisorLogin_Load);
@@ -226,5 +234,9 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btnBack;
+        private System.Windows.Forms.Label lblEmailError;
+        private System.Windows.Forms.Label lblIDError;
+        private System.Windows.Forms.Label lblPasswordError;
+        private System.Windows.Forms.Label lblSubmitConfirmation;
     }
 }

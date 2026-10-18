@@ -65,12 +65,6 @@ namespace FuturePath.Presentation
 
         }
 
-        public AdminLogin(HomeScreen home)
-        {
-            InitializeComponent();
-            _home = home;
-        }
-
         private void label2_Click(object sender, EventArgs e)
         {
 
@@ -117,5 +111,15 @@ namespace FuturePath.Presentation
                 this.Hide();
             }
         }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            //back
+            if (home != null)
+            {
+                home.Show();
+                this.Hide();
+        }
+    }
     }
 }

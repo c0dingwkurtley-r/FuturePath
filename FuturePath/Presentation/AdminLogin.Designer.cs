@@ -39,6 +39,11 @@ namespace FuturePath.Presentation
             this.txtPassword = new System.Windows.Forms.TextBox();
             this.button1 = new System.Windows.Forms.Button();
             this.btnBack = new System.Windows.Forms.Button();
+            this.lblEmailError = new System.Windows.Forms.Label();
+            this.lblIDError = new System.Windows.Forms.Label();
+            this.lblPasswordError = new System.Windows.Forms.Label();
+            this.lblSubmitConfirmation = new System.Windows.Forms.Label();
+
             this.SuspendLayout();
             // 
             // label1
@@ -207,6 +212,10 @@ namespace FuturePath.Presentation
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.Controls.Add(this.lblSubmitConfirmation);
+            this.Controls.Add(this.lblPasswordError);
+            this.Controls.Add(this.lblIDError);
+            this.Controls.Add(this.lblEmailError);
             this.Name = "AdminLogin";
             this.Text = "System Administor Login";
             this.Load += new System.EventHandler(this.AdminLogin_Load);
@@ -228,6 +237,10 @@ namespace FuturePath.Presentation
         private System.Windows.Forms.TextBox txtPassword;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button btnBack;
+        private System.Windows.Forms.Label lblEmailError;
+        private System.Windows.Forms.Label lblIDError;
+        private System.Windows.Forms.Label lblPasswordError;
+        private System.Windows.Forms.Label lblSubmitConfirmation;
     }
 }
 

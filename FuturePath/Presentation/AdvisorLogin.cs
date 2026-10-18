@@ -31,12 +31,7 @@ namespace FuturePath.Presentation
             infoHandler = new InformationHandler();
         }
 
-        public AdvisorLogin(HomeScreen home)
-        {
-            InitializeComponent();
-            _home = home;
-        }
-
+     
         private void label2_Click(object sender, EventArgs e)
         {
 
