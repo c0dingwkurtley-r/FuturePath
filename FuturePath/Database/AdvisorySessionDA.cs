@@ -118,7 +118,7 @@ namespace FuturePath.Database
                             string PreferredProgramme = preferredProgramme;
                             
 
-                            AdvisorySession session = new AdvisorySession(sesId, Email, PreferredProgramme, faculty, AdvisoryOutcome, fundingInfo, Convert.ToDateTime(reader["SessionTime"]));
+                            AdvisorySession session = new AdvisorySession(Email, PreferredProgramme, faculty, AdvisoryOutcome, fundingInfo, Convert.ToDateTime(reader["SessionTime"]));
 
                             return session;
                         }

@@ -8,7 +8,6 @@ namespace FuturePath.Business
 {
     public class AdvisorySession
     {
-        private int sesId;
         private string email;
         private string degree;
         private string preferredFaculty;
@@ -70,13 +69,12 @@ namespace FuturePath.Business
         #endregion
 
         #region Methods
-        public AdvisorySession(int sesId, string email, string preferredProgramme, string faculty, string advisoryOutcome, bool showFunding, DateTime sessionDate)
+        public AdvisorySession( string email, string preferredProgramme, string faculty, string advisoryOutcome, bool showFunding, DateTime sessionDate)
         {
-            this.sesId = sesId;
             this.email = email;
             this.advisoryOutcome = advisoryOutcome;
             this.preferredProgramme = preferredProgramme;
-            this.faculty = faculty;
+            this.preferredFaculty = faculty;
             this.showFunding = showFunding;
             this.sessionDate = sessionDate;
         }

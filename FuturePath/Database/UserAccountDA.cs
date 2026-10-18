@@ -25,59 +25,21 @@ namespace FuturePath.Database
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }
-        public bool AddLearner(string name, string surname, string email, string password, int grade)
-        {
-            try
-            {
-                conn.Open();
-                string query = @"INSERT INTO Learners (Name, Surname, Email, Password, Grade) VALUES (@Name, @Surname, @Email, @Password, @Grade)";
-                SqlCommand command = new SqlCommand(query, conn);
-                command.Parameters.AddWithValue("@Name", name);
-                command.Parameters.AddWithValue("@Surname", surname);
-                command.Parameters.AddWithValue("@Email", email);
-                command.Parameters.AddWithValue("@Password", password);
-                command.Parameters.AddWithValue("@Grade", grade);
 
-                int rowsAffected = command.ExecuteNonQuery();
-                if (rowsAffected > 0)
-                {
-                    //Console.WriteLine("Learner added successfully.");
-                    return true;
-                }
-                else
-                {
-                    //Console.WriteLine("Failed to add learner.");
-                    return false;
-                }
-            }
-            catch (Exception ex)
-            {
-                //Console.WriteLine("Error: " + ex.Message);
-                return false;
-            }
-            finally
-            {
-                if (conn != null && conn.State == ConnectionState.Open)
-                {
-                    conn.Close();
-                }
-            }
-        }
-
-        public bool AddLearner(string name, string surname, string email, string password, string school, string province, int grade)
+        public bool AddLearner(Learner learner)
         {
             try
             {
                 conn.Open();
                 string query = @"INSERT INTO Learners (Name, Surname, Email, Password, School, Province, Grade) VALUES (@Name, @Surname, @Email, @Password, @School, @Province, @Grade)";
                 SqlCommand command = new SqlCommand(query, conn);
-                command.Parameters.AddWithValue("@Name", name);
-                command.Parameters.AddWithValue("@Surname", surname);
-                command.Parameters.AddWithValue("@Email", email);
-                command.Parameters.AddWithValue("@Password", password);
-                command.Parameters.AddWithValue("@School", school);
-                command.Parameters.AddWithValue("@Province", province);
-                command.Parameters.AddWithValue("@Grade", grade);
+                command.Parameters.AddWithValue("@Name", learner.Name);
+                command.Parameters.AddWithValue("@Surname", learner.Surname);
+                command.Parameters.AddWithValue("@Email", learner.Email);
+                command.Parameters.AddWithValue("@Password", learner.Password);
+                command.Parameters.AddWithValue("@School", learner.SchoolName);
+                command.Parameters.AddWithValue("@Province", learner.Province);
+                command.Parameters.AddWithValue("@Grade", learner.Grade);
                 int rowsAffected = command.ExecuteNonQuery();
                 if (rowsAffected > 0)
                 {
