@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             this.label1 = new System.Windows.Forms.Label();
-            this.fundingBack = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
-            this.funding = new System.Windows.Forms.TextBox();
+            this.btnBack = new System.Windows.Forms.Button();
+            this.btnSummary = new System.Windows.Forms.Button();
+            this.tbxFunding = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // label1
@@ -41,37 +41,39 @@
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.Location = new System.Drawing.Point(465, 39);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(341, 52);
+            this.label1.Size = new System.Drawing.Size(338, 51);
             this.label1.TabIndex = 0;
             this.label1.Text = "Funding Options";
             // 
-            // fundingBack
+            // btnBack
             // 
-            this.fundingBack.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.fundingBack.Location = new System.Drawing.Point(12, 582);
-            this.fundingBack.Name = "fundingBack";
-            this.fundingBack.Size = new System.Drawing.Size(110, 36);
-            this.fundingBack.TabIndex = 1;
-            this.fundingBack.Text = "Back";
-            this.fundingBack.UseVisualStyleBackColor = true;
+            this.btnBack.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBack.Location = new System.Drawing.Point(12, 582);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new System.Drawing.Size(110, 36);
+            this.btnBack.TabIndex = 1;
+            this.btnBack.Text = "Back";
+            this.btnBack.UseVisualStyleBackColor = true;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
-            // button1
+            // btnSummary
             // 
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(1090, 585);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(169, 33);
-            this.button1.TabIndex = 2;
-            this.button1.Text = "View Summary";
-            this.button1.UseVisualStyleBackColor = true;
+            this.btnSummary.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSummary.Location = new System.Drawing.Point(1090, 585);
+            this.btnSummary.Name = "btnSummary";
+            this.btnSummary.Size = new System.Drawing.Size(169, 33);
+            this.btnSummary.TabIndex = 2;
+            this.btnSummary.Text = "View Summary";
+            this.btnSummary.UseVisualStyleBackColor = true;
+            this.btnSummary.Click += new System.EventHandler(this.btnSummary_Click);
             // 
-            // funding
+            // tbxFunding
             // 
-            this.funding.Location = new System.Drawing.Point(110, 119);
-            this.funding.Multiline = true;
-            this.funding.Name = "funding";
-            this.funding.Size = new System.Drawing.Size(1051, 407);
-            this.funding.TabIndex = 3;
+            this.tbxFunding.Location = new System.Drawing.Point(110, 119);
+            this.tbxFunding.Multiline = true;
+            this.tbxFunding.Name = "tbxFunding";
+            this.tbxFunding.Size = new System.Drawing.Size(1051, 407);
+            this.tbxFunding.TabIndex = 3;
             // 
             // FundingOptions
             // 
@@ -79,12 +81,13 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.MidnightBlue;
             this.ClientSize = new System.Drawing.Size(1271, 630);
-            this.Controls.Add(this.funding);
-            this.Controls.Add(this.button1);
-            this.Controls.Add(this.fundingBack);
+            this.Controls.Add(this.tbxFunding);
+            this.Controls.Add(this.btnSummary);
+            this.Controls.Add(this.btnBack);
             this.Controls.Add(this.label1);
             this.Name = "FundingOptions";
             this.Text = "Funding Options";
+            this.Load += new System.EventHandler(this.FundingOptions_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -93,8 +96,8 @@
         #endregion
 
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button fundingBack;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.TextBox funding;
+        private System.Windows.Forms.Button btnBack;
+        private System.Windows.Forms.Button btnSummary;
+        private System.Windows.Forms.TextBox tbxFunding;
     }
 }

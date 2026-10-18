@@ -29,20 +29,20 @@
         private void InitializeComponent()
         {
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.Outcome = new System.Windows.Forms.TextBox();
+            this.tbxOutcome = new System.Windows.Forms.TextBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.Alternatives = new System.Windows.Forms.TextBox();
+            this.tbxAlternatives = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
+            this.btnFunding = new System.Windows.Forms.Button();
+            this.btnSummary = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.SuspendLayout();
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.Outcome);
+            this.groupBox1.Controls.Add(this.tbxOutcome);
             this.groupBox1.ForeColor = System.Drawing.Color.White;
             this.groupBox1.Location = new System.Drawing.Point(124, 131);
             this.groupBox1.Name = "groupBox1";
@@ -51,17 +51,17 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Advisory Outcome";
             // 
-            // Outcome
+            // tbxOutcome
             // 
-            this.Outcome.Location = new System.Drawing.Point(6, 21);
-            this.Outcome.Multiline = true;
-            this.Outcome.Name = "Outcome";
-            this.Outcome.Size = new System.Drawing.Size(510, 377);
-            this.Outcome.TabIndex = 0;
+            this.tbxOutcome.Location = new System.Drawing.Point(6, 21);
+            this.tbxOutcome.Multiline = true;
+            this.tbxOutcome.Name = "tbxOutcome";
+            this.tbxOutcome.Size = new System.Drawing.Size(510, 377);
+            this.tbxOutcome.TabIndex = 0;
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.Alternatives);
+            this.groupBox2.Controls.Add(this.tbxAlternatives);
             this.groupBox2.ForeColor = System.Drawing.Color.White;
             this.groupBox2.Location = new System.Drawing.Point(678, 131);
             this.groupBox2.Name = "groupBox2";
@@ -70,13 +70,13 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Alternatives";
             // 
-            // Alternatives
+            // tbxAlternatives
             // 
-            this.Alternatives.Location = new System.Drawing.Point(6, 21);
-            this.Alternatives.Multiline = true;
-            this.Alternatives.Name = "Alternatives";
-            this.Alternatives.Size = new System.Drawing.Size(456, 377);
-            this.Alternatives.TabIndex = 0;
+            this.tbxAlternatives.Location = new System.Drawing.Point(6, 21);
+            this.tbxAlternatives.Multiline = true;
+            this.tbxAlternatives.Name = "tbxAlternatives";
+            this.tbxAlternatives.Size = new System.Drawing.Size(456, 377);
+            this.tbxAlternatives.TabIndex = 0;
             // 
             // label1
             // 
@@ -99,25 +99,27 @@
             this.button1.Text = "Back";
             this.button1.UseVisualStyleBackColor = true;
             // 
-            // button2
+            // btnFunding
             // 
-            this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button2.Location = new System.Drawing.Point(896, 582);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(196, 36);
-            this.button2.TabIndex = 4;
-            this.button2.Text = "View Funding Options";
-            this.button2.UseVisualStyleBackColor = true;
+            this.btnFunding.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnFunding.Location = new System.Drawing.Point(896, 582);
+            this.btnFunding.Name = "btnFunding";
+            this.btnFunding.Size = new System.Drawing.Size(196, 36);
+            this.btnFunding.TabIndex = 4;
+            this.btnFunding.Text = "View Funding Options";
+            this.btnFunding.UseVisualStyleBackColor = true;
+            this.btnFunding.Click += new System.EventHandler(this.btnFunding_Click);
             // 
-            // button3
+            // btnSummary
             // 
-            this.button3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button3.Location = new System.Drawing.Point(1116, 582);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(143, 36);
-            this.button3.TabIndex = 5;
-            this.button3.Text = "View Summary";
-            this.button3.UseVisualStyleBackColor = true;
+            this.btnSummary.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSummary.Location = new System.Drawing.Point(1116, 582);
+            this.btnSummary.Name = "btnSummary";
+            this.btnSummary.Size = new System.Drawing.Size(143, 36);
+            this.btnSummary.TabIndex = 5;
+            this.btnSummary.Text = "View Summary";
+            this.btnSummary.UseVisualStyleBackColor = true;
+            this.btnSummary.Click += new System.EventHandler(this.btnSummary_Click);
             // 
             // LearnerAdvisoryOutcome
             // 
@@ -125,8 +127,8 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.MidnightBlue;
             this.ClientSize = new System.Drawing.Size(1271, 630);
-            this.Controls.Add(this.button3);
-            this.Controls.Add(this.button2);
+            this.Controls.Add(this.btnSummary);
+            this.Controls.Add(this.btnFunding);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.groupBox2);
@@ -149,9 +151,9 @@
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.TextBox Outcome;
-        private System.Windows.Forms.TextBox Alternatives;
+        private System.Windows.Forms.Button btnFunding;
+        private System.Windows.Forms.Button btnSummary;
+        private System.Windows.Forms.TextBox tbxOutcome;
+        private System.Windows.Forms.TextBox tbxAlternatives;
     }
 }

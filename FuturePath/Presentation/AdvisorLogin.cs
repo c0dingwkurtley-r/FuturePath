@@ -12,9 +12,17 @@ namespace FuturePath.Presentation
 {
     public partial class AdvisorLogin : Form
     {
+        private HomeScreen _home;
+
         public AdvisorLogin()
         {
             InitializeComponent();
+        }
+
+        public AdvisorLogin(HomeScreen home)
+        {
+            InitializeComponent();
+            _home = home;
         }
 
         private void label2_Click(object sender, EventArgs e)
@@ -22,9 +30,10 @@ namespace FuturePath.Presentation
 
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void btnBack_Click(object sender, EventArgs e)
         {
-
+            _home.Show();
+            this.Hide();
         }
     }
 }

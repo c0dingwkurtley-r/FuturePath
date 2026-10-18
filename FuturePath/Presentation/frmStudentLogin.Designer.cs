@@ -171,6 +171,7 @@
             this.Controls.Add(this.btnStudentSignUp);
             this.Name = "frmStudentLogin";
             this.Text = "StudentLogin/SignUp";
+            this.Load += new System.EventHandler(this.frmStudentLogin_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
