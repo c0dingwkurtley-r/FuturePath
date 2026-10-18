@@ -135,7 +135,7 @@
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Name = "LearnerAdvisoryOutcome";
-            this.Text = "Advisory Outcome";
+            this.Text = "  ";
             this.Load += new System.EventHandler(this.LearnerAdvisoryOutcome_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();

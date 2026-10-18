@@ -42,6 +42,8 @@ namespace FuturePath.Presentation
         {
             tbxOutcome.Text = _handler.generateAdvisoryOutcome();
             tbxAlternatives.Text = _handler.generateAlternatives();
+            _handler.SaveRecResult();
+            _handler.SaveSession();
         }
 
         private void btnFunding_Click(object sender, EventArgs e)

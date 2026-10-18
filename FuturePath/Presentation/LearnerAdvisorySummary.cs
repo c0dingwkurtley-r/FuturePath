@@ -8,6 +8,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
+using FuturePath.Database;
 
 namespace FuturePath.Presentation
 {
@@ -47,6 +49,17 @@ namespace FuturePath.Presentation
         {
             _prevForm.Show();
             this.Hide();
+        }
+
+        private void btnExport_Click(object sender, EventArgs e)
+        {
+            string email = _handler._advisorySession.Email;
+            string export = _handler.generateAdvisorySummary();
+
+            File.WriteAllText($"{email}.txt", export);
+            ExportReportDA exportReportDA = new ExportReportDA();
+
+            exportReportDA.SubmitReport(email);
         }
     }
 }
