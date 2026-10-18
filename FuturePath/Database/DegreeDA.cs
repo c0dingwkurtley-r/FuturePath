@@ -6,6 +6,7 @@ using FuturePath.Business;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Configuration;
 
 namespace FuturePath.Database
 {
@@ -17,7 +18,7 @@ namespace FuturePath.Database
 
         public DegreeDA()
         {
-            conn = new SqlConnection("Data Source=(LocalDB)\\MSSQLLocalDB;Initial Catalog=FuturePathDB;Integrated Security=True");
+            conn = new SqlConnection(ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString);
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }

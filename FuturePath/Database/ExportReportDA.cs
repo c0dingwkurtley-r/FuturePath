@@ -5,6 +5,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Configuration;
 
 namespace FuturePath.Database
 {
@@ -16,7 +17,7 @@ namespace FuturePath.Database
 
         public ExportReportDA()
         {
-            conn = new SqlConnection("Data Source=DESKTOP-3J9K0F2;Initial Catalog=FuturePath;Integrated Security=True");
+            conn = new SqlConnection(ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString);
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }

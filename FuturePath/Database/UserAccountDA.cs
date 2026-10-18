@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
+using System.Configuration;
 
 namespace FuturePath.Database
 {
@@ -21,7 +22,7 @@ namespace FuturePath.Database
 
         public UserAccountDA()
         {
-            conn = new SqlConnection("Data Source=DESKTOP-3J9K0F2;Initial Catalog=FuturePath;Integrated Security=True");
+            conn = new SqlConnection(ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString);
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }
@@ -31,7 +32,7 @@ namespace FuturePath.Database
             try
             {
                 conn.Open();
-                string query = @"INSERT INTO Learners (Name, Surname, Email, Password, School, Province, Grade) VALUES (@Name, @Surname, @Email, @Password, @School, @Province, @Grade)";
+                string query = @"INSERT INTO Learner (Name, Surname, LearnerEmail, Password, School, Province, Grade) VALUES (@Name, @Surname, @Email, @Password, @School, @Province, @Grade)";
                 SqlCommand command = new SqlCommand(query, conn);
                 command.Parameters.AddWithValue("@Name", learner.Name);
                 command.Parameters.AddWithValue("@Surname", learner.Surname);
@@ -72,7 +73,7 @@ namespace FuturePath.Database
         public Learner VerifyLogin(string email, string password)
         {
             //student login
-            string sql = @"SELECT FirstName, Surname, Password, LearnerEmail, Grade, School, Province FROM Learner WHERE Email = @Email";
+            string sql = @"SELECT FirstName, Surname, Password, LearnerEmail, Grade, School, Province FROM Learner WHERE LearnerEmail = @Email";
 
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
@@ -139,7 +140,7 @@ namespace FuturePath.Database
         }
         public bool FindLearner(string email)
         {
-            string sql = @"SELECT FirstName, Surname, Password, LearnerEmail, Grade, School, Province FROM Learner WHERE Email = @Email";
+            string sql = @"SELECT FirstName, Surname, Password, LearnerEmail, Grade, School, Province FROM Learner WHERE LearnerEmail = @Email";
 
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
