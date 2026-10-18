@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             this.button1 = new System.Windows.Forms.Button();
-            this.password = new System.Windows.Forms.TextBox();
-            this.adminID = new System.Windows.Forms.TextBox();
-            this.email = new System.Windows.Forms.TextBox();
+            this.txtPassword = new System.Windows.Forms.TextBox();
+            this.txtID = new System.Windows.Forms.TextBox();
+            this.txtEmail = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
@@ -39,6 +39,10 @@
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.button2 = new System.Windows.Forms.Button();
+            this.lblEmailError = new System.Windows.Forms.Label();
+            this.lblPasswordError = new System.Windows.Forms.Label();
+            this.lblIDError = new System.Windows.Forms.Label();
+            this.lblSubmitConfirmation = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // button1
@@ -49,27 +53,30 @@
             this.button1.TabIndex = 19;
             this.button1.Text = "LOG IN";
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
-            // password
+            // txtPassword
             // 
-            this.password.Location = new System.Drawing.Point(439, 426);
-            this.password.Name = "password";
-            this.password.Size = new System.Drawing.Size(344, 22);
-            this.password.TabIndex = 18;
+            this.txtPassword.Location = new System.Drawing.Point(439, 426);
+            this.txtPassword.Name = "txtPassword";
+            this.txtPassword.PasswordChar = '*';
+            this.txtPassword.Size = new System.Drawing.Size(344, 22);
+            this.txtPassword.TabIndex = 18;
+            this.txtPassword.UseSystemPasswordChar = true;
             // 
-            // adminID
+            // txtID
             // 
-            this.adminID.Location = new System.Drawing.Point(439, 324);
-            this.adminID.Name = "adminID";
-            this.adminID.Size = new System.Drawing.Size(344, 22);
-            this.adminID.TabIndex = 17;
+            this.txtID.Location = new System.Drawing.Point(439, 324);
+            this.txtID.Name = "txtID";
+            this.txtID.Size = new System.Drawing.Size(344, 22);
+            this.txtID.TabIndex = 17;
             // 
-            // email
+            // txtEmail
             // 
-            this.email.Location = new System.Drawing.Point(439, 226);
-            this.email.Name = "email";
-            this.email.Size = new System.Drawing.Size(344, 22);
-            this.email.TabIndex = 16;
+            this.txtEmail.Location = new System.Drawing.Point(439, 226);
+            this.txtEmail.Name = "txtEmail";
+            this.txtEmail.Size = new System.Drawing.Size(344, 22);
+            this.txtEmail.TabIndex = 16;
             // 
             // label6
             // 
@@ -134,7 +141,7 @@
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.Location = new System.Drawing.Point(497, 39);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(249, 52);
+            this.label1.Size = new System.Drawing.Size(246, 51);
             this.label1.TabIndex = 10;
             this.label1.Text = "Future Path";
             // 
@@ -149,17 +156,57 @@
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
+            // lblEmailError
+            // 
+            this.lblEmailError.AutoSize = true;
+            this.lblEmailError.ForeColor = System.Drawing.Color.Red;
+            this.lblEmailError.Location = new System.Drawing.Point(813, 226);
+            this.lblEmailError.Name = "lblEmailError";
+            this.lblEmailError.Size = new System.Drawing.Size(0, 16);
+            this.lblEmailError.TabIndex = 21;
+            // 
+            // lblPasswordError
+            // 
+            this.lblPasswordError.AutoSize = true;
+            this.lblPasswordError.ForeColor = System.Drawing.Color.Red;
+            this.lblPasswordError.Location = new System.Drawing.Point(813, 330);
+            this.lblPasswordError.Name = "lblPasswordError";
+            this.lblPasswordError.Size = new System.Drawing.Size(0, 16);
+            this.lblPasswordError.TabIndex = 22;
+            // 
+            // lblIDError
+            // 
+            this.lblIDError.AutoSize = true;
+            this.lblIDError.ForeColor = System.Drawing.Color.Red;
+            this.lblIDError.Location = new System.Drawing.Point(813, 432);
+            this.lblIDError.Name = "lblIDError";
+            this.lblIDError.Size = new System.Drawing.Size(0, 16);
+            this.lblIDError.TabIndex = 23;
+            // 
+            // lblSubmitConfirmation
+            // 
+            this.lblSubmitConfirmation.AutoSize = true;
+            this.lblSubmitConfirmation.ForeColor = System.Drawing.Color.Red;
+            this.lblSubmitConfirmation.Location = new System.Drawing.Point(699, 517);
+            this.lblSubmitConfirmation.Name = "lblSubmitConfirmation";
+            this.lblSubmitConfirmation.Size = new System.Drawing.Size(0, 16);
+            this.lblSubmitConfirmation.TabIndex = 24;
+            // 
             // AdvisorLogin
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.MidnightBlue;
             this.ClientSize = new System.Drawing.Size(1271, 630);
+            this.Controls.Add(this.lblSubmitConfirmation);
+            this.Controls.Add(this.lblIDError);
+            this.Controls.Add(this.lblPasswordError);
+            this.Controls.Add(this.lblEmailError);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
-            this.Controls.Add(this.password);
-            this.Controls.Add(this.adminID);
-            this.Controls.Add(this.email);
+            this.Controls.Add(this.txtPassword);
+            this.Controls.Add(this.txtID);
+            this.Controls.Add(this.txtEmail);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.label4);
@@ -168,6 +215,7 @@
             this.Controls.Add(this.label1);
             this.Name = "AdvisorLogin";
             this.Text = "Career Advisor Login";
+            this.Load += new System.EventHandler(this.AdvisorLogin_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -176,9 +224,9 @@
         #endregion
 
         private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.TextBox password;
-        private System.Windows.Forms.TextBox adminID;
-        private System.Windows.Forms.TextBox email;
+        private System.Windows.Forms.TextBox txtPassword;
+        private System.Windows.Forms.TextBox txtID;
+        private System.Windows.Forms.TextBox txtEmail;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label4;
@@ -186,5 +234,9 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Label lblEmailError;
+        private System.Windows.Forms.Label lblPasswordError;
+        private System.Windows.Forms.Label lblIDError;
+        private System.Windows.Forms.Label lblSubmitConfirmation;
     }
 }

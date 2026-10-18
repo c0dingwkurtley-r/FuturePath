@@ -13,21 +13,21 @@ namespace FuturePath.Business
     {
 
         #region variables
+        //DAs
         private UserAccountDA userAccDA;
         private LearnerInterestResponseDA learnerInterestResponseDA;
         private LearnerResultDA learnerResultDA;
         private SubjectDA subjectDA;
-
-        private AdvisorySession session;
-        private Learner learner;
-
-        private AdvisorySessionDA advisoryDA;
-
         private FacultyDA facultyDA;
-
         private DegreeDA degreeDA;
-
         private InterestDA interestDA;
+        private AdvisorySessionDA advisoryDA;
+        //users
+        private Learner learner;
+        private bool adminLoggedIn;
+        private bool advisorLoggedIn;
+        //session to pass to advisory handler
+        private AdvisorySession session;
 
         #endregion
 
@@ -36,10 +36,22 @@ namespace FuturePath.Business
         {
             get { return session; }
         }
-
         public Learner Learner
         {
             get { return learner; }
+
+        }
+
+        public bool AdminLoggedIn
+        {
+            get { return adminLoggedIn; }
+
+        }
+
+        public bool AdvisorLoggedIn
+        {
+            get { return advisorLoggedIn; }
+
         }
 
         #endregion
@@ -73,7 +85,7 @@ namespace FuturePath.Business
 
         public List<string> GetFaculties()
         {
-            return facultyDA.readFaculties();
+            return facultyDA.ReadFaculties();
         }
 
         public List<string> GetDegrees(string faculty)
@@ -326,17 +338,135 @@ namespace FuturePath.Business
             {
                 preferedFaculty = null;
             }
-            session = new AdvisorySession();
-            session.Email = learner.Email;
-            session.PreferredProgramme = preferedDegree;
-            session.PreferredFaculty = preferedFaculty;
-
+            session = new AdvisorySession(learner.Email, preferedDegree, preferedFaculty,null, false, DateTime.Now);
             advisoryDA.SaveSession(learner.Email, preferedDegree, preferedFaculty);
             return errors;
 
         }
 
         #endregion
+
+        #region login methods
+        public Dictionary<string, string> LoginLearner(string email, string password)
+        {
+            Dictionary<string, string> errors = new Dictionary<string, string>();
+            //check entered
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                errors["email"] = "Email is required.";
+            }
+            if (string.IsNullOrWhiteSpace(password))
+            {
+                errors["password"] = "Password is required.";
+            }
+            if (errors.Count > 0)
+            {
+                return errors;
+            }
+            Learner found = userAccDA.VerifyLogin(email, password);
+            if (found == null)
+            {
+                errors["login"] = "Invalid login details.";
+            }
+            else
+            {
+
+                learner = found;
+                adminLoggedIn = false;
+                advisorLoggedIn = false;
+                session = advisoryDA.GetAdvisorySession(learner.Email);
+            }
+            return errors;
+        }
+
+        public Dictionary<string, string> LoginAdmin(string email, string password, string adminID)
+        {
+            Dictionary<string, string> errors = new Dictionary<string, string>();
+            //check entered
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                errors["email"] = "Email is required.";
+            }
+
+            if (string.IsNullOrWhiteSpace(adminID))
+            {
+                errors["id"] = "Admin ID is required.";
+            }
+
+            if (string.IsNullOrWhiteSpace(password))
+            {
+                errors["password"] = "Password is required.";
+            }
+
+
+            if (errors.Count > 0)
+            {
+                return errors;
+            }
+            bool found = userAccDA.VerifyLogin(email, adminID, password);
+            if (!found)
+            {
+                errors["login"] = "Invalid login details.";
+            }
+            else
+            {
+                adminLoggedIn = found;
+                learner = null;
+                advisorLoggedIn = false;
+                session = null;
+            }
+            return errors;
+        }
+        public Dictionary<string, string> LoginAdvisor(string email, string password, string advisorID)
+        {
+
+            Dictionary<string, string> errors = new Dictionary<string, string>();
+            //check entered
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                errors["email"] = "Email is required.";
+            }
+
+            if (string.IsNullOrWhiteSpace(advisorID))
+            {
+                errors["id"] = "Advisor ID is required.";
+            }
+
+            if (string.IsNullOrWhiteSpace(password))
+            {
+                errors["password"] = "Password is required.";
+            }
+
+
+            if (errors.Count > 0)
+            {
+                return errors;
+            }
+            bool found = userAccDA.VerifyLogin(email, advisorID, password);
+            if (!found)
+            {
+                errors["login"] = "Invalid login details.";
+            }
+            else
+            {
+                advisorLoggedIn = found;
+                learner = null;
+                adminLoggedIn = false;
+                session = null;
+            }
+            return errors;
+        }
+
+
+        public void Logout()
+        {
+            learner = null;
+            adminLoggedIn = false;
+            advisorLoggedIn = false;
+            session = null;
+        }
+        #endregion
+
 
 
 
