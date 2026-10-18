@@ -169,6 +169,26 @@ namespace FuturePath.Database
             }
             return requirements;
         }
+        public List<int> GetInterestDegrees(string interestCategory)
+        {
+            string sql = @"SELECT DegreeID FROM DegreeInterestMapping WHERE InterestCatName = @InterestCategory";
+            List<int> degreeIDs = new List<int>();
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@InterestCategory", interestCategory);
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        int degreeID = Convert.ToInt16(reader["DegreeID"]);
+                        degreeIDs.Add(degreeID);
+                    }
+                }
+                conn.Close();
+            }
+            return degreeIDs;
+        }
 
     }
 }
