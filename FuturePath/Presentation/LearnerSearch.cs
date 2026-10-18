@@ -52,14 +52,14 @@ namespace FuturePath.Presentation
         {
             HomeScreen home = new HomeScreen();
             home.Show();
-            this.Hide();
+            this.Close();
         }
 
         private void exceptionReportToolStripMenuItem_Click(object sender, EventArgs e)
         {
             AdvisorExceptionReport exceptionReportForm = new AdvisorExceptionReport();
             exceptionReportForm.Show();
-            this.Hide();
+            this.Close();
 
         }
 
@@ -72,7 +72,7 @@ namespace FuturePath.Presentation
         {
             SummaryReport SummaryReportForm = new SummaryReport();
             SummaryReportForm.Show();
-            this.Hide();
+            this.Close();
         }
     }
 }

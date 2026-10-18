@@ -28,7 +28,7 @@ namespace FuturePath.Presentation
         {
             HomeScreen home = new HomeScreen();
             home.Show();
-            this.Hide();
+            this.Close();
         }
 
         private void LoadReport(string eligibility)
