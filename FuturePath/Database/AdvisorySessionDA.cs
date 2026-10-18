@@ -25,21 +25,52 @@ namespace FuturePath.Database
 
         public bool SaveSession(AdvisorySession session)
         {
-            string sql = @"INSERT INTO AdvisorySession (Email, PreferredProgramme, PreferredFaculty, Summary, FundingChoice, SessionTime) VALUES (@Email, @PreferredProgramme, @PreferredFaculty, @Summary, @FundingChoice, @SessionTime)";
-           
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            try
             {
-                cmd.Parameters.AddWithValue("@Email", session.Email);
-                cmd.Parameters.AddWithValue("@PreferredProgramme", session.PreferredProgramme);
-                cmd.Parameters.AddWithValue("@PreferredFaculty", session.PreferredFaculty);
-                cmd.Parameters.AddWithValue("@Summary", session.AdvisoryOutcome);
-                cmd.Parameters.AddWithValue("@FundingChoice", session.ShowFunding);
-                cmd.Parameters.AddWithValue("@SessionTime", session.SessionDate);
-
                 conn.Open();
-                cmd.ExecuteNonQuery();
-                conn.Close();
+
+                string sql2 = @"SELECT RecID FROM RecommendationResult WHERE Email = @Email";
+                
+               int recId;
+
+                using (SqlCommand cmd2 = new SqlCommand(sql2, conn))
+                {
+                    cmd2.Parameters.AddWithValue("@Email", session.Email);
+
+                    object result = cmd2.ExecuteScalar();
+            
+                    recId = Convert.ToInt32(result);
+        
+                }
+
+                string sql = @"INSERT INTO AdvisorySession (RecID, Email, PreferredProgramme, PreferredFaculty, Summary, FundingChoice, SessionTime) VALUES (@RecID, @Email, @PreferredProgramme, @PreferredFaculty, @Summary, @FundingChoice, @SessionTime)";
+
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@RecID", recId);
+                    cmd.Parameters.AddWithValue("@Email", session.Email);
+                    cmd.Parameters.AddWithValue("@PreferredProgramme", (object)session.PreferredProgramme ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@PreferredFaculty", (object)session.PreferredFaculty ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@Summary", (object)session.AdvisoryOutcome ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@FundingChoice", session.ShowFunding);
+                    cmd.Parameters.AddWithValue("@SessionTime", session.SessionDate);
+
+                    cmd.ExecuteNonQuery();
+                }
+
                 return true;
+            }
+            catch (SqlException ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex.Message);
+                return false;
+            }
+            finally
+            {
+                if (conn.State == System.Data.ConnectionState.Open)
+                {
+                    conn.Close();
+                }
             }
         }
         public bool UpdateSession(string email, string advisorySummary, bool fundingInfo)
@@ -99,7 +130,8 @@ namespace FuturePath.Database
         }
         public AdvisorySession GetAdvisorySession(string email)
         {
-            string sql = @"SELECT TOP 1 SesID, Email, AdvisorEmail, Summary, SessionTime, PreferredProgramme, FundingInfo FROM AdvisorySession WHERE Email = @Email ORDER BY SessionTime DESC";
+            
+            string sql = @"SELECT TOP 1 SesID, AdvisorEmail, Summary, SessionTime, PreferredProgramme, FundingInfo FROM AdvisorySession WHERE Email = @Email ORDER BY SessionTime DESC";
             using (SqlCommand command = new SqlCommand(sql, conn))
             {
                 command.Parameters.AddWithValue("@Email", email);
@@ -116,12 +148,11 @@ namespace FuturePath.Database
                             string advisoryEmail = reader["AdvisorEmail"] == DBNull.Value ? "No Advisor consulted" : reader["AdvisorEmail"].ToString();
                             bool fundingInfo = reader["FundingInfo"] != DBNull.Value && Convert.ToBoolean(reader["FundingInfo"]);
                             int sesId = Convert.ToInt32(reader["SesID"]);
-                            string Email = reader["Email"].ToString();
                             string AdvisoryOutcome = reader["Summary"].ToString();
                             string PreferredProgramme = preferredProgramme;
-                            
+                            Learner learner = new UserAccountDA().GetLearner(email);
 
-                            AdvisorySession session = new AdvisorySession(Email, PreferredProgramme, faculty, AdvisoryOutcome, fundingInfo, Convert.ToDateTime(reader["SessionTime"]));
+                            AdvisorySession session = new AdvisorySession(email, PreferredProgramme, faculty, AdvisoryOutcome, fundingInfo, Convert.ToDateTime(reader["SessionTime"]), learner);
 
                             return session;
                         }
@@ -133,6 +164,18 @@ namespace FuturePath.Database
                 }
             }
             return null;
+        }
+        public void SaveRecResult(string email, string result)
+        {
+            string sql = @"INSERT INTO RecommendationResult (Email, Recommendation) VALUES (@Email, @Recommendation)";
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@Email", email);
+                cmd.Parameters.AddWithValue("@Recommendation", result);
+                conn.Open();
+                cmd.ExecuteNonQuery();
+                conn.Close();
+            }
         }
 
 

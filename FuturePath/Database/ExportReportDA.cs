@@ -20,16 +20,29 @@ namespace FuturePath.Database
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
         }
-        public void SubmitReport(int sesId)
+        public void SubmitReport(string email)//method to submit report to the database
         {
-            //method to submit report to the database
-            string sql = @"INSERT INTO Reports (SesID) VALUES (@SesID)";
+            
+            string sql = @"SELECT SesID FROM AdvisorySession WHERE Email = @Email";
 
             try
             {
                 using (SqlCommand cmd = new SqlCommand(sql, conn))
                 {
-                    cmd.Parameters.AddWithValue("@SesID", sesId);
+                    cmd.Parameters.AddWithValue("@Email", email);
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        int sesId = Convert.ToInt32(reader["SesID"]);
+
+                        string insertSql = @"INSERT INTO ExportReport (SesID) VALUES (@SesID)";
+                        using (SqlCommand insertCmd = new SqlCommand(insertSql, conn))
+                        {
+                            insertCmd.Parameters.AddWithValue("@SesID", sesId);
+                            insertCmd.ExecuteNonQuery();
+                        }
+
+
+                    }
 
                     conn.Open();
                     cmd.ExecuteNonQuery();
