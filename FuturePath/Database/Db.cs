@@ -10,8 +10,7 @@ namespace FuturePath
 {
     public static class Db
     {
-        private static readonly string connStr =
-            ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString;
+        private static readonly string connStr = ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString;
 
         public static SqlConnection GetConnection()
         {
