@@ -18,7 +18,7 @@ namespace FuturePath.Business
         private LearnerInterestResponseDA learnerInterestResponseDA;
         private DegreeDA degreeDA;
         private FundingDA fundingDA;
-        private AdvisorySession _advisorySession;
+        public AdvisorySession _advisorySession;
         private string _email;
         private Learner _learner;
         private List<LearnerResult> _learnerResults;
@@ -340,6 +340,16 @@ namespace FuturePath.Business
             fundingDA.ReadFundingOption(_advisorySession.PreferredFaculty, degreeDA.GetDegreeID(_advisorySession.Degree));
 
             return options;
+        }
+
+        public void SaveRecResult()
+        {
+            advisorySessionDA.SaveRecResult(_email, generateAlternatives());
+        }
+
+        public void SaveSession()
+        {
+            advisorySessionDA.SaveSession(_advisorySession);
         }
 
         #endregion

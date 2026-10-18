@@ -29,6 +29,7 @@ namespace FuturePath.Presentation
             _prevForm = prevForm;
             _summaryForm = summaryForm;
             _handler = prevForm.Handler;
+            _handler._advisorySession.ShowFunding = true;
         }
 
         private void btnBack_Click(object sender, EventArgs e)
