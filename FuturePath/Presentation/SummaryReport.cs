@@ -37,21 +37,21 @@ namespace FuturePath.Presentation
         {
             AdvisorExceptionReport AdvisorExceptionReportForm = new AdvisorExceptionReport();
             AdvisorExceptionReportForm.Show();
-            this.Hide();
+            this.Close();
         }
 
         private void learnerSearchToolStripMenuItem_Click(object sender, EventArgs e)
         {
             CALearnerSearch LearnerSearchForm = new CALearnerSearch();
             LearnerSearchForm.Show();
-            this.Hide();
+            this.Close();
         }
 
         private void btnSummaryReportLogOut_Click(object sender, EventArgs e)
         {
             HomeScreen home = new HomeScreen();
             home.Show();
-            this.Hide();
+            this.Close();
         }
     }
 }

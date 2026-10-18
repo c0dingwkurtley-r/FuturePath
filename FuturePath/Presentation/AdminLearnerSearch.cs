@@ -46,28 +46,28 @@ namespace FuturePath.Presentation
         {
             HomeScreen home = new HomeScreen();
             home.Show();
-            this.Hide();
+            this.Close();
         }
 
         private void exceptionReportToolStripMenuItem_Click(object sender, EventArgs e)
         {
             AdminException exceptionReportForm = new AdminException();
             exceptionReportForm.Show();
-            this.Hide();
+            this.Close();
         }
 
         private void dataMaintenanceToolStripMenuItem_Click(object sender, EventArgs e)
         {
             DBMaintain DBmaintainForm = new DBMaintain();
             DBmaintainForm.Show();
-            this.Hide();
+            this.Close();
         }
 
         private void summaryReportToolStripMenuItem_Click(object sender, EventArgs e)
         {
             AdminSummary AdminSummaryForm = new AdminSummary();
             AdminSummaryForm.Show();
-            this.Hide();
+            this.Close();
         }
     }
 }
