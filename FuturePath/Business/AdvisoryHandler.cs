@@ -9,7 +9,7 @@ using System.Windows.Forms;
 
 namespace FuturePath.Business
 {
-    internal class AdvisoryHandler
+    public class AdvisoryHandler
     {
         #region Variables
         private AdvisorySessionDA advisorySessionDA;
@@ -120,7 +120,7 @@ namespace FuturePath.Business
 
             if (_advisorySession.ShowFunding)
             {
-                outcome.AppendLine("===================================");
+                summary.AppendLine("===================================");
                 summary.AppendLine(_advisorySession.FundingInfo);
             }
 

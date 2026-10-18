@@ -71,7 +71,7 @@ namespace FuturePath.Presentation
                 {
                     if (outcome == null || outcome.IsDisposed)
                     {
-                        outcome = new LearnerAdvisoryOutcome(infoHandler.Session, this, infoHandler.Learner);
+                        outcome = new LearnerAdvisoryOutcome(infoHandler.Session, this);
                     }
                     outcome.Show();
                 }
