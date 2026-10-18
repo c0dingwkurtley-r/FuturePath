@@ -166,7 +166,28 @@ namespace FuturePath.Database
 
 
         }
-
+        public Learner GetLearner(string email)
+        {
+            string sql = @"SELECT FirstName, Surname, Password, LearnerEmail, Grade, School, Province FROM Learner WHERE Email = @Email";
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@Email", email);
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        string school = reader["School"] == DBNull.Value ? null : reader["School"].ToString();
+                        string province = reader["Province"] == DBNull.Value ? null : reader["Province"].ToString();
+                        return new Learner(reader["FirstName"].ToString(), reader["Surname"].ToString(), reader["LearnerEmail"].ToString(), reader["Password"].ToString(), school, province, Convert.ToInt32(reader["Grade"]));
+                    }
+                    else
+                    {
+                        return null; // Learner not found
+                    }
+                }
+            }
+        }
     }
 }
 
