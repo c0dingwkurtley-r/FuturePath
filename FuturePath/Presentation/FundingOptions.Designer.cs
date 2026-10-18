@@ -30,7 +30,7 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.btnBack = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btnSummary = new System.Windows.Forms.Button();
             this.funding = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
@@ -56,15 +56,16 @@
             this.btnBack.UseVisualStyleBackColor = true;
             this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
-            // button1
+            // btnSummary
             // 
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(1090, 585);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(169, 33);
-            this.button1.TabIndex = 2;
-            this.button1.Text = "View Summary";
-            this.button1.UseVisualStyleBackColor = true;
+            this.btnSummary.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSummary.Location = new System.Drawing.Point(1090, 585);
+            this.btnSummary.Name = "btnSummary";
+            this.btnSummary.Size = new System.Drawing.Size(169, 33);
+            this.btnSummary.TabIndex = 2;
+            this.btnSummary.Text = "View Summary";
+            this.btnSummary.UseVisualStyleBackColor = true;
+            this.btnSummary.Click += new System.EventHandler(this.btnSummary_Click);
             // 
             // funding
             // 
@@ -81,7 +82,7 @@
             this.BackColor = System.Drawing.Color.MidnightBlue;
             this.ClientSize = new System.Drawing.Size(1271, 630);
             this.Controls.Add(this.funding);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.btnSummary);
             this.Controls.Add(this.btnBack);
             this.Controls.Add(this.label1);
             this.Name = "FundingOptions";
@@ -95,7 +96,7 @@
 
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btnBack;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnSummary;
         private System.Windows.Forms.TextBox funding;
     }
 }

@@ -12,9 +12,16 @@ namespace FuturePath.Presentation
 {
     public partial class LearnerAdvisorySummary : Form
     {
+        LearnerAdvisoryOutcome _prevForm;
         public LearnerAdvisorySummary()
         {
             InitializeComponent();
+        }
+
+        public LearnerAdvisorySummary(LearnerAdvisoryOutcome prevForm)
+        {
+            InitializeComponent();
+            _prevForm = prevForm;
         }
 
         private void AdvisorySummary_Load(object sender, EventArgs e)
@@ -27,14 +34,15 @@ namespace FuturePath.Presentation
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void LearnerAdvisorySummary_TextChanged(object sender, EventArgs e)
         {
 
         }
 
-        private void LearnerAdvisorySummary_TextChanged(object sender, EventArgs e)
+        private void btnBack_Click(object sender, EventArgs e)
         {
-
+            _prevForm.Show();
+            this.Hide();
         }
     }
 }

@@ -14,8 +14,7 @@ namespace FuturePath.Presentation
     public partial class LearnerAdvisoryOutcome : Form
     {
         private FundingOptions _fundingForm;
-
-
+        private LearnerAdvisorySummary _summaryForm;
         private AdvisoryHandler _handler;
 
         public LearnerAdvisoryOutcome()
@@ -38,10 +37,21 @@ namespace FuturePath.Presentation
         {
             if (_fundingForm == null || _fundingForm.IsDisposed)
             {
-                _fundingForm = new FundingOptions(this);
+                _fundingForm = new FundingOptions(this, _summaryForm);
             }
 
             _fundingForm.Show();
+            this.Hide();
+        }
+
+        private void btnSummary_Click(object sender, EventArgs e)
+        {
+            if (_summaryForm == null || _summaryForm.IsDisposed)
+            {
+                _summaryForm = new LearnerAdvisorySummary(this);
+            }
+
+            _summaryForm.Show();
             this.Hide();
         }
     }

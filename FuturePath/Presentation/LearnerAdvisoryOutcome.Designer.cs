@@ -35,7 +35,7 @@
             this.label1 = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
             this.btnFunding = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
+            this.btnSummary = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.SuspendLayout();
@@ -110,15 +110,16 @@
             this.btnFunding.UseVisualStyleBackColor = true;
             this.btnFunding.Click += new System.EventHandler(this.btnFunding_Click);
             // 
-            // button3
+            // btnSummary
             // 
-            this.button3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button3.Location = new System.Drawing.Point(1116, 582);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(143, 36);
-            this.button3.TabIndex = 5;
-            this.button3.Text = "View Summary";
-            this.button3.UseVisualStyleBackColor = true;
+            this.btnSummary.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSummary.Location = new System.Drawing.Point(1116, 582);
+            this.btnSummary.Name = "btnSummary";
+            this.btnSummary.Size = new System.Drawing.Size(143, 36);
+            this.btnSummary.TabIndex = 5;
+            this.btnSummary.Text = "View Summary";
+            this.btnSummary.UseVisualStyleBackColor = true;
+            this.btnSummary.Click += new System.EventHandler(this.btnSummary_Click);
             // 
             // LearnerAdvisoryOutcome
             // 
@@ -126,7 +127,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.MidnightBlue;
             this.ClientSize = new System.Drawing.Size(1271, 630);
-            this.Controls.Add(this.button3);
+            this.Controls.Add(this.btnSummary);
             this.Controls.Add(this.btnFunding);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.label1);
@@ -151,7 +152,7 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button btnFunding;
-        private System.Windows.Forms.Button button3;
+        private System.Windows.Forms.Button btnSummary;
         private System.Windows.Forms.TextBox Outcome;
         private System.Windows.Forms.TextBox Alternatives;
     }
