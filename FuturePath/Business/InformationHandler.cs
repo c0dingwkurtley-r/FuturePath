@@ -338,8 +338,8 @@ namespace FuturePath.Business
             {
                 preferedFaculty = null;
             }
-            session = new AdvisorySession(learner.Email, preferedDegree, preferedFaculty,null, false, DateTime.Now);
-            advisoryDA.SaveSession(learner.Email, preferedDegree, preferedFaculty);
+                    
+            session = new AdvisorySession(learner.Email, preferedDegree, preferedFaculty,null, false, DateTime.Now, learner);
             return errors;
 
         }
