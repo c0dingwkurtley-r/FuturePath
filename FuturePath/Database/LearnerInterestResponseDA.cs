@@ -46,7 +46,6 @@ namespace FuturePath.Database
             List<LearnerInterestResponse> responses = new List<LearnerInterestResponse>();
             string sql = "SELECT QuestNum, Response FROM LearnerInterestResponse WHERE Email = @Email";
 
-            using (SqlConnection conn = new SqlConnection(connString))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@Email", email);
@@ -72,13 +71,11 @@ namespace FuturePath.Database
 
             return responses;
         }
-
         public List<InterestQuestion> GetInterestQuestions()
         {
             List<InterestQuestion> questions = new List<InterestQuestion>();
-            string sql = "SELECT QuestNum, Quest, InterestCatName FROM InterestQuestionnaire";
+            string sql = @"SELECT QuestNum, Quest, InterestCatName FROM InterestQuestion";
 
-            using (SqlConnection conn = new SqlConnection(connString))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 try
