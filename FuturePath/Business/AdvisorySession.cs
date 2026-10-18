@@ -76,7 +76,7 @@ namespace FuturePath.Business
         #endregion
 
         #region Methods
-        public AdvisorySession(int sesId, string email, string preferredProgramme, string faculty, string advisoryOutcome, bool showFunding, DateTime sessionDate, Learner learner)
+        public AdvisorySession( string email, string preferredProgramme, string preferredFaculty, string advisoryOutcome, bool showFunding, DateTime sessionDate, Learner learner)
         {
             this.email = email;
             this.advisoryOutcome = advisoryOutcome;

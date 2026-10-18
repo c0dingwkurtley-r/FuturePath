@@ -23,15 +23,18 @@ namespace FuturePath.Database
             adapter = new SqlDataAdapter();
         }
 
-        public bool SaveSession(string email, string preferredProgramme, string preferredFaculty)
+        public bool SaveSession(AdvisorySession session)
         {
-            string sql = @"INSERT INTO AdvisorySession (Email, PreferredProgramme, PreferredFaculty) VALUES (@Email, @PreferredProgramme, @PreferredFaculty)";
+            string sql = @"INSERT INTO AdvisorySession (Email, PreferredProgramme, PreferredFaculty, Summary, FundingChoice, SessionTime) VALUES (@Email, @PreferredProgramme, @PreferredFaculty, @Summary, @FundingChoice, @SessionTime)";
            
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@Email", email);
-                cmd.Parameters.AddWithValue("@PreferredProgramme", preferredProgramme);
-                cmd.Parameters.AddWithValue("@PreferredFaculty", preferredFaculty);
+                cmd.Parameters.AddWithValue("@Email", session.Email);
+                cmd.Parameters.AddWithValue("@PreferredProgramme", session.PreferredProgramme);
+                cmd.Parameters.AddWithValue("@PreferredFaculty", session.PreferredFaculty);
+                cmd.Parameters.AddWithValue("@Summary", session.AdvisoryOutcome);
+                cmd.Parameters.AddWithValue("@FundingChoice", session.ShowFunding);
+                cmd.Parameters.AddWithValue("@SessionTime", session.SessionDate);
 
                 conn.Open();
                 cmd.ExecuteNonQuery();
