@@ -11,7 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace ProjectForms
+namespace FuturePath.Presentation
 {
     public partial class AdminLogin : Form
     {
@@ -63,6 +63,12 @@ namespace ProjectForms
                 lblSubmitConfirmation.Text = errors["login"];
             }
 
+        }
+
+        public AdminLogin(HomeScreen home)
+        {
+            InitializeComponent();
+            _home = home;
         }
 
         private void label2_Click(object sender, EventArgs e)

@@ -55,6 +55,12 @@ namespace FuturePath.Presentation
             }
         }
 
+        public frmStudentLogin(HomeScreen home)
+        {
+            InitializeComponent();
+            _home = home;
+        }
+
         private void btnStudentLogin_Click(object sender, EventArgs e)
         {
             ClearErrorLabels();

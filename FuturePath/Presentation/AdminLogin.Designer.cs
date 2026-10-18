@@ -1,4 +1,4 @@
-﻿namespace ProjectForms
+namespace FuturePath.Presentation
 {
     partial class AdminLogin
     {
@@ -38,11 +38,7 @@
             this.txtID = new System.Windows.Forms.TextBox();
             this.txtPassword = new System.Windows.Forms.TextBox();
             this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.lblEmailError = new System.Windows.Forms.Label();
-            this.lblIDError = new System.Windows.Forms.Label();
-            this.lblPasswordError = new System.Windows.Forms.Label();
-            this.lblSubmitConfirmation = new System.Windows.Forms.Label();
+            this.btnBack = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // label1
@@ -148,14 +144,15 @@
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
-            // button2
+            // btnBack
             // 
-            this.button2.Location = new System.Drawing.Point(12, 583);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(97, 35);
-            this.button2.TabIndex = 10;
-            this.button2.Text = "Back";
-            this.button2.UseVisualStyleBackColor = true;
+            this.btnBack.Location = new System.Drawing.Point(12, 583);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new System.Drawing.Size(97, 35);
+            this.btnBack.TabIndex = 10;
+            this.btnBack.Text = "Back";
+            this.btnBack.UseVisualStyleBackColor = true;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // lblEmailError
             // 
@@ -199,11 +196,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.MidnightBlue;
             this.ClientSize = new System.Drawing.Size(1271, 630);
-            this.Controls.Add(this.lblSubmitConfirmation);
-            this.Controls.Add(this.lblPasswordError);
-            this.Controls.Add(this.lblIDError);
-            this.Controls.Add(this.lblEmailError);
-            this.Controls.Add(this.button2);
+            this.Controls.Add(this.btnBack);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.txtPassword);
             this.Controls.Add(this.txtID);
@@ -234,11 +227,7 @@
         private System.Windows.Forms.TextBox txtID;
         private System.Windows.Forms.TextBox txtPassword;
         private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Label lblEmailError;
-        private System.Windows.Forms.Label lblIDError;
-        private System.Windows.Forms.Label lblPasswordError;
-        private System.Windows.Forms.Label lblSubmitConfirmation;
+        private System.Windows.Forms.Button btnBack;
     }
 }
 
