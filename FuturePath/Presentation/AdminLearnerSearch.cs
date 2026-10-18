@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FuturePath.Business;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,6 +13,7 @@ namespace FuturePath.Presentation
 {
     public partial class LearnerSearch : Form
     {
+        private ReportHandler reportHandler = new ReportHandler();
         public LearnerSearch()
         {
             InitializeComponent();
@@ -20,6 +22,52 @@ namespace FuturePath.Presentation
         private void label2_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            string emailInput = txtSearch.Text;
+
+            string result = reportHandler.getAdvisorySession(emailInput);
+
+            if (result != null)
+            {
+
+                txtSearch.Text = result;
+            }
+            else
+            {
+                tbxLearnerSearch.Clear();
+                MessageBox.Show("Learner not found");
+            }
+        }
+
+        private void btnLogOut_Click(object sender, EventArgs e)
+        {
+            HomeScreen home = new HomeScreen();
+            home.Show();
+            this.Hide();
+        }
+
+        private void exceptionReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AdminException exceptionReportForm = new AdminException();
+            exceptionReportForm.Show();
+            this.Hide();
+        }
+
+        private void dataMaintenanceToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            DBMaintain DBmaintainForm = new DBMaintain();
+            DBmaintainForm.Show();
+            this.Hide();
+        }
+
+        private void summaryReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AdminSummary AdminSummaryForm = new AdminSummary();
+            AdminSummaryForm.Show();
+            this.Hide();
         }
     }
 }

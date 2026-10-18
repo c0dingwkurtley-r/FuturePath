@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FuturePath.Business;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -19,7 +20,45 @@ namespace FuturePath.Presentation
 
         private void AdminSummary_Load(object sender, EventArgs e)
         {
+            try
+            {
+                ReportHandler reportHandler = new ReportHandler();
 
+                tbxSummary.Text = reportHandler.generateAdvisorySummary();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error generating summary report: " + ex.Message);
+            }
+        }
+
+        private void btnLogOut_Click(object sender, EventArgs e)
+        {
+            HomeScreen home = new HomeScreen();
+            home.Show();
+            this.Hide();
+        }
+
+        private void dataMaintenanceToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+            DBMaintain DBmaintainForm = new DBMaintain();
+            DBmaintainForm.Show();
+            this.Hide();
+        }
+
+        private void exceptionReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AdminException exceptionReportForm = new AdminException();
+            exceptionReportForm.Show();
+            this.Hide();
+        }
+
+        private void learnerSearchToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            LearnerSearch AdminLearnerSearchForm = new LearnerSearch();
+            AdminLearnerSearchForm.Show();
+            this.Hide();
         }
     }
 }

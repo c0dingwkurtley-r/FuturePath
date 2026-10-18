@@ -49,27 +49,30 @@
             this.learnerSearchToolStripMenuItem});
             this.menuStrip2.Location = new System.Drawing.Point(0, 0);
             this.menuStrip2.Name = "menuStrip2";
-            this.menuStrip2.Size = new System.Drawing.Size(1271, 30);
+            this.menuStrip2.Size = new System.Drawing.Size(1271, 28);
             this.menuStrip2.TabIndex = 2;
             this.menuStrip2.Text = "menuStripCA";
             // 
             // summaryReportToolStripMenuItem
             // 
             this.summaryReportToolStripMenuItem.Name = "summaryReportToolStripMenuItem";
-            this.summaryReportToolStripMenuItem.Size = new System.Drawing.Size(134, 26);
+            this.summaryReportToolStripMenuItem.Size = new System.Drawing.Size(134, 24);
             this.summaryReportToolStripMenuItem.Text = "Summary Report";
+            this.summaryReportToolStripMenuItem.Click += new System.EventHandler(this.summaryReportToolStripMenuItem_Click);
             // 
             // exceptionReportToolStripMenuItem
             // 
             this.exceptionReportToolStripMenuItem.Name = "exceptionReportToolStripMenuItem";
-            this.exceptionReportToolStripMenuItem.Size = new System.Drawing.Size(137, 26);
+            this.exceptionReportToolStripMenuItem.Size = new System.Drawing.Size(137, 24);
             this.exceptionReportToolStripMenuItem.Text = "Exception Report";
+            this.exceptionReportToolStripMenuItem.Click += new System.EventHandler(this.exceptionReportToolStripMenuItem_Click);
             // 
             // learnerSearchToolStripMenuItem
             // 
             this.learnerSearchToolStripMenuItem.Name = "learnerSearchToolStripMenuItem";
-            this.learnerSearchToolStripMenuItem.Size = new System.Drawing.Size(116, 26);
+            this.learnerSearchToolStripMenuItem.Size = new System.Drawing.Size(116, 24);
             this.learnerSearchToolStripMenuItem.Text = "LearnerSearch";
+            this.learnerSearchToolStripMenuItem.Click += new System.EventHandler(this.learnerSearchToolStripMenuItem_Click);
             // 
             // rtbLearnerSearch
             // 
@@ -100,6 +103,7 @@
             this.btnLearnerSearchLogOut.TabIndex = 7;
             this.btnLearnerSearchLogOut.Text = "Log Out";
             this.btnLearnerSearchLogOut.UseVisualStyleBackColor = true;
+            this.btnLearnerSearchLogOut.Click += new System.EventHandler(this.btnLearnerSearchLogOut_Click);
             // 
             // btnSearch
             // 
