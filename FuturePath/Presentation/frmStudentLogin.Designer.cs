@@ -31,14 +31,17 @@
             this.btnStudentSignUp = new System.Windows.Forms.Button();
             this.btnStudentLogin = new System.Windows.Forms.Button();
             this.lblSignUp = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
+            this.lblHeader = new System.Windows.Forms.Label();
+            this.lblMainHeading = new System.Windows.Forms.Label();
             this.btn = new System.Windows.Forms.Button();
             this.txtStudentEmail = new System.Windows.Forms.TextBox();
             this.txtStudentPassword = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
+            this.lblEmail = new System.Windows.Forms.Label();
+            this.lblPassword = new System.Windows.Forms.Label();
+            this.lblLine = new System.Windows.Forms.Label();
+            this.lblEmailError = new System.Windows.Forms.Label();
+            this.lblPasswordError = new System.Windows.Forms.Label();
+            this.lblSubmitConfirmationError = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // btnStudentSignUp
@@ -50,6 +53,7 @@
             this.btnStudentSignUp.TabIndex = 0;
             this.btnStudentSignUp.Text = "Sign Up";
             this.btnStudentSignUp.UseVisualStyleBackColor = true;
+            this.btnStudentSignUp.Click += new System.EventHandler(this.btnStudentSignUp_Click);
             // 
             // btnStudentLogin
             // 
@@ -58,7 +62,7 @@
             this.btnStudentLogin.Name = "btnStudentLogin";
             this.btnStudentLogin.Size = new System.Drawing.Size(231, 53);
             this.btnStudentLogin.TabIndex = 1;
-            this.btnStudentLogin.Text = "Student Login";
+            this.btnStudentLogin.Text = "Log in";
             this.btnStudentLogin.UseVisualStyleBackColor = true;
             this.btnStudentLogin.Click += new System.EventHandler(this.btnStudentLogin_Click);
             // 
@@ -73,27 +77,27 @@
             this.lblSignUp.TabIndex = 2;
             this.lblSignUp.Text = "Don\'t have an account?";
             // 
-            // label1
+            // lblHeader
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.SystemColors.ControlLight;
-            this.label1.Location = new System.Drawing.Point(433, 156);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(325, 36);
-            this.label1.TabIndex = 3;
-            this.label1.Text = "Student Login/ Sign Up";
+            this.lblHeader.AutoSize = true;
+            this.lblHeader.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblHeader.ForeColor = System.Drawing.SystemColors.ControlLight;
+            this.lblHeader.Location = new System.Drawing.Point(433, 156);
+            this.lblHeader.Name = "lblHeader";
+            this.lblHeader.Size = new System.Drawing.Size(325, 36);
+            this.lblHeader.TabIndex = 3;
+            this.lblHeader.Text = "Student Login/ Sign Up";
             // 
-            // label2
+            // lblMainHeading
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 28.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.SystemColors.ControlLight;
-            this.label2.Location = new System.Drawing.Point(430, 90);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(267, 54);
-            this.label2.TabIndex = 4;
-            this.label2.Text = "Future Path";
+            this.lblMainHeading.AutoSize = true;
+            this.lblMainHeading.Font = new System.Drawing.Font("Microsoft Sans Serif", 28.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMainHeading.ForeColor = System.Drawing.SystemColors.ControlLight;
+            this.lblMainHeading.Location = new System.Drawing.Point(430, 90);
+            this.lblMainHeading.Name = "lblMainHeading";
+            this.lblMainHeading.Size = new System.Drawing.Size(267, 54);
+            this.lblMainHeading.TabIndex = 4;
+            this.lblMainHeading.Text = "Future Path";
             // 
             // btn
             // 
@@ -104,6 +108,7 @@
             this.btn.TabIndex = 5;
             this.btn.Text = "Back";
             this.btn.UseVisualStyleBackColor = true;
+            this.btn.Click += new System.EventHandler(this.btn_Click);
             // 
             // txtStudentEmail
             // 
@@ -116,41 +121,70 @@
             // 
             this.txtStudentPassword.Location = new System.Drawing.Point(620, 386);
             this.txtStudentPassword.Name = "txtStudentPassword";
+            this.txtStudentPassword.PasswordChar = '*';
             this.txtStudentPassword.Size = new System.Drawing.Size(211, 22);
             this.txtStudentPassword.TabIndex = 7;
+            this.txtStudentPassword.UseSystemPasswordChar = true;
             // 
-            // label3
+            // lblEmail
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label3.Location = new System.Drawing.Point(398, 298);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(115, 25);
-            this.label3.TabIndex = 8;
-            this.label3.Text = "Enter email:";
-            this.label3.Click += new System.EventHandler(this.label3_Click);
+            this.lblEmail.AutoSize = true;
+            this.lblEmail.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblEmail.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.lblEmail.Location = new System.Drawing.Point(398, 298);
+            this.lblEmail.Name = "lblEmail";
+            this.lblEmail.Size = new System.Drawing.Size(115, 25);
+            this.lblEmail.TabIndex = 8;
+            this.lblEmail.Text = "Enter email:";
+            this.lblEmail.Click += new System.EventHandler(this.label3_Click);
             // 
-            // label4
+            // lblPassword
             // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.SystemColors.Control;
-            this.label4.Location = new System.Drawing.Point(398, 382);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(153, 25);
-            this.label4.TabIndex = 9;
-            this.label4.Text = "Enter password:";
+            this.lblPassword.AutoSize = true;
+            this.lblPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPassword.ForeColor = System.Drawing.SystemColors.Control;
+            this.lblPassword.Location = new System.Drawing.Point(398, 382);
+            this.lblPassword.Name = "lblPassword";
+            this.lblPassword.Size = new System.Drawing.Size(153, 25);
+            this.lblPassword.TabIndex = 9;
+            this.lblPassword.Text = "Enter password:";
             // 
-            // label5
+            // lblLine
             // 
-            this.label5.AutoSize = true;
-            this.label5.ForeColor = System.Drawing.SystemColors.Control;
-            this.label5.Location = new System.Drawing.Point(419, 192);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(504, 16);
-            this.label5.TabIndex = 10;
-            this.label5.Text = "_______________________________________________________________________";
+            this.lblLine.AutoSize = true;
+            this.lblLine.ForeColor = System.Drawing.SystemColors.Control;
+            this.lblLine.Location = new System.Drawing.Point(419, 192);
+            this.lblLine.Name = "lblLine";
+            this.lblLine.Size = new System.Drawing.Size(504, 16);
+            this.lblLine.TabIndex = 10;
+            this.lblLine.Text = "_______________________________________________________________________";
+            // 
+            // lblEmailError
+            // 
+            this.lblEmailError.AutoSize = true;
+            this.lblEmailError.ForeColor = System.Drawing.Color.Red;
+            this.lblEmailError.Location = new System.Drawing.Point(849, 302);
+            this.lblEmailError.Name = "lblEmailError";
+            this.lblEmailError.Size = new System.Drawing.Size(0, 16);
+            this.lblEmailError.TabIndex = 11;
+            // 
+            // lblPasswordError
+            // 
+            this.lblPasswordError.AutoSize = true;
+            this.lblPasswordError.ForeColor = System.Drawing.Color.Red;
+            this.lblPasswordError.Location = new System.Drawing.Point(849, 392);
+            this.lblPasswordError.Name = "lblPasswordError";
+            this.lblPasswordError.Size = new System.Drawing.Size(0, 16);
+            this.lblPasswordError.TabIndex = 12;
+            // 
+            // lblSubmitConfirmationError
+            // 
+            this.lblSubmitConfirmationError.AutoSize = true;
+            this.lblSubmitConfirmationError.ForeColor = System.Drawing.Color.Red;
+            this.lblSubmitConfirmationError.Location = new System.Drawing.Point(849, 478);
+            this.lblSubmitConfirmationError.Name = "lblSubmitConfirmationError";
+            this.lblSubmitConfirmationError.Size = new System.Drawing.Size(0, 16);
+            this.lblSubmitConfirmationError.TabIndex = 13;
             // 
             // frmStudentLogin
             // 
@@ -158,14 +192,17 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.MidnightBlue;
             this.ClientSize = new System.Drawing.Size(1271, 630);
-            this.Controls.Add(this.label5);
-            this.Controls.Add(this.label4);
-            this.Controls.Add(this.label3);
+            this.Controls.Add(this.lblSubmitConfirmationError);
+            this.Controls.Add(this.lblPasswordError);
+            this.Controls.Add(this.lblEmailError);
+            this.Controls.Add(this.lblLine);
+            this.Controls.Add(this.lblPassword);
+            this.Controls.Add(this.lblEmail);
             this.Controls.Add(this.txtStudentPassword);
             this.Controls.Add(this.txtStudentEmail);
             this.Controls.Add(this.btn);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.label1);
+            this.Controls.Add(this.lblMainHeading);
+            this.Controls.Add(this.lblHeader);
             this.Controls.Add(this.lblSignUp);
             this.Controls.Add(this.btnStudentLogin);
             this.Controls.Add(this.btnStudentSignUp);
@@ -182,13 +219,16 @@
         private System.Windows.Forms.Button btnStudentSignUp;
         private System.Windows.Forms.Button btnStudentLogin;
         private System.Windows.Forms.Label lblSignUp;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lblHeader;
+        private System.Windows.Forms.Label lblMainHeading;
         private System.Windows.Forms.Button btn;
         private System.Windows.Forms.TextBox txtStudentEmail;
         private System.Windows.Forms.TextBox txtStudentPassword;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label lblEmail;
+        private System.Windows.Forms.Label lblPassword;
+        private System.Windows.Forms.Label lblLine;
+        private System.Windows.Forms.Label lblEmailError;
+        private System.Windows.Forms.Label lblPasswordError;
+        private System.Windows.Forms.Label lblSubmitConfirmationError;
     }
 }
