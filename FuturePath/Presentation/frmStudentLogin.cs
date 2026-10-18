@@ -12,9 +12,17 @@ namespace FuturePath.Presentation
 {
     public partial class frmStudentLogin : Form
     {
+        private HomeScreen _home;
+
         public frmStudentLogin()
         {
             InitializeComponent();
+        }
+
+        public frmStudentLogin(HomeScreen home)
+        {
+            InitializeComponent();
+            _home = home;
         }
 
         private void btnStudentLogin_Click(object sender, EventArgs e)
@@ -23,6 +31,11 @@ namespace FuturePath.Presentation
         }
 
         private void label3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void frmStudentLogin_Load(object sender, EventArgs e)
         {
 
         }
