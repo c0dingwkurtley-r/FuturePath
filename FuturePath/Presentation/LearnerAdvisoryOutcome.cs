@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FuturePath.Business;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -14,9 +15,23 @@ namespace FuturePath.Presentation
     {
         private FundingOptions _fundingForm;
 
+
+        private AdvisoryHandler _handler;
+
         public LearnerAdvisoryOutcome()
         {
             InitializeComponent();
+        }
+
+        public LearnerAdvisoryOutcome(AdvisorySession session)
+        {
+            InitializeComponent();
+            _handler = new AdvisoryHandler(session);
+        }
+
+        private void LearnerAdvisoryOutcome_Load(object sender, EventArgs e)
+        {
+
         }
 
         private void btnFunding_Click(object sender, EventArgs e)

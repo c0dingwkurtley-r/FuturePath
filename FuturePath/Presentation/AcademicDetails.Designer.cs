@@ -383,7 +383,6 @@
             this.cmbSubjectChoice1.Size = new System.Drawing.Size(190, 33);
             this.cmbSubjectChoice1.TabIndex = 8;
             this.cmbSubjectChoice1.Text = "Select Subject...";
-            this.cmbSubjectChoice1.SelectedIndexChanged += new System.EventHandler(this.cmbSubjectChoice1_SelectedIndexChanged);
             // 
             // lblSubject2
             // 

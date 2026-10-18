@@ -46,7 +46,7 @@ namespace FuturePath.Database
         
         public int GetQuestionNumber(string question)
         {
-            string sql = "SELECT QuestionNum FROM InterestQuestion WHERE Question = @Question";
+            string sql = @"SELECT QuestionNum FROM InterestQuestion WHERE Question = @Question";
             using (SqlCommand command = new SqlCommand(sql, conn))
             {
                 command.Parameters.AddWithValue("@Question", question);

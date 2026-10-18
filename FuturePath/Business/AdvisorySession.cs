@@ -8,9 +8,10 @@ namespace FuturePath.Business
 {
     public class AdvisorySession
     {
+        private int sesId;
         private string email;
         private string degree;
-        private string faculty;
+        private string preferredFaculty;
         private string advisoryOutcome;
         private bool showFunding;
         private string eligibility;
@@ -55,7 +56,13 @@ namespace FuturePath.Business
             set { preferredProgramme = value; }
         }
 
-        public string SessionDate
+        public string PreferredFaculty
+        {
+            get { return preferredFaculty; }
+            set { preferredFaculty = value; }   
+        }
+
+        public DateTime SessionDate
         {
             get { return sessionDate; }
             set { sessionDate = value; }
@@ -63,6 +70,16 @@ namespace FuturePath.Business
         #endregion
 
         #region Methods
+        public AdvisorySession(int sesId, string email, string preferredProgramme, string faculty, string advisoryOutcome, bool showFunding, DateTime sessionDate)
+        {
+            this.sesId = sesId;
+            this.email = email;
+            this.advisoryOutcome = advisoryOutcome;
+            this.preferredProgramme = preferredProgramme;
+            this.faculty = faculty;
+            this.showFunding = showFunding;
+            this.sessionDate = sessionDate;
+        }
         public void setShowFunding() 
         {
             showFunding = true;
