@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.label1 = new System.Windows.Forms.Label();
-            this.fundingBack = new System.Windows.Forms.Button();
+            this.btnBack = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.funding = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
@@ -41,19 +41,20 @@
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.Location = new System.Drawing.Point(465, 39);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(341, 52);
+            this.label1.Size = new System.Drawing.Size(338, 51);
             this.label1.TabIndex = 0;
             this.label1.Text = "Funding Options";
             // 
-            // fundingBack
+            // btnBack
             // 
-            this.fundingBack.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.fundingBack.Location = new System.Drawing.Point(12, 582);
-            this.fundingBack.Name = "fundingBack";
-            this.fundingBack.Size = new System.Drawing.Size(110, 36);
-            this.fundingBack.TabIndex = 1;
-            this.fundingBack.Text = "Back";
-            this.fundingBack.UseVisualStyleBackColor = true;
+            this.btnBack.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBack.Location = new System.Drawing.Point(12, 582);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new System.Drawing.Size(110, 36);
+            this.btnBack.TabIndex = 1;
+            this.btnBack.Text = "Back";
+            this.btnBack.UseVisualStyleBackColor = true;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // button1
             // 
@@ -81,7 +82,7 @@
             this.ClientSize = new System.Drawing.Size(1271, 630);
             this.Controls.Add(this.funding);
             this.Controls.Add(this.button1);
-            this.Controls.Add(this.fundingBack);
+            this.Controls.Add(this.btnBack);
             this.Controls.Add(this.label1);
             this.Name = "FundingOptions";
             this.Text = "Funding Options";
@@ -93,7 +94,7 @@
         #endregion
 
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button fundingBack;
+        private System.Windows.Forms.Button btnBack;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.TextBox funding;
     }

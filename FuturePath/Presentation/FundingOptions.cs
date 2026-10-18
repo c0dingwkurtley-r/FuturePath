@@ -12,9 +12,22 @@ namespace FuturePath.Presentation
 {
     public partial class FundingOptions : Form
     {
+        private LearnerAdvisoryOutcome _prevForm;
         public FundingOptions()
         {
             InitializeComponent();
+        }
+
+        public FundingOptions(LearnerAdvisoryOutcome prevForm)
+        {
+            InitializeComponent();
+            _prevForm = prevForm;
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            _prevForm.Show();
+            this.Hide();
         }
     }
 }
