@@ -109,7 +109,7 @@ namespace FuturePath.Database
         public bool VerifyLogin(string email, string id, string password)
         {
             //admin & advisor login
-            string sql = @"SELECT Password FROM Admin WHERE Email = @Email AND ID = @ID UNION ALL SELECT Password FROM Advisor WHERE Email = @Email AND ID = @ID";
+            string sql = @"SELECT Password FROM Admin WHERE Email = @Email AND AdminID = @ID UNION ALL SELECT Password FROM CareerAdvisor WHERE Email = @Email AND AdvisorID = @ID";
    
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
@@ -169,7 +169,7 @@ namespace FuturePath.Database
         }
         public Learner GetLearner(string email)
         {
-            string sql = @"SELECT FirstName, Surname, Password, LearnerEmail, Grade, School, Province FROM Learner WHERE Email = @Email";
+            string sql = @"SELECT FirstName, Surname, Password, LearnerEmail, Grade, School, Province FROM Learner WHERE LearnerEmail = @Email";
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@Email", email);

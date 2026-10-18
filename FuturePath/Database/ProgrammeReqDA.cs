@@ -26,7 +26,7 @@ namespace FuturePath.Database
 
         public void AddProgrammeReq(ProgrammeReq req)
         {
-            string sql = @"INSERT INTO ProgrammeRequirements (DegPID, SubjectName, MinMark) VALUES (@ProgrammeReq.degreeID, @ProgrammeReq.subjectName, @ProgrammeReq.mark)";
+            string sql = @"INSERT INTO ProgrammeReq (DegPID, SubjectName, MinMark) VALUES (@ProgrammeReq.degreeID, @ProgrammeReq.subjectName, @ProgrammeReq.mark)";
 
             using(SqlCommand cmd = new SqlCommand(sql, conn))
             {
@@ -41,7 +41,7 @@ namespace FuturePath.Database
 
         public void DeleteProgrammeReq(int degreeId, string subjectName)
         {
-            string sql = @"DELETE FROM ProgrammeRequirements WHERE DegreeID = @DegreeId AND SubjectName = @SubjectName";
+            string sql = @"DELETE FROM ProgrammeReq WHERE DegPID = @DegreeId AND SubjectName = @SubjectName";
 
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
@@ -55,7 +55,7 @@ namespace FuturePath.Database
         public List<ProgrammeReq> GetProgrammeReqs(int degreeId)
         {
             List<ProgrammeReq> programmeReqs = new List<ProgrammeReq>();
-            string sql = @"SELECT DegreeID, SubjectName, MinGrade FROM ProgrammeRequirements WHERE DegreeID = @DegreeID";
+            string sql = @"SELECT DegPID, SubjectName, MinMark FROM ProgrammeReq WHERE DegPID = @DegreeID";
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@DegreeID", degreeId);
@@ -64,7 +64,7 @@ namespace FuturePath.Database
                 {
                     while (reader.Read())
                     {
-                        ProgrammeReq req = new ProgrammeReq(Convert.ToInt16(reader["DegreeID"]), reader["SubjectName"].ToString(), Convert.ToInt32(reader["MinGrade"]));
+                        ProgrammeReq req = new ProgrammeReq(Convert.ToInt16(reader["DegPID"]), reader["SubjectName"].ToString(), Convert.ToInt32(reader["MinMark"]));
                         programmeReqs.Add(req);
                     }
                 }

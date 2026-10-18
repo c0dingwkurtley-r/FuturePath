@@ -75,7 +75,7 @@ namespace FuturePath.Database
         public List<InterestQuestion> GetInterestQuestions()
         {
             List<InterestQuestion> questions = new List<InterestQuestion>();
-            string sql = @"SELECT QuestNum, Quest, InterestCatName FROM InterestQuestion";
+            string sql = @"SELECT QuestNum, Question, InterestCatName FROM InterestQuestion";
 
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
@@ -87,7 +87,7 @@ namespace FuturePath.Database
                         while (reader.Read())
                         {
                             int questNum = (int)reader["QuestNum"];
-                            string quest = reader["Quest"].ToString();
+                            string quest = reader["Question"].ToString();
                             string interest = reader["InterestCatName"].ToString();
                             questions.Add(new InterestQuestion(questNum, quest, interest));
                         }
