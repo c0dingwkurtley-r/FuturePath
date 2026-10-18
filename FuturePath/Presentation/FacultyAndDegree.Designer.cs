@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.pnlFacultyAndDegree = new System.Windows.Forms.Panel();
+            this.lblDegreeError = new System.Windows.Forms.Label();
             this.lblFacultyError = new System.Windows.Forms.Label();
             this.cmbDegree = new System.Windows.Forms.ComboBox();
             this.cmbFaculty = new System.Windows.Forms.ComboBox();
@@ -38,7 +39,6 @@
             this.btnSubmit = new System.Windows.Forms.Button();
             this.btnBack = new System.Windows.Forms.Button();
             this.btnNext = new System.Windows.Forms.Button();
-            this.lblDegreeError = new System.Windows.Forms.Label();
             this.lblSubmitConfirmationError = new System.Windows.Forms.Label();
             this.pnlFacultyAndDegree.SuspendLayout();
             this.SuspendLayout();
@@ -55,6 +55,15 @@
             this.pnlFacultyAndDegree.Name = "pnlFacultyAndDegree";
             this.pnlFacultyAndDegree.Size = new System.Drawing.Size(1042, 266);
             this.pnlFacultyAndDegree.TabIndex = 0;
+            // 
+            // lblDegreeError
+            // 
+            this.lblDegreeError.AutoSize = true;
+            this.lblDegreeError.ForeColor = System.Drawing.Color.Red;
+            this.lblDegreeError.Location = new System.Drawing.Point(612, 202);
+            this.lblDegreeError.Name = "lblDegreeError";
+            this.lblDegreeError.Size = new System.Drawing.Size(0, 25);
+            this.lblDegreeError.TabIndex = 5;
             // 
             // lblFacultyError
             // 
@@ -135,6 +144,7 @@
             this.btnBack.TabIndex = 4;
             this.btnBack.Text = "BACK";
             this.btnBack.UseVisualStyleBackColor = true;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // btnNext
             // 
@@ -146,15 +156,6 @@
             this.btnNext.Text = "NEXT";
             this.btnNext.UseVisualStyleBackColor = true;
             this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
-            // 
-            // lblDegreeError
-            // 
-            this.lblDegreeError.AutoSize = true;
-            this.lblDegreeError.ForeColor = System.Drawing.Color.Red;
-            this.lblDegreeError.Location = new System.Drawing.Point(612, 202);
-            this.lblDegreeError.Name = "lblDegreeError";
-            this.lblDegreeError.Size = new System.Drawing.Size(0, 25);
-            this.lblDegreeError.TabIndex = 5;
             // 
             // lblSubmitConfirmationError
             // 

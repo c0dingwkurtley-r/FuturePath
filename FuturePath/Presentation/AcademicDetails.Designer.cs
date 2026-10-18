@@ -459,6 +459,7 @@
             this.btnBack.TabIndex = 4;
             this.btnBack.Text = "BACK";
             this.btnBack.UseVisualStyleBackColor = true;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // btnSubmit
             // 
