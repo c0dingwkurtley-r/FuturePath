@@ -21,17 +21,13 @@ namespace FuturePath.Presentation
         private NumericUpDown[] marks;
         private bool update = false; //for combo box subjects
         private Label[] subjectErrors;
-        private Questionnaire questionnaire; //next form
-        private PersonalDetails personalDetails;  //prev form
 
 
-
-        public AcademicDetails(InformationHandler iH, PersonalDetails prev)
+        public AcademicDetails(InformationHandler iH)
         {
             InitializeComponent();
             infohandler = iH;
-            personalDetails = prev;
-
+           
         }
 
         public AcademicDetails()
@@ -181,14 +177,9 @@ namespace FuturePath.Presentation
 
         private void btnNext_Click(object sender, EventArgs e)
         {
-            if (questionnaire == null || questionnaire.IsDisposed)
-            {
-                questionnaire = new Questionnaire(infohandler, this);
-            }
-            questionnaire.Show();
+            Questionnaire questionnaireForm = new Questionnaire(infohandler);
+            questionnaireForm.Show();
             this.Hide();
-
-
         }
 
         private void AcademicDetails_Load(object sender, EventArgs e)
@@ -211,16 +202,6 @@ namespace FuturePath.Presentation
         private void ComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             UpdateComboBoxChoices();
-        }
-
-        private void btnBack_Click(object sender, EventArgs e)
-        {
-            if (personalDetails != null)
-            {
-                personalDetails.Show();
-                this.Hide();
-            }
-
         }
     }
 }

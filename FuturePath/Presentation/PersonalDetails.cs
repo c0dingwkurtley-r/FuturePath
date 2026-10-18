@@ -15,12 +15,9 @@ namespace FuturePath.Presentation
 
     {
         private InformationHandler infoHandler = new InformationHandler();
-        private AcademicDetails academicDetails; //next form 
-        private frmStudentLogin login;
-        public PersonalDetails(frmStudentLogin prev)
+        public PersonalDetails()
         {
             InitializeComponent();
-            login = prev;
         }
 
         private void lblHeader_Click(object sender, EventArgs e)
@@ -50,13 +47,9 @@ namespace FuturePath.Presentation
 
         private void btnNext_Click(object sender, EventArgs e)
         {
-            if (academicDetails == null || academicDetails.IsDisposed)
-            {
-                academicDetails = new AcademicDetails(infoHandler, this);
-            }
-            academicDetails.Show();
+            Form AcademicDetails = new AcademicDetails(infoHandler);
+            AcademicDetails.Show();
             this.Hide();
-
         }
 
         private void lblReqSName_Click(object sender, EventArgs e)
@@ -97,7 +90,11 @@ namespace FuturePath.Presentation
             lblSchoolError.Text = string.Empty;
             lblPasswordError.Text = string.Empty;
             lblPasswordConfirmationError.Text = string.Empty;
-            lblSubmitConfirmation.Text = string.Empty;
+
+            if (lblSubmitConfirmation != null)
+            {
+                lblSubmitConfirmation.Text = string.Empty;
+            }
 
 
         }   
@@ -173,15 +170,7 @@ namespace FuturePath.Presentation
 
         private void PersonalDetails_Load(object sender, EventArgs e)
         {
-            String[] provinces = new string[] { "KwaZulu-Natal", "Eastern Cape", "Gauteng", "Free State", "Western Cape", "Limpopo", "Mpumalanga", "Northern Cape", "North West" };
 
-            cmbProvince.Items.Clear();
-            cmbProvince.Items.AddRange(provinces);
-
-            cmbProvince.SelectedIndex = -1;
-            cmbProvince.Text = "Select Province…";
-
-            btnNext.Enabled = false;
         }
     }
 }
