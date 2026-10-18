@@ -50,7 +50,7 @@ namespace FuturePath.Database
         {
             List<LearnerInterestResponse> responses = new List<LearnerInterestResponse>();
 
-            string sql = @"SELECT TOP 10 QuestionNum, Response FROM LearnerInterestResponse WHERE Email = @email ORDER BY ResponseID DESC";
+            string sql = @"SELECT TOP 10 QuestionNum, Response FROM LearnerInterestResponse WHERE LearnerEmail = @email ORDER BY ResponseID DESC";
 
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
@@ -69,7 +69,7 @@ namespace FuturePath.Database
         public List<string> GetLearnerSubjects(string email)
         {
             List<string> subjects = new List<string>();
-            string sql = @"SELECT DISTINCT Subject FROM LearnerSubject WHERE Email = @Email";
+            string sql = @"SELECT DISTINCT Subject FROM LearnerSubject WHERE LearnerEmail = @Email";
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 using (SqlDataReader reader = cmd.ExecuteReader())
@@ -87,7 +87,7 @@ namespace FuturePath.Database
         {
             List<LearnerResult> results = new List<LearnerResult>();
 
-            string sql = @"SELECT Subject, Mark FROM LearnerSubject WHERE Email = @Email";
+            string sql = @"SELECT Subject, Mark FROM LearnerSubject WHERE LearnerEmail = @Email";
 
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
