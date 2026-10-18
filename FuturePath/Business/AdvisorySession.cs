@@ -17,7 +17,8 @@ namespace FuturePath.Business
         private string eligibility;
         private string preferredProgramme;
         private DateTime sessionDate;
-
+        private Learner _learner;
+        private string _fundingInfo;
 
         #region Data Members
         public string Email
@@ -29,11 +30,6 @@ namespace FuturePath.Business
         {
             get { return degree; }
             set { degree = value; }
-        }
-        public string Faculty
-        {
-            get { return faculty; }
-            set { faculty = value; }
         }
         public string AdvisoryOutcome
         {
@@ -67,10 +63,21 @@ namespace FuturePath.Business
             get { return sessionDate; }
             set { sessionDate = value; }
         }
+
+        public Learner GetLearner
+        {
+            get { return _learner; }
+        }
+
+        public string FundingInfo
+        {
+            get { return _fundingInfo; }
+            set { _fundingInfo = value; }
+        }
         #endregion
 
         #region Methods
-        public AdvisorySession(int sesId, string email, string preferredProgramme, string faculty, string advisoryOutcome, bool showFunding, DateTime sessionDate)
+        public AdvisorySession(int sesId, string email, string preferredProgramme, string faculty, string advisoryOutcome, bool showFunding, DateTime sessionDate, Learner learner)
         {
             this.sesId = sesId;
             this.email = email;
@@ -79,16 +86,8 @@ namespace FuturePath.Business
             this.faculty = faculty;
             this.showFunding = showFunding;
             this.sessionDate = sessionDate;
-        }
-        public void setShowFunding() 
-        {
-            showFunding = true;
-        }
-
-        public string getAdvisoryOutcome()
-        {
-            return advisoryOutcome;
-        }
+            _learner = learner; 
+        }     
         #endregion
     }
 }

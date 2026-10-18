@@ -20,6 +20,7 @@ namespace FuturePath.Business
         private FundingDA fundingDA;
         private AdvisorySession _advisorySession;
         private string _email;
+        private Learner _learner;
         private List<LearnerResult> _learnerResults;
         private List<InterestMapping> _interestMappings;
         private List<LearnerInterestResponse> _learnerInterestResponses;
@@ -38,6 +39,7 @@ namespace FuturePath.Business
             degreeDA = new DegreeDA();
             fundingDA = new FundingDA();
             _email = advisorySession.Email;
+            _learner = _advisorySession.GetLearner;
 
             _learnerResults = learnerResultDA.GetAllResults(_email);
             _learnerInterestResponses = learnerInterestResponseDA.GetLearnerInterestResponse(_email);
@@ -50,16 +52,78 @@ namespace FuturePath.Business
         #region Output Methods
         public string generateAdvisoryOutcome()
         {
-            string outcome = "";
+            StringBuilder outcome = new StringBuilder();
+            outcome.AppendLine(_learner.Name + " | Grade: " + _learner.Grade);
+            outcome.AppendLine("Selected faculty: " + _advisorySession.PreferredFaculty);
+            outcome.AppendLine("Selected degree: " + _advisorySession.Degree);
 
-            return outcome;
+            if (!determineEligibilty()) //not eligible, missing subjects
+            {
+                outcome.AppendLine("You are not currently eligible");
+                outcome.AppendLine();
+                outcome.AppendLine("Explanation");
+                outcome.AppendLine("===================================");
+                outcome.AppendLine("Missing subject(s): ");
+
+                List<string> missingSubs = calcSubjectGap();
+                foreach (string missing in missingSubs)
+                {
+                    outcome.AppendLine(missing);
+                }
+                outcome.AppendLine("===================================");
+
+                outcome.AppendLine();
+                outcome.AppendLine("You should seriously consider one of the alternative degrees listed alongside.");
+                return outcome.ToString();
+            }
+
+            //if they are eigible
+            List<string> markGaps = calcMarkGap();
+
+            if (markGaps.Count > 0)
+            {
+                outcome.AppendLine("You are a possible match for this degree");
+                outcome.AppendLine("Explanation");
+                outcome.AppendLine("===================================");
+                outcome.AppendLine("You should improve your marks in the following subject(s):");
+
+                foreach (string mark in markGaps)
+                {
+                    outcome.AppendLine(mark);
+                }
+                outcome.AppendLine("===================================");
+
+                outcome.AppendLine();
+                outcome.AppendLine("You could also consider one of the alternative degrees listed alongside.");
+                return outcome.ToString();
+            }
+
+            //if all criteria are met
+            outcome.AppendLine("You are a strong match for this degree!");
+            outcome.AppendLine("===================================");
+            outcome.AppendLine();
+            outcome.AppendLine("Additionally, some alternative degrees that you may be interested in are listed alongside.");
+
+            DateTime generatedDate = DateTime.Now;
+
+            _advisorySession.SessionDate = generatedDate;
+            _advisorySession.AdvisoryOutcome = outcome.ToString();
+
+            return outcome.ToString();
         }
 
         public string generateAdvisorySummary()
         {
-            string summary = "";
+            StringBuilder summary = new StringBuilder();
+            summary.Append(_advisorySession.AdvisoryOutcome);
 
-            return summary;
+            if (_advisorySession.ShowFunding)
+            {
+                outcome.AppendLine("===================================");
+                summary.AppendLine(_advisorySession.FundingInfo);
+            }
+
+            return summary.ToString();
         }
 
         public string generateAlternatives()
@@ -242,16 +306,15 @@ namespace FuturePath.Business
         {
             //if any gaps, not eligible, else is eligible
             List<string> missingSubjects = calcSubjectGap();
-            List<string> insufficientMarks = calcMarkGap();
 
-            return (missingSubjects.Count == 0 && insufficientMarks.Count == 0);
+            return (missingSubjects.Count == 0);
         }
 
         public List<string> getFundingOptions()
         {
             List<string> options = new List<string>();
 
-            fundingDA.ReadFundingOption(_advisorySession.Faculty, degreeDA.GetDegreeID(_advisorySession.Degree));
+            fundingDA.ReadFundingOption(_advisorySession.PreferredFaculty, degreeDA.GetDegreeID(_advisorySession.Degree));
 
             return options;
         }
