@@ -1,30 +1,26 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
+using System.Configuration;
 using System.Data.SqlClient;
 using FuturePath.Business;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Configuration;
 
 namespace FuturePath.Database
 {
     public class DegreeDA
     {
-        private SqlConnection conn;
-        private DataSet dataset;
-        private SqlDataAdapter adapter;
+        // Only the connection STRING is shared. Each method opens and closes its own connection.
+        private readonly string connStr;
 
         public DegreeDA()
         {
-            conn = new SqlConnection(ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString);
-            dataset = new DataSet();
-            adapter = new SqlDataAdapter();
+            connStr = ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString;
         }
+
         public int GetDegreeID(string degreeName)
         {
             string sql = @"SELECT DegPID FROM DegreeProgramme WHERE DegreeName = @DegreeName";
+
+            using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@DegreeName", degreeName);
@@ -33,16 +29,18 @@ namespace FuturePath.Database
                 {
                     if (reader.Read())
                     {
-                        return Convert.ToInt16(reader["DegPID"]);
+                        return Convert.ToInt32(reader["DegPID"]);
                     }
                 }
-                conn.Close();
             }
             return 0;
         }
+
         public string GetDegreeName(int degreeID)
         {
             string sql = @"SELECT DegreeName FROM DegreeProgramme WHERE DegPID = @DegreeID";
+
+            using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@DegreeID", degreeID);
@@ -54,7 +52,6 @@ namespace FuturePath.Database
                         return reader["DegreeName"].ToString();
                     }
                 }
-                conn.Close();
             }
             return null;
         }
@@ -63,18 +60,18 @@ namespace FuturePath.Database
         {
             int degreeID = GetDegreeID(degreeName);
             string sql = @"SELECT InterestCatName FROM DegreeInterestMapping WHERE DegreeID = @DegreeID";
-
             List<InterestMapping> interestMaps = new List<InterestMapping>();
 
+            using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@DegreeID", degreeID);
+                conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        InterestMapping interestMap = new InterestMapping(degreeID, reader["InterestCatName"].ToString());
-                        interestMaps.Add(interestMap);
+                        interestMaps.Add(new InterestMapping(degreeID, reader["InterestCatName"].ToString()));
                     }
                 }
             }
@@ -85,24 +82,21 @@ namespace FuturePath.Database
         {
             List<DegreeProgramme> programmes = new List<DegreeProgramme>();
 
+            // NOTE: other methods use DegPID for this table's ID column. Check which is correct.
             string sql = @"SELECT DegreeId, DegreeName, Faculty FROM DegreeProgramme";
 
-
+            using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 conn.Open();
-
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        DegreeProgramme programme = new DegreeProgramme(
-                        Convert.ToInt32(reader["DegreeId"]),
-                        reader["DegreeName"].ToString(),
-                        reader["Faculty"].ToString()
-                        );  
-
-                        programmes.Add(programme);
+                        programmes.Add(new DegreeProgramme(
+                            Convert.ToInt32(reader["DegreeId"]),
+                            reader["DegreeName"].ToString(),
+                            reader["Faculty"].ToString()));
                     }
                 }
             }
@@ -111,41 +105,27 @@ namespace FuturePath.Database
 
         public List<string> GetDegrees(string faculty)
         {
-            string sql;
             List<string> degrees = new List<string>();
+            bool all = faculty.Equals("All");
 
-            if (faculty.Equals("All"))
-            {
-                sql = @"SELECT DegreeName FROM DegreeProgramme";
-            }
-            else
-            {
-                sql = @"SELECT DegreeName FROM DegreeProgramme WHERE Faculty = @Faculty";
-            }
+            string sql = all
+                ? @"SELECT DegreeName FROM DegreeProgramme"
+                : @"SELECT DegreeName FROM DegreeProgramme WHERE Faculty = @Faculty";
 
+            using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                if (faculty != "All")
+                if (!all)
                 {
                     cmd.Parameters.AddWithValue("@Faculty", faculty);
                 }
                 conn.Open();
-
-                try
+                using (SqlDataReader reader = cmd.ExecuteReader())
                 {
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    while (reader.Read())
                     {
-                        while (reader.Read())
-                        {
-                            string degreeName = reader["DegreeName"].ToString();
-                            degrees.Add(degreeName);
-                        }
+                        degrees.Add(reader["DegreeName"].ToString());
                     }
-                }
-                finally
-                {
-                    conn.Close();
-
                 }
             }
             return degrees;
@@ -156,24 +136,33 @@ namespace FuturePath.Database
             int degreeID = GetDegreeID(degreeName);
             string sql = @"SELECT SubjectName, MinMark FROM ProgrammeReq WHERE DegPID = @DegreeID";
             List<ProgrammeReq> requirements = new List<ProgrammeReq>();
+
+            using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
+                // Parameter must be added BEFORE ExecuteReader
+                cmd.Parameters.AddWithValue("@DegreeID", degreeID);
+                conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
-                    cmd.Parameters.AddWithValue("@DegreeID", degreeID);
                     while (reader.Read())
                     {
-                        ProgrammeReq requirement = new ProgrammeReq(degreeID ,reader["SubjectName"].ToString(), Convert.ToInt16(reader["MinMark"]));
-                        requirements.Add(requirement);
+                        requirements.Add(new ProgrammeReq(
+                            degreeID,
+                            reader["SubjectName"].ToString(),
+                            Convert.ToInt16(reader["MinMark"])));
                     }
                 }
             }
             return requirements;
         }
+
         public List<int> GetInterestDegrees(string interestCategory)
         {
             string sql = @"SELECT DegreeID FROM DegreeInterestMapping WHERE InterestCatName = @InterestCategory";
             List<int> degreeIDs = new List<int>();
+
+            using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@InterestCategory", interestCategory);
@@ -182,14 +171,11 @@ namespace FuturePath.Database
                 {
                     while (reader.Read())
                     {
-                        int degreeID = Convert.ToInt16(reader["DegreeID"]);
-                        degreeIDs.Add(degreeID);
+                        degreeIDs.Add(Convert.ToInt32(reader["DegreeID"]));
                     }
                 }
-                conn.Close();
             }
             return degreeIDs;
         }
-
     }
 }

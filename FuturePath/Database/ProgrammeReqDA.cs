@@ -2,73 +2,80 @@
 using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FuturePath.Database
 {
     public class ProgrammeReqDA
-    { 
-        private SqlConnection conn;
-        private DataSet dataset;
-        private SqlDataAdapter adapter;
+    {
+        private readonly string connStr;
 
         public ProgrammeReqDA()
         {
-            conn = new SqlConnection(ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString);
-            dataset = new DataSet();
-            adapter = new SqlDataAdapter();
+            connStr = ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString;
         }
-
 
         public void AddProgrammeReq(ProgrammeReq req)
         {
-            string sql = @"INSERT INTO ProgrammeRequirements (DegPID, SubjectName, MinMark) VALUES (@ProgrammeReq.degreeID, @ProgrammeReq.subjectName, @ProgrammeReq.mark)";
+            // NOTE: table and column names differ between files:
+            //   table:  ProgrammeRequirements here, ProgrammeReq in DegreeDA
+            //   ID:     DegPID here, DegreeID in Delete/Get below
+            //   mark:   MinMark here, MinGrade in Get below
+            // Check the real names in SQL Server Object Explorer and make them all match.
+            string sql = @"INSERT INTO ProgrammeRequirements (DegPID, SubjectName, MinMark)
+                           VALUES (@DegreeID, @SubjectName, @MinMark)";
 
-            using(SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@ProgrammeReq.degreeID", req.DegreeId);
-                cmd.Parameters.AddWithValue("@ProgrammeReq.subjectName", req.SubjectName);
-                cmd.Parameters.AddWithValue("@ProgrammeReq.mark", req.Mark);
+                // Parameter names can't contain dots, so these were renamed
+                cmd.Parameters.AddWithValue("@DegreeID", req.DegreeId);
+                cmd.Parameters.AddWithValue("@SubjectName", req.SubjectName);
+                cmd.Parameters.AddWithValue("@MinMark", req.Mark);
+
                 conn.Open();
                 cmd.ExecuteNonQuery();
-                conn.Close();
             }
         }
 
         public void DeleteProgrammeReq(int degreeId, string subjectName)
         {
-            string sql = @"DELETE FROM ProgrammeRequirements WHERE DegreeID = @DegreeId AND SubjectName = @SubjectName";
+            string sql = @"DELETE FROM ProgrammeRequirements
+                           WHERE DegreeID = @DegreeId AND SubjectName = @SubjectName";
 
+            using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@DegreeId", degreeId);
                 cmd.Parameters.AddWithValue("@SubjectName", subjectName);
+
                 conn.Open();
                 cmd.ExecuteNonQuery();
-                conn.Close();
             }
         }
+
         public List<ProgrammeReq> GetProgrammeReqs(int degreeId)
         {
             List<ProgrammeReq> programmeReqs = new List<ProgrammeReq>();
-            string sql = @"SELECT DegreeID, SubjectName, MinGrade FROM ProgrammeRequirements WHERE DegreeID = @DegreeID";
+            string sql = @"SELECT DegreeID, SubjectName, MinGrade
+                           FROM ProgrammeRequirements WHERE DegreeID = @DegreeID";
+
+            using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@DegreeID", degreeId);
                 conn.Open();
+
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        ProgrammeReq req = new ProgrammeReq(Convert.ToInt16(reader["DegreeID"]), reader["SubjectName"].ToString(), Convert.ToInt32(reader["MinGrade"]));
-                        programmeReqs.Add(req);
+                        programmeReqs.Add(new ProgrammeReq(
+                            Convert.ToInt32(reader["DegreeID"]),
+                            reader["SubjectName"].ToString(),
+                            Convert.ToInt32(reader["MinGrade"])));
                     }
                 }
-                conn.Close();
             }
             return programmeReqs;
         }
