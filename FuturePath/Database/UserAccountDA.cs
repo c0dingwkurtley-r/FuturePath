@@ -109,7 +109,7 @@ namespace FuturePath.Database
         public bool VerifyLogin(string email, string id, string password)
         {
             //admin & advisor login
-            string sql = @"SELECT Password FROM Admin WHERE Email = @Email AND ID = @ID UNION ALL SELECT Password FROM Advisor WHERE Email = @Email AND ID = @ID";
+            string sql = @"SELECT Password FROM Admin WHERE Email = @Email AND AdminID = @ID UNION ALL SELECT Password FROM CareerAdvisor WHERE Email = @Email AND AdvisorID = @ID";
    
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
