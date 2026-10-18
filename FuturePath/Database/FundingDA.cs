@@ -1,12 +1,13 @@
-﻿using FuturePath.Presentation;
+﻿using FuturePath.Business;
+using FuturePath.Presentation;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using FuturePath.Business;
 
 namespace FuturePath.Database
 {
@@ -18,7 +19,7 @@ namespace FuturePath.Database
 
         public FundingDA()
         {
-            conn = new SqlConnection("Data Source=(LocalDB)\\MSSQLLocalDB;Initial Catalog=FuturePathDB;Integrated Security=True");
+            conn = new SqlConnection(ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString);
             dataset = new DataSet();
             adapter = new SqlDataAdapter();
 
