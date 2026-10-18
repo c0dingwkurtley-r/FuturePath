@@ -17,13 +17,12 @@ namespace FuturePath.Business
         private ExportReportDA exportReport = new ExportReportDA();
         private LearnerResultDA learnerResultDA = new LearnerResultDA();
         private string disclaimer = "DISCLAIMER: The requirements used for assessment are provided as examples only and do not represent the official requirements of the university.";
-        private string connString = "";
-        //Learner search
+        private string connString = ""; 
+
         public string getAdvisorySession(string email)
         {
             email = email.Trim().ToLower();
-            // check the email
-            if (email == "")
+            if (string.IsNullOrEmpty(email))
             {
                 throw new ArgumentException("Please enter the learner's email.");
             }
@@ -34,13 +33,11 @@ namespace FuturePath.Business
             {
                 throw new ArgumentException("Email must contain @ and end in gmail.com, icloud.com, outlook.com, yahoo.com or hotmail.com.");
             }
-
             string details = advisorySession.ReadSession(email);
             if (details == null)
             {
                 return null;
             }
-            
             string report = "Advisory Summary\n";
             report += "---------------------------------------------------------------\n";
             report += details + "\n";
@@ -49,21 +46,40 @@ namespace FuturePath.Business
             return report;
         }
 
-
-
-
-
-        //Exception report
         public string generateExceptionReport()
         {
             return generateExceptionReport("");
         }
 
-        // Method to fetch sessions table
-        private DataTable fetchAllSessions()
+        // Filter through outcomes
+        private DataTable fetchAllSessions(string filterEligibility = "")
         {
             DataTable dt = new DataTable();
-            string sql = "SELECT Email, AdvisoryOutcome, FacultyName, PreferredProgramme FROM AdvisorySession"; 
+            string sql = "SELECT Email, Summary, PreferredFaculty, PreferredProgram FROM AdvisorySession";
+
+            if (filterEligibility == "Strong Match")
+            {
+                sql += " WHERE Summary LIKE '%Strong match%'";
+            }
+            else if (filterEligibility == "Possible Match")
+            {
+                sql += " WHERE Summary LIKE '%Possible match%'";
+            }
+            else if (filterEligibility == "Not Currently Eligible")
+            {
+                sql += " WHERE Summary LIKE '%Not Currently Eligible%'";
+            }
+            else if (filterEligibility == "More Information Needed")
+            {
+                sql += " WHERE Summary LIKE '%More Information Needed%'";
+            }
+            else if (filterEligibility == "")
+            {
+                // Default report
+                sql += " WHERE Summary LIKE '%Not Currently Eligible%' OR Summary LIKE '%More Information Needed%'";
+            }
+
+           
             using (SqlConnection conn = new SqlConnection(connString))
             {
                 using (SqlCommand cmd = new SqlCommand(sql, conn))
@@ -85,12 +101,17 @@ namespace FuturePath.Business
             return dt;
         }
 
-
-        public string generateExceptionReport( string eligibility)
+        public string generateExceptionReport(string eligibility)
         {
-            DataTable sessions = fetchAllSessions();
+            DataTable sessions = fetchAllSessions(eligibility);
+
+            string strongList = "";
+            string possibleList = "";
             string notEligibleList = "";
             string moreInfoList = "";
+
+            int strongCount = 0;
+            int possibleCount = 0;
             int notEligibleCount = 0;
             int moreInfoCount = 0;
 
@@ -98,56 +119,57 @@ namespace FuturePath.Business
             {
                 foreach (DataRow row in sessions.Rows)
                 {
-                    string outcome = row["AdvisoryOutcome"].ToString().ToLower();
-                    bool isNotEligible = outcome.Contains("not currently eligible");
-                    bool isMoreInfo = outcome.Contains("more information needed");
-
-                    // Skip if not an exception
-                    if (!isNotEligible && !isMoreInfo)
-                    {
-                        continue;
-                    }
-
-                    // Apply eligibility filter
-                    if (eligibility == "Not Currently Eligible" && !isNotEligible)
-                    {
-                        continue;
-                    }
-                    if (eligibility == "More Information Needed" && !isMoreInfo)
-                    {
-                        continue;
-                    }
-
-                    string learnerName = row["Email"].ToString();
+                    string summary = row["Summary"]?.ToString()?.ToLower() ?? "";
+                    string learnerName = row["Email"]?.ToString() ?? "";
                     string line = "        " + learnerName + "\n";
 
-                    if (isNotEligible)
+                    if (summary.Contains("strong match"))
+                    {
+                        strongList += line;
+                        strongCount++;
+                    }
+                    else if (summary.Contains("possible match"))
+                    {
+                        possibleList += line;
+                        possibleCount++;
+                    }
+                    else if (summary.Contains("not currently eligible"))
                     {
                         notEligibleList += line;
                         notEligibleCount++;
                     }
-                    else
+                    else if (summary.Contains("more information needed"))
                     {
                         moreInfoList += line;
                         moreInfoCount++;
                     }
                 }
             }
-            string report = "Learners Not Currently Eligible: Exception Report\n";
+
+            string report = "Learners Eligibility Report\n";
             report += "-------------------------------------------------------------------------------------\n";
 
-            if (eligibility == "" || eligibility == "Not Currently Eligible")
+            if (eligibility == "Strong Match")
             {
-                report += "Not currently eligible:\n";
-                report += notEligibleList + "\n";
-                report += "Total not currently eligible: " + notEligibleCount + "\n";
+                report += "Strong match:\n" + strongList + "\nTotal strong match: " + strongCount + "\n";
             }
-
-            if (eligibility == "" || eligibility == "More Information Needed")
+            else if (eligibility == "Possible Match")
             {
-                report += "More information needed:\n";
-                report += moreInfoList + "\n";
-                report += "Total more information needed: " + moreInfoCount + "\n";
+                report += "Possible match:\n" + possibleList + "\nTotal possible match: " + possibleCount + "\n";
+            }
+            else if (eligibility == "Not Currently Eligible")
+            {
+                report += "Not currently eligible:\n" + notEligibleList + "\nTotal not currently eligible: " + notEligibleCount + "\n";
+            }
+            else if (eligibility == "More Information Needed")
+            {
+                report += "More information needed:\n" + moreInfoList + "\nTotal more information needed: " + moreInfoCount + "\n";
+            }
+            else
+            {
+                
+                report += "Not currently eligible:\n" + notEligibleList + "\nTotal not currently eligible: " + notEligibleCount + "\n\n";
+                report += "More information needed:\n" + moreInfoList + "\nTotal more information needed: " + moreInfoCount + "\n";
             }
 
             report += "Date generated: " + DateTime.Now.ToString("dd/MM/yyyy");
@@ -155,17 +177,15 @@ namespace FuturePath.Business
             return report;
         }
 
-        
-        //Summary report
+       
         public string generateAdvisorySummary()
         {
-            DataTable sessions = fetchAllSessions();
+            DataTable sessions = fetchAllSessions("ALL");
             int strong = 0;
             int possible = 0;
             int notEligible = 0;
             int totalRows = sessions.Rows.Count;
 
-            //  Sotre the different faculties, how often the faculty is chosen
             string[] facultyNames = new string[totalRows];
             int[] facultyCounts = new int[totalRows];
             int facultySize = 0;
@@ -176,30 +196,27 @@ namespace FuturePath.Business
 
             foreach (DataRow row in sessions.Rows)
             {
-                // Count eligibility types
-                string outcome = row["AdvisoryOutcome"]?.ToString()?.ToLowerInvariant() ?? "";
-                if (outcome.Contains("strong match"))
+                string summary = row["Summary"]?.ToString()?.ToLowerInvariant() ?? "";
+                if (summary.Contains("strong match"))
                 {
                     strong++;
                 }
-                else if (outcome.Contains("possible match"))
+                else if (summary.Contains("possible match"))
                 {
                     possible++;
                 }
-                else if (outcome.Contains("not currently eligible"))
+                else if (summary.Contains("not currently eligible"))
                 {
                     notEligible++;
                 }
 
-                // Count faculty frequency using arrays
-                string faculty = row["FacultyName"]?.ToString()?.Trim() ?? "";
+                string faculty = row["PreferredFaculty"]?.ToString()?.Trim() ?? "";
                 if (!string.IsNullOrWhiteSpace(faculty))
                 {
                     CountItem(facultyNames, facultyCounts, ref facultySize, faculty);
                 }
 
-                // Count degree frequency using arrays
-                string degree = row["PreferredProgramme"]?.ToString()?.Trim() ?? "";
+                string degree = row["PreferredProgram"]?.ToString()?.Trim() ?? "";
                 if (!string.IsNullOrWhiteSpace(degree))
                 {
                     CountItem(degreeNames, degreeCounts, ref degreeSize, degree);
@@ -219,7 +236,7 @@ namespace FuturePath.Business
             return report;
         }
 
-        // Helper to increment count if item exists
+        
         private void CountItem(string[] names, int[] counts, ref int size, string value)
         {
             for (int i = 0; i < size; i++)
@@ -235,7 +252,7 @@ namespace FuturePath.Business
             size++;
         }
 
-        // Gets top 3 items without modifying original arrays
+      
         private string GetTopThree(string[] names, int[] counts, int size)
         {
             if (size == 0) return "    No data available\n";
