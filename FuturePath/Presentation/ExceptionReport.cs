@@ -57,5 +57,26 @@ namespace FuturePath.Presentation
 
             LoadReport( selectedEligibility);
         }
+
+        private void learnerSearchToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            CALearnerSearch LearnerSearchForm = new CALearnerSearch();
+            LearnerSearchForm.Show();
+            this.Hide();
+        }
+
+        private void exceptionReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AdvisorExceptionReport AdvisorExceptionReportForm = new AdvisorExceptionReport();
+            AdvisorExceptionReportForm.Show();
+            this.Hide();
+        }
+
+        private void summaryReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SummaryReport SummaryReportForm = new SummaryReport();
+            SummaryReportForm.Show();
+            this.Hide();
+        }
     }
 }

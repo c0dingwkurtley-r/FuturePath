@@ -62,12 +62,14 @@
             this.exceptionReportToolStripMenuItem.Name = "exceptionReportToolStripMenuItem";
             this.exceptionReportToolStripMenuItem.Size = new System.Drawing.Size(137, 24);
             this.exceptionReportToolStripMenuItem.Text = "Exception Report";
+            this.exceptionReportToolStripMenuItem.Click += new System.EventHandler(this.exceptionReportToolStripMenuItem_Click);
             // 
             // learnerSearchToolStripMenuItem
             // 
             this.learnerSearchToolStripMenuItem.Name = "learnerSearchToolStripMenuItem";
             this.learnerSearchToolStripMenuItem.Size = new System.Drawing.Size(116, 24);
             this.learnerSearchToolStripMenuItem.Text = "LearnerSearch";
+            this.learnerSearchToolStripMenuItem.Click += new System.EventHandler(this.learnerSearchToolStripMenuItem_Click);
             // 
             // btnSummaryReportLogOut
             // 
@@ -78,6 +80,7 @@
             this.btnSummaryReportLogOut.TabIndex = 1;
             this.btnSummaryReportLogOut.Text = "Log Out";
             this.btnSummaryReportLogOut.UseVisualStyleBackColor = true;
+            this.btnSummaryReportLogOut.Click += new System.EventHandler(this.btnSummaryReportLogOut_Click);
             // 
             // lblSummaryReport
             // 
