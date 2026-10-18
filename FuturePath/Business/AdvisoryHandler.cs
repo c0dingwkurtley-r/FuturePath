@@ -62,6 +62,13 @@ namespace FuturePath.Business
             return summary;
         }
 
+        public string generateAlternatives()
+        {
+            string alternatives = "";
+
+            return alternatives;
+        }
+
         #endregion
 
         #region Calculation Methods

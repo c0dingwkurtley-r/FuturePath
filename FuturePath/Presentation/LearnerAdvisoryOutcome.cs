@@ -13,10 +13,18 @@ namespace FuturePath.Presentation
 {
     public partial class LearnerAdvisoryOutcome : Form
     {
+        #region Varibles
         private FundingOptions _fundingForm;
         private LearnerAdvisorySummary _summaryForm;
         private AdvisoryHandler _handler;
+        #endregion
 
+        #region Properties
+        public AdvisoryHandler Handler
+        {
+            get { return _handler; }
+        }
+        #endregion
         public LearnerAdvisoryOutcome()
         {
             InitializeComponent();
@@ -30,7 +38,8 @@ namespace FuturePath.Presentation
 
         private void LearnerAdvisoryOutcome_Load(object sender, EventArgs e)
         {
-
+            tbxOutcome.Text = _handler.generateAdvisoryOutcome();
+            tbxAlternatives.Text = _handler.generateAlternatives();
         }
 
         private void btnFunding_Click(object sender, EventArgs e)

@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.Outcome = new System.Windows.Forms.TextBox();
+            this.tbxOutcome = new System.Windows.Forms.TextBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.Alternatives = new System.Windows.Forms.TextBox();
+            this.tbxAlternatives = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
             this.btnFunding = new System.Windows.Forms.Button();
@@ -42,7 +42,7 @@
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.Outcome);
+            this.groupBox1.Controls.Add(this.tbxOutcome);
             this.groupBox1.ForeColor = System.Drawing.Color.White;
             this.groupBox1.Location = new System.Drawing.Point(124, 131);
             this.groupBox1.Name = "groupBox1";
@@ -51,17 +51,17 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Advisory Outcome";
             // 
-            // Outcome
+            // tbxOutcome
             // 
-            this.Outcome.Location = new System.Drawing.Point(6, 21);
-            this.Outcome.Multiline = true;
-            this.Outcome.Name = "Outcome";
-            this.Outcome.Size = new System.Drawing.Size(510, 377);
-            this.Outcome.TabIndex = 0;
+            this.tbxOutcome.Location = new System.Drawing.Point(6, 21);
+            this.tbxOutcome.Multiline = true;
+            this.tbxOutcome.Name = "tbxOutcome";
+            this.tbxOutcome.Size = new System.Drawing.Size(510, 377);
+            this.tbxOutcome.TabIndex = 0;
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.Alternatives);
+            this.groupBox2.Controls.Add(this.tbxAlternatives);
             this.groupBox2.ForeColor = System.Drawing.Color.White;
             this.groupBox2.Location = new System.Drawing.Point(678, 131);
             this.groupBox2.Name = "groupBox2";
@@ -70,13 +70,13 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Alternatives";
             // 
-            // Alternatives
+            // tbxAlternatives
             // 
-            this.Alternatives.Location = new System.Drawing.Point(6, 21);
-            this.Alternatives.Multiline = true;
-            this.Alternatives.Name = "Alternatives";
-            this.Alternatives.Size = new System.Drawing.Size(456, 377);
-            this.Alternatives.TabIndex = 0;
+            this.tbxAlternatives.Location = new System.Drawing.Point(6, 21);
+            this.tbxAlternatives.Multiline = true;
+            this.tbxAlternatives.Name = "tbxAlternatives";
+            this.tbxAlternatives.Size = new System.Drawing.Size(456, 377);
+            this.tbxAlternatives.TabIndex = 0;
             // 
             // label1
             // 
@@ -153,7 +153,7 @@
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button btnFunding;
         private System.Windows.Forms.Button btnSummary;
-        private System.Windows.Forms.TextBox Outcome;
-        private System.Windows.Forms.TextBox Alternatives;
+        private System.Windows.Forms.TextBox tbxOutcome;
+        private System.Windows.Forms.TextBox tbxAlternatives;
     }
 }

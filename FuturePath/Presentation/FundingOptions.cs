@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FuturePath.Business;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,8 +13,11 @@ namespace FuturePath.Presentation
 {
     public partial class FundingOptions : Form
     {
+        #region Variables
         private LearnerAdvisoryOutcome _prevForm;
         private LearnerAdvisorySummary _summaryForm;
+        private AdvisoryHandler _handler;
+        #endregion
         public FundingOptions()
         {
             InitializeComponent();
@@ -24,6 +28,7 @@ namespace FuturePath.Presentation
             InitializeComponent();
             _prevForm = prevForm;
             _summaryForm = summaryForm;
+            _handler = prevForm.Handler;
         }
 
         private void btnBack_Click(object sender, EventArgs e)
@@ -41,6 +46,19 @@ namespace FuturePath.Presentation
 
             _summaryForm.Show();
             this.Hide();
+        }
+
+        private void FundingOptions_Load(object sender, EventArgs e)
+        {
+            StringBuilder fundingOptions = new StringBuilder();
+            List<string> options = _handler.getFundingOptions();
+
+            foreach(string option in options)
+            {
+                fundingOptions.AppendLine(option);
+            }
+
+            tbxFunding.Text = fundingOptions.ToString();
         }
     }
 }
