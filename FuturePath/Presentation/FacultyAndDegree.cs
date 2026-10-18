@@ -15,6 +15,9 @@ namespace FuturePath.Presentation
 
     {
         private InformationHandler infoHandler;
+        private Questionnaire questionnaire; //prev
+        private LearnerAdvisoryOutcome outcome; //next
+
         private List<string> faculties;
 
         public FacultyAndDegree()
@@ -22,10 +25,11 @@ namespace FuturePath.Presentation
             InitializeComponent();
         }
 
-        public FacultyAndDegree(InformationHandler iH)
+        public FacultyAndDegree(InformationHandler iH, Questionnaire prev)
         {
             InitializeComponent();
-        infoHandler = iH;
+          infoHandler = iH;
+            questionnaire = prev;
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -63,10 +67,14 @@ namespace FuturePath.Presentation
 
         private void btnNext_Click(object sender, EventArgs e)
         {
-        LearnerAdvisoryOutcome outcomeForm = new LearnerAdvisoryOutcome(infoHandler.Session);
-        outcomeForm.Show();
-        this.Hide();
-    }
+            if (outcome == null || outcome.IsDisposed)
+            {
+                outcome = new LearnerAdvisoryOutcome(infoHandler.Session, this, infoHandler.Learner);
+            }
+            outcome.Show();
+            this.Hide();
+
+        }
 
         private void ClearErrorLabels()
         {
@@ -148,6 +156,16 @@ namespace FuturePath.Presentation
                 btnNext.Enabled = true;
             }
         }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            if (questionnaire != null)
+            {
+                questionnaire.Show();
+                this.Hide();
+            }
+        
+    }
     }
 }
 

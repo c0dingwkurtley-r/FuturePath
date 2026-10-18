@@ -18,12 +18,18 @@ namespace FuturePath.Presentation
         private Label[] questionLabels;
         private Label[] errorLabels;
         private List <string> questions;
+        private AcademicDetails academicDetails; //prev
+        private FacultyAndDegree facultyAndDegree; //next
 
-        public Questionnaire(InformationHandler iH)
+
+
+        public Questionnaire(InformationHandler iH, AcademicDetails prev)
         {
             InitializeComponent();
-            infoHandler = iH;
+            infoHandler = iH; 
+            academicDetails = prev;
         }
+
 
         public Questionnaire()
         {
@@ -233,9 +239,21 @@ namespace FuturePath.Presentation
 
         private void btnNext_Click(object sender, EventArgs e)
         {
-            FacultyAndDegree facultyForm = new FacultyAndDegree(infoHandler);
-            facultyForm.Show();
+            if (facultyAndDegree == null || facultyAndDegree.IsDisposed) {
+                facultyAndDegree = new FacultyAndDegree(infoHandler, this);
+            }
+            facultyAndDegree.Show();
             this.Hide();
+
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            if (academicDetails != null)
+            {
+                academicDetails.Show();
+                this.Hide();
+            }
         }
     }
 }

@@ -1,4 +1,6 @@
 ﻿using FuturePath;
+using FuturePath.Business;
+using FuturePath.Presentation;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,21 +11,58 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace ProjectForms
+namespace FuturePath.Presentation
 {
     public partial class AdminLogin : Form
     {
-        private HomeScreen _home;
+
+        private InformationHandler infoHandler;
+        private HomeScreen home;
+        private SummaryReport summary;
+
 
         public AdminLogin()
         {
             InitializeComponent();
+            infoHandler = new InformationHandler();
         }
 
-        public AdminLogin(HomeScreen home)
+        public AdminLogin(HomeScreen hs)
         {
             InitializeComponent();
-            _home = home;
+            home = hs;
+            infoHandler = new InformationHandler();
+        }
+
+        private void ClearErrorLabels()
+        {
+            lblEmailError.Text = string.Empty;
+            lblPasswordError.Text = string.Empty;
+            lblIDError.Text = string.Empty;
+            lblSubmitConfirmation.Text = string.Empty;
+        }
+
+        private void ShowErrorLabels(Dictionary<string, string> errors)
+        {
+            if (errors.ContainsKey("email"))
+            {
+                lblEmailError.Text = errors["email"];
+            }
+            if (errors.ContainsKey("password"))
+            {
+                lblPasswordError.Text = errors["password"];
+            }
+
+            if (errors.ContainsKey("id"))
+            {
+                lblIDError.Text = errors["id"];
+            }
+
+            if (errors.ContainsKey("login"))
+            {
+                lblSubmitConfirmation.Text = errors["login"];
+            }
+
         }
 
         private void label2_Click(object sender, EventArgs e)
@@ -46,10 +85,41 @@ namespace ProjectForms
 
         }
 
+        private void AdminLogin_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            ClearErrorLabels();
+            string email = txtEmail.Text.Trim();
+            string pw = txtPassword.Text;
+            string id = txtID.Text.Trim();
+            Dictionary<string, string> errors = infoHandler.LoginAdvisor(email, pw, id);
+            if (errors.Count > 0)
+            {
+                ShowErrorLabels(errors);
+            }
+            else
+            {
+                if (summary == null || summary.IsDisposed)
+                {
+                    summary = new SummaryReport(this);
+                }
+                summary.Show();
+                this.Hide();
+            }
+        }
+
         private void btnBack_Click(object sender, EventArgs e)
         {
-            _home.Show();
-            this.Hide();
+            //back
+            if (home != null)
+            {
+                home.Show();
+                this.Hide();
         }
+    }
     }
 }
