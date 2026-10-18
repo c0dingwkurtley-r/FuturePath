@@ -69,12 +69,12 @@ namespace FuturePath.Business
         #endregion
 
         #region Methods
-        public AdvisorySession( string email, string preferredProgramme, string faculty, string advisoryOutcome, bool showFunding, DateTime sessionDate)
+        public AdvisorySession( string email, string preferredProgramme, string preferredFaculty, string advisoryOutcome, bool showFunding, DateTime sessionDate)
         {
             this.email = email;
             this.advisoryOutcome = advisoryOutcome;
             this.preferredProgramme = preferredProgramme;
-            this.preferredFaculty = faculty;
+            this.preferredFaculty = preferredFaculty;
             this.showFunding = showFunding;
             this.sessionDate = sessionDate;
         }

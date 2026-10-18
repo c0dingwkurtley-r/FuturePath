@@ -23,7 +23,7 @@ namespace FuturePath.Database
             adapter = new SqlDataAdapter();
         }
 
-        public bool SaveSession(string email, string preferredProgramme, string faculty)
+        public bool SaveSession(string email, string preferredProgramme, string preferredFaculty)
         {
             string sql = @"INSERT INTO AdvisorySession (Email, PreferredProgramme, PreferredFaculty) VALUES (@Email, @PreferredProgramme, @PreferredFaculty)";
            
@@ -31,7 +31,7 @@ namespace FuturePath.Database
             {
                 cmd.Parameters.AddWithValue("@Email", email);
                 cmd.Parameters.AddWithValue("@PreferredProgramme", preferredProgramme);
-                cmd.Parameters.AddWithValue("PreferredFaculty", faculty);
+                cmd.Parameters.AddWithValue("@PreferredFaculty", preferredFaculty);
 
                 conn.Open();
                 cmd.ExecuteNonQuery();
