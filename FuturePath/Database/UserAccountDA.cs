@@ -169,7 +169,7 @@ namespace FuturePath.Database
         }
         public Learner GetLearner(string email)
         {
-            string sql = @"SELECT FirstName, Surname, Password, LearnerEmail, Grade, School, Province FROM Learner WHERE Email = @Email";
+            string sql = @"SELECT FirstName, Surname, Password, LearnerEmail, Grade, School, Province FROM Learner WHERE LearnerEmail = @Email";
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@Email", email);
