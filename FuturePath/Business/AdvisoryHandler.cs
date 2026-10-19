@@ -110,7 +110,8 @@ namespace FuturePath.Business
             _advisorySession.SessionDate = generatedDate;
             _advisorySession.AdvisoryOutcome = outcome.ToString();
 
-            return outcome.ToString();
+            _advisorySession.AdvisoryOutcome = outcome.ToString();
+            return _advisorySession.AdvisoryOutcome;
         }
 
         public string generateAdvisorySummary()
