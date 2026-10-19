@@ -96,6 +96,8 @@
             this.tbxSummary.Location = new System.Drawing.Point(44, 153);
             this.tbxSummary.Multiline = true;
             this.tbxSummary.Name = "tbxSummary";
+            this.tbxSummary.ReadOnly = true;
+            this.tbxSummary.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.tbxSummary.Size = new System.Drawing.Size(1187, 425);
             this.tbxSummary.TabIndex = 2;
             // 

@@ -34,6 +34,7 @@ namespace FuturePath.Presentation
             this.btnBack = new System.Windows.Forms.Button();
             this.btnExport = new System.Windows.Forms.Button();
             this.tbxLearnerAdvisorySummary = new System.Windows.Forms.TextBox();
+            this.btnLogOut = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // label1
@@ -75,9 +76,22 @@ namespace FuturePath.Presentation
             this.tbxLearnerAdvisorySummary.Location = new System.Drawing.Point(67, 121);
             this.tbxLearnerAdvisorySummary.Multiline = true;
             this.tbxLearnerAdvisorySummary.Name = "tbxLearnerAdvisorySummary";
+            this.tbxLearnerAdvisorySummary.ReadOnly = true;
+            this.tbxLearnerAdvisorySummary.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.tbxLearnerAdvisorySummary.Size = new System.Drawing.Size(1136, 421);
             this.tbxLearnerAdvisorySummary.TabIndex = 4;
             this.tbxLearnerAdvisorySummary.TextChanged += new System.EventHandler(this.LearnerAdvisorySummary_TextChanged);
+            // 
+            // btnLogOut
+            // 
+            this.btnLogOut.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLogOut.Location = new System.Drawing.Point(1025, 579);
+            this.btnLogOut.Name = "btnLogOut";
+            this.btnLogOut.Size = new System.Drawing.Size(98, 39);
+            this.btnLogOut.TabIndex = 5;
+            this.btnLogOut.Text = "Log Out";
+            this.btnLogOut.UseVisualStyleBackColor = true;
+            this.btnLogOut.Click += new System.EventHandler(this.btnLogOut_Click);
             // 
             // LearnerAdvisorySummary
             // 
@@ -85,6 +99,7 @@ namespace FuturePath.Presentation
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.MidnightBlue;
             this.ClientSize = new System.Drawing.Size(1271, 630);
+            this.Controls.Add(this.btnLogOut);
             this.Controls.Add(this.tbxLearnerAdvisorySummary);
             this.Controls.Add(this.btnExport);
             this.Controls.Add(this.btnBack);
@@ -103,5 +118,6 @@ namespace FuturePath.Presentation
         private System.Windows.Forms.Button btnBack;
         private System.Windows.Forms.Button btnExport;
         private System.Windows.Forms.TextBox tbxLearnerAdvisorySummary;
+        private System.Windows.Forms.Button btnLogOut;
     }
 }

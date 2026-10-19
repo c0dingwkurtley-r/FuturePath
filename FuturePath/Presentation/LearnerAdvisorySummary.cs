@@ -60,6 +60,14 @@ namespace FuturePath.Presentation
             ExportReportDA exportReportDA = new ExportReportDA();
 
             exportReportDA.SubmitReport(email);
+            MessageBox.Show("Summary successfuly exported. You can find the textfile in bin/Debug folder.");
+        }
+
+        private void btnLogOut_Click(object sender, EventArgs e)
+        {
+            HomeScreen home = new HomeScreen();
+            home.Show();
+            this.Close();
         }
     }
 }
