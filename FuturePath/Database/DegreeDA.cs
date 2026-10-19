@@ -59,7 +59,7 @@ namespace FuturePath.Database
         public List<InterestMapping> GetInterestMaps(string degreeName)
         {
             int degreeID = GetDegreeID(degreeName);
-            string sql = @"SELECT InterestCatName FROM DegreeInterestMapping WHERE DegreeID = @DegreeID";
+            string sql = @"SELECT InterestCatName FROM DegreeInterestMapping WHERE DegPID = @DegreeID";
             List<InterestMapping> interestMaps = new List<InterestMapping>();
 
             using (SqlConnection conn = new SqlConnection(connStr))
@@ -83,7 +83,7 @@ namespace FuturePath.Database
             List<DegreeProgramme> programmes = new List<DegreeProgramme>();
 
             // NOTE: other methods use DegPID for this table's ID column. Check which is correct.
-            string sql = @"SELECT DegreeId, DegreeName, Faculty FROM DegreeProgramme";
+            string sql = @"SELECT DegPID, DegreeName, Faculty FROM DegreeProgramme";
 
             using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
@@ -159,7 +159,7 @@ namespace FuturePath.Database
 
         public List<int> GetInterestDegrees(string interestCategory)
         {
-            string sql = @"SELECT DegreeID FROM DegreeInterestMapping WHERE InterestCatName = @InterestCategory";
+            string sql = @"SELECT DegPID FROM DegreeInterestMapping WHERE InterestCatName = @InterestCategory";
             List<int> degreeIDs = new List<int>();
 
             using (SqlConnection conn = new SqlConnection(connStr))
