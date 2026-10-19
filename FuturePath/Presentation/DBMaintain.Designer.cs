@@ -78,18 +78,21 @@
             this.summaryReportToolStripMenuItem.Name = "summaryReportToolStripMenuItem";
             this.summaryReportToolStripMenuItem.Size = new System.Drawing.Size(134, 24);
             this.summaryReportToolStripMenuItem.Text = "Summary Report";
+            this.summaryReportToolStripMenuItem.Click += new System.EventHandler(this.summaryReportToolStripMenuItem_Click);
             // 
             // exceptionReportToolStripMenuItem
             // 
             this.exceptionReportToolStripMenuItem.Name = "exceptionReportToolStripMenuItem";
             this.exceptionReportToolStripMenuItem.Size = new System.Drawing.Size(137, 24);
             this.exceptionReportToolStripMenuItem.Text = "Exception Report";
+            this.exceptionReportToolStripMenuItem.Click += new System.EventHandler(this.exceptionReportToolStripMenuItem_Click);
             // 
             // learnerSearchToolStripMenuItem
             // 
             this.learnerSearchToolStripMenuItem.Name = "learnerSearchToolStripMenuItem";
             this.learnerSearchToolStripMenuItem.Size = new System.Drawing.Size(120, 24);
             this.learnerSearchToolStripMenuItem.Text = "Learner Search";
+            this.learnerSearchToolStripMenuItem.Click += new System.EventHandler(this.learnerSearchToolStripMenuItem_Click);
             // 
             // dataMaintenanceToolStripMenuItem
             // 
