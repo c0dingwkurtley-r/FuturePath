@@ -2,64 +2,84 @@
 using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FuturePath.Database
 {
     public class LearnerResultDA
     {
-        private SqlConnection conn;
-        private DataSet dataset;
-        private SqlDataAdapter adapter;
-
+        private readonly string connStr;
 
         public LearnerResultDA()
         {
-
-            conn = new SqlConnection(ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString);
-            dataset = new DataSet();
-            adapter = new SqlDataAdapter();
-
-
+            connStr = ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString;
         }
 
         public bool SubmitLearnerResult(string email, List<LearnerResult> results)
         {
+         
+            string sql = @"INSERT INTO LearnerSubject (LearnerEmail, Subject, Mark)
+                           VALUES (@LearnerEmail, @Subject, @Mark)";
 
-            string sql = @"INSERT INTO LearnerSubject (LearnerEmail, Subject, Mark) VALUES (@result.LearnerEmail, @result.Subject, @result.Mark)";
-            foreach (LearnerResult result in results)
+            try
             {
-                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                using (SqlConnection conn = new SqlConnection(connStr))
                 {
-                    cmd.Parameters.AddWithValue("@LearnerEmail", email);
-                    cmd.Parameters.AddWithValue("@Subject", result.Subject);
-                    cmd.Parameters.AddWithValue("@Mark", result.Mark);
                     conn.Open();
-                    cmd.ExecuteNonQuery();
-                    conn.Close();
-                }
-            }
-            return true;
 
+                    // transaction so all save or none 
+                    using (SqlTransaction tran = conn.BeginTransaction())
+                    {
+                        try
+                        {
+                            foreach (LearnerResult result in results)
+                            {
+                                using (SqlCommand cmd = new SqlCommand(sql, conn, tran))
+                                {
+                                    cmd.Parameters.AddWithValue("@LearnerEmail", email);
+                                    cmd.Parameters.AddWithValue("@Subject", result.Subject);
+                                    cmd.Parameters.AddWithValue("@Mark", result.Mark);
+                                    cmd.ExecuteNonQuery();
+                                }
+                            }
+                            tran.Commit();
+                        }
+                        catch
+                        {
+                            tran.Rollback();
+                            throw;
+                        }
+                    }
+                }
+                return true;
+            }
+            catch (SqlException ex)
+            {
+                System.Diagnostics.Debug.WriteLine("SubmitLearnerResult error: " + ex.Message);
+                return false;
+            }
         }
+
         public List<LearnerInterestResponse> GetLearnerInterestResponse(string email)
         {
             List<LearnerInterestResponse> responses = new List<LearnerInterestResponse>();
+            //top most recent
+            string sql = @"SELECT TOP 13 QuestionNum, Response FROM LearnerInterestResponse
+                           WHERE Email = @Email ORDER BY ResponseID DESC";
 
-            string sql = @"SELECT TOP 10 QuestionNum, Response FROM LearnerInterestResponse WHERE LearnerEmail = @email ORDER BY ResponseID DESC";
-
+            using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
+                cmd.Parameters.AddWithValue("@Email", email);
+                conn.Open();
+
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        LearnerInterestResponse response = new LearnerInterestResponse(Convert.ToInt16(reader["QuestionNum"]), Convert.ToInt16(reader["Response"]));
-                        responses.Add(response);
+                        responses.Add(new LearnerInterestResponse(
+                            Convert.ToInt16(reader["QuestionNum"]),
+                            Convert.ToInt16(reader["Response"])));
                     }
                 }
             }
@@ -70,11 +90,15 @@ namespace FuturePath.Database
         {
             List<string> subjects = new List<string>();
             string sql = @"SELECT DISTINCT Subject FROM LearnerSubject WHERE LearnerEmail = @Email";
+
+            using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
+                cmd.Parameters.AddWithValue("@Email", email);
+                conn.Open();
+
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
-                    cmd.Parameters.AddWithValue("@Email", email);
                     while (reader.Read())
                     {
                         subjects.Add(reader["Subject"].ToString());
@@ -83,26 +107,28 @@ namespace FuturePath.Database
             }
             return subjects;
         }
+
         public List<LearnerResult> GetAllResults(string email)
         {
             List<LearnerResult> results = new List<LearnerResult>();
-
             string sql = @"SELECT Subject, Mark FROM LearnerSubject WHERE LearnerEmail = @Email";
-
+            using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@Email", email);
+                conn.Open();
+
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        LearnerResult result = new LearnerResult(reader["Subject"].ToString(), Convert.ToInt16(reader["Mark"]));
-                        results.Add(result);
+                        results.Add(new LearnerResult(
+                            reader["Subject"].ToString(),
+                            Convert.ToInt16(reader["Mark"])));
                     }
                 }
             }
             return results;
         }
-
     }
 }

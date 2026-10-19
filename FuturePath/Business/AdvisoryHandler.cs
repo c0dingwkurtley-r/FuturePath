@@ -44,8 +44,8 @@ namespace FuturePath.Business
             _learnerResults = learnerResultDA.GetAllResults(_email);
             _learnerInterestResponses = learnerInterestResponseDA.GetLearnerInterestResponse(_email);
             _interestQuestions = learnerInterestResponseDA.GetInterestQuestions();
-            _interestMappings = degreeDA.GetInterestMaps(advisorySession.Degree); 
-            _programmeReqs = degreeDA.GetProgrammeReqs(advisorySession.Degree);         
+            _interestMappings = degreeDA.GetInterestMaps(advisorySession.PreferredProgramme); 
+            _programmeReqs = degreeDA.GetProgrammeReqs(advisorySession.PreferredProgramme);         
         }
         #endregion
 
@@ -55,7 +55,7 @@ namespace FuturePath.Business
             StringBuilder outcome = new StringBuilder();
             outcome.AppendLine(_learner.Name + " | Grade: " + _learner.Grade);
             outcome.AppendLine("Selected faculty: " + _advisorySession.PreferredFaculty);
-            outcome.AppendLine("Selected degree: " + _advisorySession.Degree);
+            outcome.AppendLine("Selected degree: " + _advisorySession.PreferredProgramme);
 
             if (!determineEligibilty()) //not eligible, missing subjects
             {
@@ -166,9 +166,17 @@ namespace FuturePath.Business
             double markScore = calcMarkScore();
             double interestScore = calcInterestScore();
 
-            //use sum normalisation for overall probability
-            double overall = subjectScore + markScore + interestScore;
-            int normConstant = _programmeReqs.Count + _programmeReqs.Count + _interestMappings.Count;
+            //use weighted average for overall matching score
+
+            //get original counts of each component
+            double overall = subjectScore * _programmeReqs.Count
+                + markScore * _programmeReqs.Count 
+                + interestScore * _interestMappings.Count;
+
+            //total required subjects, mark reqs and interest mappings
+            int normConstant = _programmeReqs.Count * 2 + _interestMappings.Count;
+
+            if (normConstant == 0) { return 0; }
 
             overall = overall / normConstant;
 
@@ -198,13 +206,15 @@ namespace FuturePath.Business
 
         private double calcInterestScore()
         {
+            if (_interestMappings.Count == 0) { return 0; }
+
             List<string> gaps = calcInterestGap();
 
             //matching / required total
             int accepted = _interestMappings.Count - gaps.Count;
             double score = accepted / (_interestMappings.Count * 1.0);
 
-            return 0;
+            return score;
         }
         #endregion
 
@@ -337,7 +347,7 @@ namespace FuturePath.Business
         {
             List<string> options = new List<string>();
 
-            fundingDA.ReadFundingOption(_advisorySession.PreferredFaculty, degreeDA.GetDegreeID(_advisorySession.Degree));
+            fundingDA.ReadFundingOption(_advisorySession.PreferredFaculty, degreeDA.GetDegreeID(_advisorySession.PreferredProgramme));
 
             return options;
         }

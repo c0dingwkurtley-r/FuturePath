@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -8,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+
 
 namespace FuturePath.Presentation
 {
@@ -27,12 +29,14 @@ namespace FuturePath.Presentation
         private SqlDataAdapter adapter;
         private SqlConnection connection;
         private string tableName = "";
+        private int previousTableIndex = -1;
+        private SqlCommandBuilder builder;
 
         public DBMaintain()
         {
             InitializeComponent();
-            string connectionString =
-                "";
+
+            string connectionString = ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString;
 
             connection = new SqlConnection(connectionString);
             LoadTables();
@@ -52,21 +56,29 @@ namespace FuturePath.Presentation
         private void LoadTables()
         {
             cbxTable.Items.Clear();
-
-            cbxTable.Items.Add("Learners");
-            cbxTable.Items.Add("Subjects");
-            cbxTable.Items.Add("Faculties");
-            cbxTable.Items.Add("DegreeProgrammes");
+            cbxTable.Items.Add("Admin");
+            cbxTable.Items.Add("AdvisorySession");
+            cbxTable.Items.Add("CareerAdvisor");
+            cbxTable.Items.Add("DegreeInterestMapping");
+            cbxTable.Items.Add("DegreeProgramme");
+            cbxTable.Items.Add("ExportReport");
+            cbxTable.Items.Add("Faculty");
+            cbxTable.Items.Add("FundingFaculty");
+            cbxTable.Items.Add("FundingOption");
+            cbxTable.Items.Add("FundingProgramme");
+            cbxTable.Items.Add("GradeLevel");
+            cbxTable.Items.Add("InterestCat");
+            cbxTable.Items.Add("InterestQuestion");
+            cbxTable.Items.Add("Learner");
+            cbxTable.Items.Add("LearnerInterestResponse");
+            cbxTable.Items.Add("LearnerSubject");
             cbxTable.Items.Add("ProgrammeReq");
-            cbxTable.Items.Add("FundingOptions");
-            cbxTable.Items.Add("AdvisorySessions");
-            cbxTable.Items.Add("LearnerResults");
-            cbxTable.Items.Add("LearnerInterestResponses");
+            cbxTable.Items.Add("RecommendationResult");
+            cbxTable.Items.Add("Subject");
         }
 
         private void label1_Click(object sender, EventArgs e)
         {
-
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
@@ -103,8 +115,8 @@ namespace FuturePath.Presentation
             if (result == DialogResult.Yes)
             {
                 mode = Mode.Delete;
-
                 dataGridView1.Rows.Remove(dataGridView1.CurrentRow);
+                dataGridView1.ClearSelection();
             }
 
         }
@@ -124,12 +136,11 @@ namespace FuturePath.Presentation
 
         private void btnUndo_Click(object sender, EventArgs e)
         {
-            if (tableName == "")
+            if (tableName == "" || !ds.Tables.Contains(tableName))
             {
                 MessageBox.Show("Please select a table first.");
                 return;
             }
-
             dataGridView1.CancelEdit();
             dataGridView1.EndEdit();
             ds.Tables[tableName].RejectChanges();
@@ -138,6 +149,7 @@ namespace FuturePath.Presentation
             mode = Mode.None;
             MessageBox.Show("Changes undone.");
         }
+
 
         private void btnSaveChanges_Click(object sender, EventArgs e)
         {
@@ -150,6 +162,10 @@ namespace FuturePath.Presentation
             try
             {
                 dataGridView1.EndEdit();
+                if (this.BindingContext[dataGridView1.DataSource, dataGridView1.DataMember] != null)
+                {
+                    this.BindingContext[dataGridView1.DataSource, dataGridView1.DataMember].EndCurrentEdit();
+                }
 
                 if (ds.Tables[tableName].GetChanges() == null)
                 {
@@ -157,16 +173,17 @@ namespace FuturePath.Presentation
                     return;
                 }
 
-                adapter.Update(ds.Tables[tableName]);
+                if (builder == null)
+                {
+                    builder = new SqlCommandBuilder(adapter);
+                }
 
-                ds.Tables[tableName].AcceptChanges();
-
+                
+                int rowsAffected = adapter.Update(ds.Tables[tableName]);
                 dataGridView1.ReadOnly = true;
                 dataGridView1.AllowUserToAddRows = false;
-
                 mode = Mode.None;
-
-                MessageBox.Show("Changes saved successfully.");
+                MessageBox.Show(rowsAffected + " record(s) saved successfully.");
             }
             catch (Exception ex)
             {
@@ -194,25 +211,18 @@ namespace FuturePath.Presentation
             {
                 return;
             }
-
             tableName = cbxTable.SelectedItem.ToString();
-
             try
             {
                 ds.Clear();
                 ds.Tables.Clear();
-
                 adapter = new SqlDataAdapter(
                     "SELECT * FROM [" + tableName + "]", connection);
-
                 SqlCommandBuilder builder = new SqlCommandBuilder(adapter);
-
                 adapter.Fill(ds, tableName);
                 dataGridView1.DataSource = ds.Tables[tableName];
-
                 dataGridView1.ReadOnly = true;
                 dataGridView1.AllowUserToAddRows = false;
-
                 mode = Mode.None;
             }
             catch (Exception ex)
@@ -225,6 +235,32 @@ namespace FuturePath.Presentation
         private void btnLogOut_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void learnerSearchToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            LearnerSearch AdminLearnerSearchForm = new LearnerSearch();
+            AdminLearnerSearchForm.Show();
+            this.Close();
+        }
+
+        private void summaryReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AdminSummary AdminSummaryForm = new AdminSummary();
+            AdminSummaryForm.Show();
+            this.Close();
+        }
+
+        private void exceptionReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AdminException AdminExceptionReportForm = new AdminException();
+            AdminExceptionReportForm.Show();
+            this.Close();
+        }
+
+        private void DBMaintain_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

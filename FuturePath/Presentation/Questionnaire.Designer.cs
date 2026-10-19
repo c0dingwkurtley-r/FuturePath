@@ -164,7 +164,7 @@
             // panel1
             // 
             this.panel1.AutoScroll = true;
-            this.panel1.AutoScrollMinSize = new System.Drawing.Size(0, 1600);
+            this.panel1.AutoScrollMinSize = new System.Drawing.Size(0, 1700);
             this.panel1.Controls.Add(this.lblQ13Error);
             this.panel1.Controls.Add(this.lblQ12Error);
             this.panel1.Controls.Add(this.lblQ11Error);
@@ -507,47 +507,42 @@
             // 
             // lblQ13
             // 
-            this.lblQ13.AutoSize = true;
             this.lblQ13.Location = new System.Drawing.Point(37, 1560);
             this.lblQ13.Name = "lblQ13";
-            this.lblQ13.Size = new System.Drawing.Size(134, 25);
+            this.lblQ13.Size = new System.Drawing.Size(511, 79);
             this.lblQ13.TabIndex = 27;
             this.lblQ13.Text = "Question 13:  ";
             // 
             // lblQ12
             // 
-            this.lblQ12.AutoSize = true;
             this.lblQ12.Location = new System.Drawing.Point(37, 1433);
             this.lblQ12.Name = "lblQ12";
-            this.lblQ12.Size = new System.Drawing.Size(134, 25);
+            this.lblQ12.Size = new System.Drawing.Size(511, 79);
             this.lblQ12.TabIndex = 26;
             this.lblQ12.Text = "Question 12:  ";
             // 
             // lblQ11
             // 
-            this.lblQ11.AutoSize = true;
             this.lblQ11.Location = new System.Drawing.Point(37, 1306);
             this.lblQ11.Name = "lblQ11";
-            this.lblQ11.Size = new System.Drawing.Size(134, 25);
+            this.lblQ11.Size = new System.Drawing.Size(511, 79);
             this.lblQ11.TabIndex = 25;
             this.lblQ11.Text = "Question 11:  ";
             this.lblQ11.Click += new System.EventHandler(this.label3_Click);
             // 
             // lblQ9
             // 
-            this.lblQ9.AutoSize = true;
             this.lblQ9.Location = new System.Drawing.Point(37, 1052);
             this.lblQ9.Name = "lblQ9";
-            this.lblQ9.Size = new System.Drawing.Size(123, 25);
+            this.lblQ9.Size = new System.Drawing.Size(511, 79);
             this.lblQ9.TabIndex = 24;
             this.lblQ9.Text = "Question 9:  ";
             // 
             // lblQ10
             // 
-            this.lblQ10.AutoSize = true;
             this.lblQ10.Location = new System.Drawing.Point(37, 1179);
             this.lblQ10.Name = "lblQ10";
-            this.lblQ10.Size = new System.Drawing.Size(134, 25);
+            this.lblQ10.Size = new System.Drawing.Size(511, 79);
             this.lblQ10.TabIndex = 23;
             this.lblQ10.Text = "Question 10:  ";
             this.lblQ10.Click += new System.EventHandler(this.label1_Click_1);
@@ -634,79 +629,71 @@
             // 
             // lblQ8
             // 
-            this.lblQ8.AutoSize = true;
             this.lblQ8.Location = new System.Drawing.Point(37, 925);
             this.lblQ8.Name = "lblQ8";
-            this.lblQ8.Size = new System.Drawing.Size(123, 25);
+            this.lblQ8.Size = new System.Drawing.Size(511, 79);
             this.lblQ8.TabIndex = 14;
             this.lblQ8.Text = "Question 8:  ";
             // 
             // lblQ7
             // 
-            this.lblQ7.AutoSize = true;
             this.lblQ7.Location = new System.Drawing.Point(37, 798);
             this.lblQ7.Name = "lblQ7";
-            this.lblQ7.Size = new System.Drawing.Size(123, 25);
+            this.lblQ7.Size = new System.Drawing.Size(511, 79);
             this.lblQ7.TabIndex = 13;
             this.lblQ7.Text = "Question 7:  ";
             this.lblQ7.Click += new System.EventHandler(this.lblQ7_Click);
             // 
             // lblQ2
             // 
-            this.lblQ2.AutoSize = true;
             this.lblQ2.Location = new System.Drawing.Point(37, 163);
             this.lblQ2.Name = "lblQ2";
-            this.lblQ2.Size = new System.Drawing.Size(123, 25);
+            this.lblQ2.Size = new System.Drawing.Size(511, 79);
             this.lblQ2.TabIndex = 12;
             this.lblQ2.Text = "Question 2:  ";
             this.lblQ2.Click += new System.EventHandler(this.lblQ2_Click);
             // 
             // lblQ3
             // 
-            this.lblQ3.AutoSize = true;
             this.lblQ3.Location = new System.Drawing.Point(37, 290);
             this.lblQ3.Name = "lblQ3";
-            this.lblQ3.Size = new System.Drawing.Size(123, 25);
+            this.lblQ3.Size = new System.Drawing.Size(511, 79);
             this.lblQ3.TabIndex = 11;
             this.lblQ3.Text = "Question 3:  ";
             this.lblQ3.Click += new System.EventHandler(this.lblQ3_Click);
             // 
             // lblQ4
             // 
-            this.lblQ4.AutoSize = true;
             this.lblQ4.Location = new System.Drawing.Point(37, 417);
             this.lblQ4.Name = "lblQ4";
-            this.lblQ4.Size = new System.Drawing.Size(123, 25);
+            this.lblQ4.Size = new System.Drawing.Size(511, 79);
             this.lblQ4.TabIndex = 10;
             this.lblQ4.Text = "Question 4:  ";
             this.lblQ4.Click += new System.EventHandler(this.lblQ4_Click);
             // 
             // lblQ5
             // 
-            this.lblQ5.AutoSize = true;
             this.lblQ5.Location = new System.Drawing.Point(37, 544);
             this.lblQ5.Name = "lblQ5";
-            this.lblQ5.Size = new System.Drawing.Size(123, 25);
+            this.lblQ5.Size = new System.Drawing.Size(511, 79);
             this.lblQ5.TabIndex = 9;
             this.lblQ5.Text = "Question 5:  ";
             this.lblQ5.Click += new System.EventHandler(this.lblQ5_Click);
             // 
             // lblQ6
             // 
-            this.lblQ6.AutoSize = true;
             this.lblQ6.Location = new System.Drawing.Point(37, 671);
             this.lblQ6.Name = "lblQ6";
-            this.lblQ6.Size = new System.Drawing.Size(123, 25);
+            this.lblQ6.Size = new System.Drawing.Size(511, 79);
             this.lblQ6.TabIndex = 8;
             this.lblQ6.Text = "Question 6:  ";
             this.lblQ6.Click += new System.EventHandler(this.lblQ6_Click);
             // 
             // lblQ1
             // 
-            this.lblQ1.AutoSize = true;
             this.lblQ1.Location = new System.Drawing.Point(37, 36);
             this.lblQ1.Name = "lblQ1";
-            this.lblQ1.Size = new System.Drawing.Size(118, 25);
+            this.lblQ1.Size = new System.Drawing.Size(511, 79);
             this.lblQ1.TabIndex = 5;
             this.lblQ1.Text = "Question 1: ";
             this.lblQ1.Click += new System.EventHandler(this.lblQ1_Click);
@@ -1117,7 +1104,7 @@
             // btnSubmit
             // 
             this.btnSubmit.ForeColor = System.Drawing.Color.Black;
-            this.btnSubmit.Location = new System.Drawing.Point(581, 549);
+            this.btnSubmit.Location = new System.Drawing.Point(580, 556);
             this.btnSubmit.Name = "btnSubmit";
             this.btnSubmit.Size = new System.Drawing.Size(111, 39);
             this.btnSubmit.TabIndex = 4;
