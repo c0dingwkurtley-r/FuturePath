@@ -217,6 +217,7 @@
             this.Controls.Add(this.label1);
             this.Name = "DBMaintain";
             this.Text = "DBMaintain";
+            this.Load += new System.EventHandler(this.DBMaintain_Load);
             this.msLearnerSearch.ResumeLayout(false);
             this.msLearnerSearch.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
