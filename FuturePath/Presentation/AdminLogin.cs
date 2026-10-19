@@ -95,7 +95,7 @@ namespace FuturePath.Presentation
             string email = txtEmail.Text.Trim();
             string pw = txtPassword.Text;
             string id = txtID.Text.Trim();
-            Dictionary<string, string> errors = infoHandler.LoginAdvisor(email, pw, id);
+            Dictionary<string, string> errors = infoHandler.LoginAdmin(email, pw, id);
             if (errors.Count > 0)
             {
                 ShowErrorLabels(errors);

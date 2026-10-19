@@ -19,16 +19,16 @@ namespace FuturePath.Database
         {
             List<FundingOption> fundingOptions = new List<FundingOption>();
 
-            string sql = @"SELECT DISTINCT fo.FundingOptionID, fo.FundingName, fo.FundingType, fo.Eligibility,
-                                  fo.RequiredDocuments, fo.ClosingDate, fo.ContactInfo
+            string sql = @"SELECT DISTINCT fo.FundingID, fo.FundingName, fo.FundingType, fo.EligibilityDescription,
+                                  fo.RequiredDocs, fo.ClosingDate, fo.ContactInfo
                            FROM FundingOption fo
                            LEFT JOIN FundingFaculty ff
-                               ON fo.FundingOptionID = ff.FundingID
+                               ON fo.FundingID = ff.FundingID
                            LEFT JOIN FundingProgramme fp
-                               ON fo.FundingOptionID = fp.FundingID
-                           WHERE fo.IsActive = 1
-                               AND ((@Faculty IS NOT NULL AND ff.Faculty = @Faculty)
-                                    OR (@DegreeID > 0 AND fp.DegreeID = @DegreeID))";
+                               ON fo.FundingID = fp.FundingID
+                           WHERE fo.ActiveStatus = 1
+                               AND ((@Faculty IS NOT NULL AND ff.FacultyName = @Faculty)
+                                    OR (@DegreeID > 0 AND fp.DegPID = @DegreeID))";
 
             using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
@@ -43,13 +43,14 @@ namespace FuturePath.Database
                 {
                     while (reader.Read())
                     {
+                        DateTime closingDate = reader["ClosingDate"] != DBNull.Value ? Convert.ToDateTime(reader["ClosingDate"]) : DateTime.MinValue;
                         fundingOptions.Add(new FundingOption(
-                            Convert.ToInt32(reader["FundingOptionID"]),
+                            Convert.ToInt32(reader["FundingID"]),
                             reader["FundingName"].ToString(),
                             reader["FundingType"].ToString(),
-                            reader["Eligibility"].ToString(),
-                            reader["RequiredDocuments"].ToString(),
-                            Convert.ToDateTime(reader["ClosingDate"]), // throws if ClosingDate is NULL
+                            reader["EligibilityDescription"].ToString(),
+                            reader["RequiredDocs"].ToString(),
+                            closingDate,
                             reader["ContactInfo"].ToString()));
                     }
                 }
