@@ -21,6 +21,8 @@ namespace FuturePath.Presentation
 
         private void btnExceptionReportLogOut_Click(object sender, EventArgs e)
         {
+            HomeScreen home = new HomeScreen();
+            home.Show();
             this.Close();
         }
 
