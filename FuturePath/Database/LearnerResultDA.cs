@@ -17,8 +17,7 @@ namespace FuturePath.Database
 
         public bool SubmitLearnerResult(string email, List<LearnerResult> results)
         {
-            // NOTE: this inserts into LearnerEmail, but the SELECTs below filter on Email.
-            // Check the real column name in the LearnerSubject table.
+         
             string sql = @"INSERT INTO LearnerSubject (LearnerEmail, Subject, Mark)
                            VALUES (@LearnerEmail, @Subject, @Mark)";
 
@@ -28,7 +27,7 @@ namespace FuturePath.Database
                 {
                     conn.Open();
 
-                    // One transaction: all results save, or none do
+                    // transaction so all save or none 
                     using (SqlTransaction tran = conn.BeginTransaction())
                     {
                         try
@@ -64,10 +63,8 @@ namespace FuturePath.Database
         public List<LearnerInterestResponse> GetLearnerInterestResponse(string email)
         {
             List<LearnerInterestResponse> responses = new List<LearnerInterestResponse>();
-
-            // NOTE: LearnerInterestResponseDA reads QuestNum here, this one reads QuestionNum.
-            // Also TOP 10 returns only the 10 most recent answers.
-            string sql = @"SELECT TOP 10 QuestionNum, Response FROM LearnerInterestResponse
+            //top most recent
+            string sql = @"SELECT TOP 13 QuestionNum, Response FROM LearnerInterestResponse
                            WHERE Email = @Email ORDER BY ResponseID DESC";
 
             using (SqlConnection conn = new SqlConnection(connStr))
@@ -97,7 +94,6 @@ namespace FuturePath.Database
             using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                // Parameter must be added BEFORE ExecuteReader
                 cmd.Parameters.AddWithValue("@Email", email);
                 conn.Open();
 

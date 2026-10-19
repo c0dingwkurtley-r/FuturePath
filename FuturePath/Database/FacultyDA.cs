@@ -18,7 +18,6 @@ namespace FuturePath.Database
         {
             List<string> faculties = new List<string>();
 
-            // NOTE: check the real table name (Faculties vs Faculty) in SQL Server Object Explorer.
             string sql = @"SELECT FacultyName FROM Faculty ORDER BY FacultyName";
 
             try
@@ -26,7 +25,7 @@ namespace FuturePath.Database
                 using (SqlConnection conn = new SqlConnection(connStr))
                 using (SqlCommand command = new SqlCommand(sql, conn))
                 {
-                    conn.Open(); // open BEFORE ExecuteReader, once, not inside the loop
+                    conn.Open(); 
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
                         while (reader.Read())

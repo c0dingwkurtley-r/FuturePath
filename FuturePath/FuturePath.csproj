@@ -77,7 +77,6 @@
     <Compile Include="Business\SystemAdmin.cs" />
     <Compile Include="Business\User.cs" />
     <Compile Include="Database\AdvisorySessionDA.cs" />
-    <Compile Include="Database\Db.cs" />
     <Compile Include="Database\DegreeDA.cs" />
     <Compile Include="Database\FacultyDA.cs" />
     <Compile Include="Database\FundingDA.cs" />
