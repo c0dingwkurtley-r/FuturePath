@@ -73,7 +73,7 @@ namespace FuturePath.Business
                 outcome.AppendLine("===================================");
 
                 outcome.AppendLine();
-                outcome.AppendLine("You should seriously consider one of the alternative degrees listed alongside.");
+                outcome.AppendLine("You should seriously consider one of the alternative degrees.");
                 return outcome.ToString();
             }
 
@@ -83,18 +83,19 @@ namespace FuturePath.Business
             if (markGaps.Count > 0)
             {
                 outcome.AppendLine("You are a possible match for this degree");
-                outcome.AppendLine("Explanation");
+                outcome.AppendLine();
+                outcome.AppendLine("Explanation below");
                 outcome.AppendLine("===================================");
                 outcome.AppendLine("You should improve your marks in the following subject(s):");
 
                 foreach (string mark in markGaps)
                 {
-                    outcome.AppendLine(mark);
+                    outcome.AppendLine(" +   " + mark);
                 }
                 outcome.AppendLine("===================================");
 
                 outcome.AppendLine();
-                outcome.AppendLine("You could also consider one of the alternative degrees listed alongside.");
+                outcome.AppendLine("You could also consider one of the alternative degrees.");
                 return outcome.ToString();
             }
 
@@ -103,24 +104,27 @@ namespace FuturePath.Business
             outcome.AppendLine("You are a " + (calcOverallScore() * 100) + "% match with this degree.");
             outcome.AppendLine("===================================");
             outcome.AppendLine();
-            outcome.AppendLine("Additionally, some alternative degrees that you may be interested in are listed alongside.");
+            outcome.AppendLine("Additionally, some alternative degrees that you may be interested in are given.");
 
             DateTime generatedDate = DateTime.Now;
 
             _advisorySession.SessionDate = generatedDate;
             _advisorySession.AdvisoryOutcome = outcome.ToString();
 
-            return outcome.ToString();
+            _advisorySession.AdvisoryOutcome = outcome.ToString();
+            return _advisorySession.AdvisoryOutcome;
         }
 
         public string generateAdvisorySummary()
         {
             StringBuilder summary = new StringBuilder();
             summary.Append(_advisorySession.AdvisoryOutcome);
+            summary.AppendLine("----------------------------------------------------------------------");
+            summary.Append(generateAlternatives());
 
             if (_advisorySession.ShowFunding)
             {
-                summary.AppendLine("===================================");
+                summary.AppendLine("----------------------------------------------------------------------");
                 summary.AppendLine(_advisorySession.FundingInfo);
             }
 
@@ -147,6 +151,8 @@ namespace FuturePath.Business
             List<string> uniqueAlts = alternatives.Distinct().ToList();
 
             StringBuilder output = new StringBuilder();
+            output.AppendLine("Alternative Degrees: ");
+            output.AppendLine();
 
             foreach (string alt in uniqueAlts)
             {
