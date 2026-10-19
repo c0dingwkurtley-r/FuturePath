@@ -1,69 +1,55 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Configuration;
+using System.Data.SqlClient;
 
 namespace FuturePath.Database
 {
     public class ExportReportDA
     {
-        private SqlConnection conn;
-        private DataSet dataset;
-        private SqlDataAdapter adapter;
+        private readonly string connStr;
 
         public ExportReportDA()
         {
-            conn = new SqlConnection(ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString);
-            dataset = new DataSet();
-            adapter = new SqlDataAdapter();
+            connStr = ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString;
         }
-        public void SubmitReport(string email)//method to submit report to the database
+
+        // Records an export report for the learner's most recent advisory session
+        public void SubmitReport(string email)
         {
-            
-            string sql = @"SELECT SesID FROM AdvisorySession WHERE Email = @Email";
+            string selectSql = @"SELECT TOP 1 SesID FROM AdvisorySession
+                                 WHERE Email = @Email ORDER BY SessionTime DESC";
+            string insertSql = @"INSERT INTO ExportReport (SesID) VALUES (@SesID)";
 
             try
             {
-                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                using (SqlConnection conn = new SqlConnection(connStr))
                 {
-                    cmd.Parameters.AddWithValue("@Email", email);
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    conn.Open();
+
+                    object result;
+                    using (SqlCommand cmd = new SqlCommand(selectSql, conn))
                     {
-                        int sesId = Convert.ToInt32(reader["SesID"]);
-
-                        string insertSql = @"INSERT INTO ExportReport (SesID) VALUES (@SesID)";
-                        using (SqlCommand insertCmd = new SqlCommand(insertSql, conn))
-                        {
-                            insertCmd.Parameters.AddWithValue("@SesID", sesId);
-                            insertCmd.ExecuteNonQuery();
-                        }
-
-
+                        cmd.Parameters.AddWithValue("@Email", email);
+                        result = cmd.ExecuteScalar();
                     }
 
-                    conn.Open();
-                    cmd.ExecuteNonQuery();
+                    if (result == null || result == DBNull.Value)
+                        return; // no session for this learner, nothing to report
+
+                    int sesId = Convert.ToInt32(result);
+
+                    using (SqlCommand insertCmd = new SqlCommand(insertSql, conn))
+                    {
+                        insertCmd.Parameters.AddWithValue("@SesID", sesId);
+                        insertCmd.ExecuteNonQuery();
+                    }
                 }
             }
             catch (Exception ex)
             {
-               Console.WriteLine("Error submitting report: " + ex.Message);
+                // Visible in Visual Studio's Output window (Console.WriteLine isn't in WinForms)
+                System.Diagnostics.Debug.WriteLine("Error submitting report: " + ex.Message);
             }
-            finally
-            {
-                if (conn.State == ConnectionState.Open)
-                {
-                    conn.Close();
-                }
-            }
-
         }
-        
-
-
     }
 }

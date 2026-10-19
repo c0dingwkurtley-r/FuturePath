@@ -1,50 +1,44 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using FuturePath.Business;
 using System.Configuration;
+using System.Data.SqlClient;
 
 namespace FuturePath.Database
 {
     public class FacultyDA
     {
-        private SqlConnection conn;
-        private DataSet dataset;
-        private SqlDataAdapter adapter;
+        private readonly string connStr;
+
         public FacultyDA()
         {
-            conn = new SqlConnection(ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString);
-            dataset = new DataSet();
-            adapter = new SqlDataAdapter();
+            connStr = ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString;
         }
 
         public List<string> ReadFaculties()
         {
             List<string> faculties = new List<string>();
+
+            // NOTE: check the real table name (Faculties vs Faculty) in SQL Server Object Explorer.
             string sql = @"SELECT FacultyName FROM Faculty ORDER BY FacultyName";
 
-            using (SqlCommand command = new SqlCommand(sql, conn))
+            try
             {
-                try
+                using (SqlConnection conn = new SqlConnection(connStr))
+                using (SqlCommand command = new SqlCommand(sql, conn))
                 {
+                    conn.Open(); // open BEFORE ExecuteReader, once, not inside the loop
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
                         while (reader.Read())
                         {
-                            conn.Open();
-                            string facultyDetails = reader["FacultyName"].ToString();
-                            faculties.Add(facultyDetails);
+                            faculties.Add(reader["FacultyName"].ToString());
                         }
                     }
                 }
-                catch (Exception ex)
-                {
-                    throw new Exception("Error reading faculties: " + ex.Message, ex);
-                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error reading faculties: " + ex.Message, ex);
             }
 
             return faculties;

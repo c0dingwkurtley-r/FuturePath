@@ -77,6 +77,7 @@
     <Compile Include="Business\SystemAdmin.cs" />
     <Compile Include="Business\User.cs" />
     <Compile Include="Database\AdvisorySessionDA.cs" />
+    <Compile Include="Database\Db.cs" />
     <Compile Include="Database\DegreeDA.cs" />
     <Compile Include="Database\FacultyDA.cs" />
     <Compile Include="Database\FundingDA.cs" />
@@ -286,11 +287,11 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="FuturePathDB.mdf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="FuturePathDB_log.ldf">
       <DependentUpon>FuturePathDB.mdf</DependentUpon>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
   <ItemGroup>
