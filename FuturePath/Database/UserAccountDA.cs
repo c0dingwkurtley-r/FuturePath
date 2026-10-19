@@ -7,8 +7,7 @@ namespace FuturePath.Database
 {
     public class UserAccountDA
     {
-        // Only the connection STRING is shared. Each method creates its own
-        // SqlConnection inside a using block, so it always closes.
+        
         private readonly string connStr;
 
         public UserAccountDA()
@@ -18,8 +17,7 @@ namespace FuturePath.Database
 
         public bool AddLearner(Learner learner)
         {
-            // NOTE: check the real column name in the Learner table.
-            // SELECTs below use FirstName, so this should probably be FirstName too.
+            
             string query = @"INSERT INTO Learner (FirstName, Surname, LearnerEmail, Password, School, Province, Grade)
                              VALUES (@Name, @Surname, @Email, @Password, @School, @Province, @Grade)";
 
