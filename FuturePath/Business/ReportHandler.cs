@@ -57,10 +57,13 @@ namespace FuturePath.Business
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("Advisory Summary");
             sb.AppendLine("---------------------------------------------------------------");
+            sb.AppendLine();
             sb.AppendLine(details);
-            sb.Append("Date generated: ").AppendLine(DateTime.Now.ToString("dd/MM/yyyy"));
-            sb.Append(disclaimer);
-
+            sb.AppendLine();
+            sb.AppendLine("Date generated: " + DateTime.Now.ToString("dd/MM/yyyy"));
+            sb.AppendLine();
+            sb.AppendLine("DISCLAIMER: The requirements used for assessment are provided as examples only");
+            sb.AppendLine("and do not represent the official requirements of the university.");
             return sb.ToString();
         }
 
@@ -164,45 +167,51 @@ namespace FuturePath.Business
             }
 
             StringBuilder report = new StringBuilder();
-            report.AppendLine("Learners Eligibility Report");
-            report.AppendLine("-------------------------------------------------------------------------------------");
-
+            report.AppendLine("LEARNER ELIGIBILITY REPORT");
+            report.AppendLine("========================================");
+            report.AppendLine();
             if (eligibility == "Strong Match")
             {
-                report.AppendLine("Strong match:")
-                      .Append(strongList)
-                      .Append("Total strong match: ").AppendLine(strongCount.ToString());
+                report.AppendLine("STRONG MATCH LEARNERS");
+                report.AppendLine("---------------------");
+                report.Append(strongList);
+                report.AppendLine("Total strong match: " + strongCount);
             }
             else if (eligibility == "Possible Match")
             {
-                report.AppendLine("Possible match:")
-                      .Append(possibleList)
-                      .Append("Total possible match: ").AppendLine(possibleCount.ToString());
+                report.AppendLine("POSSIBLE MATCH LEARNERS");
+                report.AppendLine("-----------------------");
+                report.Append(possibleList);
+                report.AppendLine("Total possible match: " + possibleCount);
             }
             else if (eligibility == "Not Currently Eligible")
             {
-                report.AppendLine("Not currently eligible:")
-                      .Append(notEligibleList)
-                      .Append("Total not currently eligible: ").AppendLine(notEligibleCount.ToString());
+                report.AppendLine("NOT CURRENTLY ELIGIBLE LEARNERS");
+                report.AppendLine("-------------------------------");
+                report.Append(notEligibleList);
+                report.AppendLine("Total not currently eligible: " + notEligibleCount);
             }
             else if (eligibility == "More Information Needed")
             {
-                report.AppendLine("More information needed:")
-                      .Append(moreInfoList)
-                      .Append("Total more information needed: ").AppendLine(moreInfoCount.ToString());
+                report.AppendLine("LEARNERS REQUIRING MORE INFORMATION");
+                report.AppendLine("-----------------------------------");
+                report.Append(moreInfoList);
+                report.AppendLine("Total requiring more information: " + moreInfoCount);
             }
             else
             {
-                report.AppendLine("Not currently eligible:")
-                      .Append(notEligibleList)
-                      .Append("Total not currently eligible: ").AppendLine(notEligibleCount.ToString())
-                      .AppendLine()
-                      .AppendLine("More information needed:")
-                      .Append(moreInfoList)
-                      .Append("Total more information needed: ").AppendLine(moreInfoCount.ToString());
+                report.AppendLine("NOT CURRENTLY ELIGIBLE LEARNERS");
+                report.AppendLine("-------------------------------");
+                report.Append(notEligibleList);
+                report.AppendLine("Total not currently eligible: " + notEligibleCount);
+                report.AppendLine();
+                report.AppendLine("LEARNERS REQUIRING MORE INFORMATION");
+                report.AppendLine("-----------------------------------");
+                report.Append(moreInfoList);
+                report.AppendLine("Total requiring more information: " + moreInfoCount);
             }
-
-            report.Append("Date generated: ").Append(DateTime.Now.ToString("dd/MM/yyyy"));
+            report.AppendLine();
+            report.AppendLine("Date generated: " + DateTime.Now.ToString("dd/MM/yyyy"));
 
             return report.ToString();
         }
@@ -246,7 +255,7 @@ namespace FuturePath.Business
                     CountItem(facultyNames, facultyCounts, ref facultySize, faculty);
                 }
 
-                string degree = row["PreferredProgram"]?.ToString()?.Trim() ?? "";
+                string degree = row["PreferredProgramme"]?.ToString()?.Trim() ?? "";
                 if (!string.IsNullOrWhiteSpace(degree))
                 {
                     CountItem(degreeNames, degreeCounts, ref degreeSize, degree);
@@ -254,17 +263,24 @@ namespace FuturePath.Business
             }
 
             StringBuilder report = new StringBuilder();
-            report.AppendLine("Degree Interest and Eligibility Report");
-            report.AppendLine("---------------------------------------------------------");
-            report.AppendLine("Most selected faculties:");
+            report.AppendLine("DEGREE INTEREST AND ELIGIBILITY REPORT");
+            report.AppendLine("======================================");
+            report.AppendLine();
+            report.AppendLine("MOST SELECTED FACULTIES");
+            report.AppendLine("-----------------------");
             report.Append(GetTopThree(facultyNames, facultyCounts, facultySize));
-            report.AppendLine("Most selected degrees:");
+            report.AppendLine();
+            report.AppendLine("MOST SELECTED DEGREES");
+            report.AppendLine("---------------------");
             report.Append(GetTopThree(degreeNames, degreeCounts, degreeSize));
-            report.Append("Number of learners classified as 'Strong match': ").AppendLine(strong.ToString());
-            report.Append("Number of learners classified as 'Possible match': ").AppendLine(possible.ToString());
-            report.Append("Number of learners classified as 'Not currently eligible': ").AppendLine(notEligible.ToString());
-            report.Append("Date generated: ").Append(DateTime.Now.ToString("dd/MM/yyyy"));
-
+            report.AppendLine();
+            report.AppendLine("LEARNER ELIGIBILITY SUMMARY");
+            report.AppendLine("---------------------------");
+            report.AppendLine("Strong match: " + strong);
+            report.AppendLine("Possible match: " + possible);
+            report.AppendLine("Not currently eligible: " + notEligible);
+            report.AppendLine();
+            report.AppendLine("Date generated: " + DateTime.Now.ToString("dd/MM/yyyy"));
             return report.ToString();
         }
 
@@ -287,10 +303,9 @@ namespace FuturePath.Business
       
         private string GetTopThree(string[] names, int[] counts, int size)
         {
-            if (size == 0) return "    No data available\n";
-
+            if (size == 0) return "No data available\n";
             bool[] used = new bool[size];
-            string result = "";
+            StringBuilder result = new StringBuilder();
             int limit = Math.Min(3, size);
 
             for (int rank = 1; rank <= limit; rank++)
@@ -308,12 +323,11 @@ namespace FuturePath.Business
                 }
 
                 if (bestIdx == -1) break;
-
-                used[bestIdx] = true;
-                result += "    " + rank + ". " + names[bestIdx] + "\n";
+                 result.AppendLine(
+                 rank + ". " + names[bestIdx]);
             }
 
-            return result;
+            return result.ToString();
         }
     }
 }
