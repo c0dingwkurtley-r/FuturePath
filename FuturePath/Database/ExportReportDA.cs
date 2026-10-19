@@ -13,7 +13,6 @@ namespace FuturePath.Database
             connStr = ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString;
         }
 
-        // Records an export report for the learner's most recent advisory session
         public void SubmitReport(string email)
         {
             string selectSql = @"SELECT TOP 1 SesID FROM AdvisorySession
@@ -34,7 +33,7 @@ namespace FuturePath.Database
                     }
 
                     if (result == null || result == DBNull.Value)
-                        return; // no session for this learner, nothing to report
+                        return; // no session for learner so nothing to report
 
                     int sesId = Convert.ToInt32(result);
 
@@ -47,7 +46,6 @@ namespace FuturePath.Database
             }
             catch (Exception ex)
             {
-                // Visible in Visual Studio's Output window (Console.WriteLine isn't in WinForms)
                 System.Diagnostics.Debug.WriteLine("Error submitting report: " + ex.Message);
             }
         }

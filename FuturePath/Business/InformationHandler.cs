@@ -403,7 +403,7 @@ namespace FuturePath.Business
             {
                 return errors;
             }
-            bool found = userAccDA.VerifyLogin(email, adminID, password);
+            bool found = userAccDA.VerifyLogin(email, adminID, password, "admin");
             if (!found)
             {
                 errors["login"] = "Invalid login details.";
@@ -442,7 +442,7 @@ namespace FuturePath.Business
             {
                 return errors;
             }
-            bool found = userAccDA.VerifyLogin(email, advisorID, password);
+            bool found = userAccDA.VerifyLogin(email, advisorID, password, "advisor");
             if (!found)
             {
                 errors["login"] = "Invalid login details.";

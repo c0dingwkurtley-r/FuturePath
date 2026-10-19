@@ -17,18 +17,14 @@ namespace FuturePath.Database
 
         public void AddProgrammeReq(ProgrammeReq req)
         {
-            // NOTE: table and column names differ between files:
-            //   table:  ProgrammeRequirements here, ProgrammeReq in DegreeDA
-            //   ID:     DegPID here, DegreeID in Delete/Get below
-            //   mark:   MinMark here, MinGrade in Get below
-            // Check the real names in SQL Server Object Explorer and make them all match.
+         
             string sql = @"INSERT INTO ProgrammeRequirements (DegPID, SubjectName, MinMark)
                            VALUES (@DegreeID, @SubjectName, @MinMark)";
 
             using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                // Parameter names can't contain dots, so these were renamed
+               
                 cmd.Parameters.AddWithValue("@DegreeID", req.DegreeId);
                 cmd.Parameters.AddWithValue("@SubjectName", req.SubjectName);
                 cmd.Parameters.AddWithValue("@MinMark", req.Mark);

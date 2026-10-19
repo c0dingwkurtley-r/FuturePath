@@ -8,7 +8,7 @@ namespace FuturePath.Database
 {
     public class DegreeDA
     {
-        // Only the connection STRING is shared. Each method opens and closes its own connection.
+        
         private readonly string connStr;
 
         public DegreeDA()
@@ -82,7 +82,7 @@ namespace FuturePath.Database
         {
             List<DegreeProgramme> programmes = new List<DegreeProgramme>();
 
-            // NOTE: other methods use DegPID for this table's ID column. Check which is correct.
+
             string sql = @"SELECT DegPID, DegreeName, Faculty FROM DegreeProgramme";
 
             using (SqlConnection conn = new SqlConnection(connStr))
@@ -93,10 +93,7 @@ namespace FuturePath.Database
                 {
                     while (reader.Read())
                     {
-                        programmes.Add(new DegreeProgramme(
-                            Convert.ToInt32(reader["DegPId"]),
-                            reader["DegreeName"].ToString(),
-                            reader["Faculty"].ToString()));
+                        programmes.Add(new DegreeProgramme(Convert.ToInt32(reader["DegPId"]), reader["DegreeName"].ToString(), reader["Faculty"].ToString()));
                     }
                 }
             }
@@ -140,17 +137,13 @@ namespace FuturePath.Database
             using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                // Parameter must be added BEFORE ExecuteReader
                 cmd.Parameters.AddWithValue("@DegreeID", degreeID);
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        requirements.Add(new ProgrammeReq(
-                            degreeID,
-                            reader["SubjectName"].ToString(),
-                            Convert.ToInt16(reader["MinMark"])));
+                        requirements.Add(new ProgrammeReq(degreeID, reader["SubjectName"].ToString(), Convert.ToInt16(reader["MinMark"])));
                     }
                 }
             }

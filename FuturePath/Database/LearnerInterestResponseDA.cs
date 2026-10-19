@@ -25,7 +25,7 @@ namespace FuturePath.Database
                 {
                     conn.Open();
 
-                    // One transaction: all answers save, or none do
+                    // transaction so all answers save, or none do
                     using (SqlTransaction tran = conn.BeginTransaction())
                     {
                         try

@@ -7,7 +7,7 @@ namespace FuturePath.Database
 {
     public class AdvisorySessionDA
     {
-        // Only the connection STRING is shared. Each method opens and closes its own connection.
+        
         private readonly string connStr;
 
         public AdvisorySessionDA()
@@ -17,8 +17,7 @@ namespace FuturePath.Database
 
         public bool SaveSession(AdvisorySession session)
         {
-            // PreferredProgramme is an INT foreign key to DegreeProgramme.DegPID,
-            // but the session object holds the degree NAME, so look up the ID.
+            
             int degreeId = new DegreeDA().GetDegreeID(session.PreferredProgramme);
             if (degreeId == 0)
             {
@@ -26,7 +25,7 @@ namespace FuturePath.Database
                 return false;
             }
 
-            // Newest recommendation for this learner (SaveRecResult adds a new row each time)
+            //most recent rec
             string sql2 = @"SELECT TOP 1 RecID FROM RecommendationResult WHERE Email = @Email ORDER BY RecID DESC";
 
             string sql = @"INSERT INTO AdvisorySession (RecID, Email, PreferredProgramme, PreferredFaculty, Summary, FundingChoice, SessionTime)
@@ -38,7 +37,6 @@ namespace FuturePath.Database
                 {
                     conn.Open();
 
-                    // RecID is nullable. If there is no recommendation yet, save NULL (0 would break the foreign key).
                     object recId = DBNull.Value;
                     using (SqlCommand cmd2 = new SqlCommand(sql2, conn))
                     {
@@ -70,7 +68,7 @@ namespace FuturePath.Database
             }
         }
 
-        // Updates the learner's most recent session
+       
         public bool UpdateSession(string email, string advisorySummary, bool fundingInfo)
         {
             string sql = @"UPDATE AdvisorySession
@@ -157,8 +155,6 @@ namespace FuturePath.Database
             }
             return null;
         }
-
-        // PreferredProgramme is an INT (degree ID). Returns the degree name, never null.
         private string ProgrammeName(object raw)
         {
             if (raw == null || raw == DBNull.Value)
