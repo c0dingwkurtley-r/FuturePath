@@ -99,6 +99,7 @@ namespace FuturePath.Database
                 throw new ArgumentException("Invalid role specified.");
             }
 
+            using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@Email", email);
