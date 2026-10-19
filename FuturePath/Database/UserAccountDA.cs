@@ -92,7 +92,7 @@ namespace FuturePath.Database
             }
             else if (role.ToLower() == "advisor")
             {
-                sql = @"SELECT Password FROM Advisor WHERE Email = @Email AND AdvisorID = @ID";
+                sql = @"SELECT Password FROM CareerAdvisor WHERE Email = @Email AND AdvisorID = @ID";
             }
             else
             {
