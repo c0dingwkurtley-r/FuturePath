@@ -57,6 +57,7 @@
             this.tbxOutcome.Multiline = true;
             this.tbxOutcome.Name = "tbxOutcome";
             this.tbxOutcome.ReadOnly = true;
+            this.tbxOutcome.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.tbxOutcome.Size = new System.Drawing.Size(510, 377);
             this.tbxOutcome.TabIndex = 0;
             // 
@@ -77,6 +78,7 @@
             this.tbxAlternatives.Multiline = true;
             this.tbxAlternatives.Name = "tbxAlternatives";
             this.tbxAlternatives.ReadOnly = true;
+            this.tbxAlternatives.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.tbxAlternatives.Size = new System.Drawing.Size(456, 377);
             this.tbxAlternatives.TabIndex = 0;
             // 
