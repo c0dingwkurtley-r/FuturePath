@@ -40,7 +40,6 @@
             this.btnMakeUpdates = new System.Windows.Forms.Button();
             this.btnUndo = new System.Windows.Forms.Button();
             this.cbxTable = new System.Windows.Forms.ComboBox();
-            this.btnOK = new System.Windows.Forms.Button();
             this.btnLogOut = new System.Windows.Forms.Button();
             this.btnSaveChanges = new System.Windows.Forms.Button();
             this.msLearnerSearch.SuspendLayout();
@@ -69,35 +68,35 @@
             this.dataMaintenanceToolStripMenuItem});
             this.msLearnerSearch.Location = new System.Drawing.Point(0, 0);
             this.msLearnerSearch.Name = "msLearnerSearch";
-            this.msLearnerSearch.Size = new System.Drawing.Size(1271, 28);
+            this.msLearnerSearch.Size = new System.Drawing.Size(1271, 30);
             this.msLearnerSearch.TabIndex = 3;
             this.msLearnerSearch.Text = "msDBMaintain";
             // 
             // summaryReportToolStripMenuItem
             // 
             this.summaryReportToolStripMenuItem.Name = "summaryReportToolStripMenuItem";
-            this.summaryReportToolStripMenuItem.Size = new System.Drawing.Size(134, 24);
+            this.summaryReportToolStripMenuItem.Size = new System.Drawing.Size(134, 26);
             this.summaryReportToolStripMenuItem.Text = "Summary Report";
             this.summaryReportToolStripMenuItem.Click += new System.EventHandler(this.summaryReportToolStripMenuItem_Click);
             // 
             // exceptionReportToolStripMenuItem
             // 
             this.exceptionReportToolStripMenuItem.Name = "exceptionReportToolStripMenuItem";
-            this.exceptionReportToolStripMenuItem.Size = new System.Drawing.Size(137, 24);
+            this.exceptionReportToolStripMenuItem.Size = new System.Drawing.Size(137, 26);
             this.exceptionReportToolStripMenuItem.Text = "Exception Report";
             this.exceptionReportToolStripMenuItem.Click += new System.EventHandler(this.exceptionReportToolStripMenuItem_Click);
             // 
             // learnerSearchToolStripMenuItem
             // 
             this.learnerSearchToolStripMenuItem.Name = "learnerSearchToolStripMenuItem";
-            this.learnerSearchToolStripMenuItem.Size = new System.Drawing.Size(120, 24);
+            this.learnerSearchToolStripMenuItem.Size = new System.Drawing.Size(120, 26);
             this.learnerSearchToolStripMenuItem.Text = "Learner Search";
             this.learnerSearchToolStripMenuItem.Click += new System.EventHandler(this.learnerSearchToolStripMenuItem_Click);
             // 
             // dataMaintenanceToolStripMenuItem
             // 
             this.dataMaintenanceToolStripMenuItem.Name = "dataMaintenanceToolStripMenuItem";
-            this.dataMaintenanceToolStripMenuItem.Size = new System.Drawing.Size(144, 24);
+            this.dataMaintenanceToolStripMenuItem.Size = new System.Drawing.Size(144, 26);
             this.dataMaintenanceToolStripMenuItem.Text = "Data Maintenance";
             // 
             // dataGridView1
@@ -165,17 +164,6 @@
             this.cbxTable.Text = "Table select";
             this.cbxTable.SelectedIndexChanged += new System.EventHandler(this.cbxTable_SelectedIndexChanged);
             // 
-            // btnOK
-            // 
-            this.btnOK.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOK.Location = new System.Drawing.Point(802, 121);
-            this.btnOK.Name = "btnOK";
-            this.btnOK.Size = new System.Drawing.Size(162, 30);
-            this.btnOK.TabIndex = 11;
-            this.btnOK.Text = "OK";
-            this.btnOK.UseVisualStyleBackColor = true;
-            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
-            // 
             // btnLogOut
             // 
             this.btnLogOut.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -206,7 +194,6 @@
             this.ClientSize = new System.Drawing.Size(1271, 630);
             this.Controls.Add(this.btnSaveChanges);
             this.Controls.Add(this.btnLogOut);
-            this.Controls.Add(this.btnOK);
             this.Controls.Add(this.cbxTable);
             this.Controls.Add(this.btnUndo);
             this.Controls.Add(this.btnMakeUpdates);
@@ -240,7 +227,6 @@
         private System.Windows.Forms.Button btnMakeUpdates;
         private System.Windows.Forms.Button btnUndo;
         private System.Windows.Forms.ComboBox cbxTable;
-        private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.Button btnLogOut;
         private System.Windows.Forms.Button btnSaveChanges;
     }

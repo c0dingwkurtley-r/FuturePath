@@ -234,6 +234,8 @@ namespace FuturePath.Presentation
 
         private void btnLogOut_Click(object sender, EventArgs e)
         {
+            HomeScreen home = new HomeScreen();
+            home.Show();
             this.Close();
         }
 
