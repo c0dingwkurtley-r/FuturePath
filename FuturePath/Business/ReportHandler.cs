@@ -76,8 +76,15 @@ namespace FuturePath.Business
         private DataTable fetchAllSessions(string filterEligibility = "")
         {
             DataTable dt = new DataTable();
-            string sql = "SELECT Email, Summary, PreferredFaculty, PreferredProgramme FROM AdvisorySession";
-
+            string sql = @"SELECT s.Email,
+                          s.Summary,
+                          s.PreferredFaculty,
+                          s.PreferredProgramme AS DegPID,
+                          dp.DegreeName AS PreferredProgramme,
+                          dp.MinGPA
+                   FROM AdvisorySession s
+                   LEFT JOIN DegreeProgramme dp
+                          ON s.PreferredProgramme = dp.DegPID";
             if (filterEligibility == "Strong Match")
             {
                 sql += " WHERE Summary LIKE '%Strong match%'";
