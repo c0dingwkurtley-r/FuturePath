@@ -94,7 +94,7 @@ namespace FuturePath.Database
                     while (reader.Read())
                     {
                         programmes.Add(new DegreeProgramme(
-                            Convert.ToInt32(reader["DegreeId"]),
+                            Convert.ToInt32(reader["DegPId"]),
                             reader["DegreeName"].ToString(),
                             reader["Faculty"].ToString()));
                     }
@@ -171,7 +171,7 @@ namespace FuturePath.Database
                 {
                     while (reader.Read())
                     {
-                        degreeIDs.Add(Convert.ToInt32(reader["DegreeID"]));
+                        degreeIDs.Add(Convert.ToInt32(reader["DegPID"]));
                     }
                 }
             }
