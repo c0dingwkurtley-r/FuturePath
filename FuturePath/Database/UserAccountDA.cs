@@ -91,7 +91,7 @@ namespace FuturePath.Database
             }
             else if (role.ToLower() == "advisor")
             {
-                sql = @"SELECT Password FROM Advisor WHERE Email = @Email AND AdvisorID = @ID";
+                sql = @"SELECT Password FROM CareerAdvisor WHERE Email = @Email AND AdvisorID = @ID";
             }
             else
             {
@@ -100,7 +100,7 @@ namespace FuturePath.Database
             using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@Email", email);
+                cmd.Parameters.AddWithValue("@Email",email);
                 cmd.Parameters.AddWithValue("@ID", id);
                 conn.Open();
 
@@ -109,7 +109,7 @@ namespace FuturePath.Database
                     if (!reader.Read())
                         return false; // user not found
 
-                    return reader["Password"].ToString().Trim() == password;
+                    return reader["Password"].ToString() == password;
                 }
             }
         }
