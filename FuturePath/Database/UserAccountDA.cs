@@ -44,12 +44,12 @@ namespace FuturePath.Database
                 int rowsAffected = command.ExecuteNonQuery();
                 if (rowsAffected > 0)
                 {
-                    //Console.WriteLine("Learner added successfully.");
+                    //Learner added successfully
                     return true;
                 }
                 else
                 {
-                    //Console.WriteLine("Failed to add learner.");
+                    //Failed to add learner
                     return false;
 
                 }
@@ -58,7 +58,7 @@ namespace FuturePath.Database
             }
             catch (Exception ex)
             {
-                //Console.WriteLine("Error: " + ex.Message);
+                System.Diagnostics.Debug.WriteLine(ex.Message);
                 return false;
             }
             finally
@@ -106,11 +106,24 @@ namespace FuturePath.Database
             }
 
         }
-        public bool VerifyLogin(string email, string id, string password)
+        public bool VerifyLogin(string email, string id, string password, string role)
         {
             //admin & advisor login
-            string sql = @"SELECT Password FROM Admin WHERE Email = @Email AND AdminID = @ID UNION ALL SELECT Password FROM CareerAdvisor WHERE Email = @Email AND AdvisorID = @ID";
-   
+
+            string sql;
+            if(role.ToLower() == "admin")
+            {
+                sql = @"SELECT Password FROM Admin WHERE Email = @Email AND AdminID = @ID";
+            }
+            else if (role.ToLower() == "advisor")
+            {
+                sql = @"SELECT Password FROM Advisor WHERE Email = @Email AND AdvisorID = @ID";
+            }
+            else
+            {
+                throw new ArgumentException("Invalid role specified.");
+            }
+
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@Email", email);
