@@ -140,6 +140,7 @@ namespace FuturePath.Presentation
 
         private void btnSubmit_Click(object sender, EventArgs e)
         {
+            ClearErrorLabels();
             string subject1 = cmbSubjectChoice1.SelectedItem?.ToString();
             string subject2 = cmbSubjectChoice2.SelectedItem?.ToString();
             string subject3 = cmbSubjectChoice3.SelectedItem?.ToString();
