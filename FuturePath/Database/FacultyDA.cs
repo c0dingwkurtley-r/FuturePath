@@ -29,13 +29,14 @@ namespace FuturePath.Database
 
             using (SqlCommand command = new SqlCommand(sql, conn))
             {
+                conn.Open();
                 try
                 {
+                    
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
                         while (reader.Read())
                         {
-                            conn.Open();
                             string facultyDetails = reader["FacultyName"].ToString();
                             faculties.Add(facultyDetails);
                         }

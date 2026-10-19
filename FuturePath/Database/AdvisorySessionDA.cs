@@ -78,7 +78,7 @@ namespace FuturePath.Database
         }
         public bool UpdateSession(string email, string advisorySummary, bool fundingInfo)
         {
-            string sql = @"UPDATE AdvisorySession SET Summary = @AdvisorySummary, FundingOption = @FundingOption WHERE Email = @Email";
+            string sql = @"UPDATE AdvisorySession SET Summary = @Summary, FundingChoice = @FundingOption WHERE Email = @Email";
             using(SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@Email", email);
@@ -94,7 +94,7 @@ namespace FuturePath.Database
 
         public string ReadSession(string email)
         {
-            string sql = @"SELECT TOP 1 SesID, Email, AdvisorEmail, Summary, SessionTime, PreferredProgramme,FundingInfoFROM AdvisorySession WHERE Email = @Email ORDER BY SessionTime DESC";
+            string sql = @"SELECT TOP 1 SesID, Email, Summary, SessionTime, PreferredProgramme,FundingInfo FROM AdvisorySession WHERE Email = @Email ORDER BY SessionTime DESC";
 
             using (SqlCommand command = new SqlCommand(sql, conn))
             {
@@ -108,16 +108,14 @@ namespace FuturePath.Database
                     {
                         if (reader.Read())
                         {
-                            string fundingInfo = reader["FundingInfo"] == DBNull.Value ? "No funding information requested" : reader["FundingInfo"].ToString();
+                            string fundingInfo = reader["FundingChoice"] == DBNull.Value ? "No funding information requested" : reader["FundingChoice"].ToString();
                             var degreeDA = new DegreeDA();
                             string preferredProgramme = reader["PreferredProgramme"] == DBNull.Value ? "Not specified" : degreeDA.GetDegreeName(Convert.ToInt32(reader["PreferredProgramme"]));
-                            string advisoryEmail = reader["AdvisorEmail"] == DBNull.Value ? "No Advisor consulted" : reader["AdvisorEmail"].ToString();
 
                             string sessionDetails =
                                 $"Session ID: {reader["SesID"]},\n" +
                                 $"Email: {reader["Email"]},\n" + $"Session Time: {reader["SessionTime"].ToString()},\n" +
-                                $"Advisory Summary:\n{reader["Summary"]},\n" + $"Preferred Programme: {preferredProgramme},\n" +
-                                $"Funding Information:\n{fundingInfo}";
+                                 $"Preferred Programme: {preferredProgramme},\n" + $"Funding Information:\n{fundingInfo}";
 
                             return sessionDetails;
                         }
@@ -134,7 +132,7 @@ namespace FuturePath.Database
         public AdvisorySession GetAdvisorySession(string email)
         {
             
-            string sql = @"SELECT TOP 1 SesID, AdvisorEmail, Summary, SessionTime, PreferredProgramme, FundingInfo FROM AdvisorySession WHERE Email = @Email ORDER BY SessionTime DESC";
+            string sql = @"SELECT TOP 1 SesID, Summary, SessionTime, PreferredProgramme, FundingChoice FROM AdvisorySession WHERE Email = @Email ORDER BY SessionTime DESC";
             using (SqlCommand command = new SqlCommand(sql, conn))
             {
                 command.Parameters.AddWithValue("@Email", email);
@@ -148,8 +146,7 @@ namespace FuturePath.Database
                             var degreeDA = new DegreeDA();
                             string preferredProgramme = reader["PreferredProgramme"] == DBNull.Value ? "Not specified" : degreeDA.GetDegreeName(Convert.ToInt32(reader["PreferredProgramme"]));
                             string faculty = reader["PreferredFaculty"] == DBNull.Value ? "Not specified" : reader["PreferredFaculty"].ToString();
-                            string advisoryEmail = reader["AdvisorEmail"] == DBNull.Value ? "No Advisor consulted" : reader["AdvisorEmail"].ToString();
-                            bool fundingInfo = reader["FundingInfo"] != DBNull.Value && Convert.ToBoolean(reader["FundingInfo"]);
+                            bool fundingInfo = reader["FundingChoice"] != DBNull.Value && Convert.ToBoolean(reader["FundingChoice"]);
                             int sesId = Convert.ToInt32(reader["SesID"]);
                             string AdvisoryOutcome = reader["Summary"].ToString();
                             string PreferredProgramme = preferredProgramme;

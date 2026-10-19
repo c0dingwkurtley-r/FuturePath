@@ -62,7 +62,7 @@ namespace FuturePath.Database
         public List<InterestMapping> GetInterestMaps(string degreeName)
         {
             int degreeID = GetDegreeID(degreeName);
-            string sql = @"SELECT InterestCatName FROM DegreeInterestMapping WHERE DegreeID = @DegreeID";
+            string sql = @"SELECT InterestCatName FROM DegreeInterestMapping WHERE DegPID = @DegreeID";
 
             List<InterestMapping> interestMaps = new List<InterestMapping>();
 
@@ -85,7 +85,7 @@ namespace FuturePath.Database
         {
             List<DegreeProgramme> programmes = new List<DegreeProgramme>();
 
-            string sql = @"SELECT DegreeId, DegreeName, Faculty FROM DegreeProgramme";
+            string sql = @"SELECT DegPId, DegreeName, Faculty FROM DegreeProgramme";
 
 
             using (SqlCommand cmd = new SqlCommand(sql, conn))
@@ -97,7 +97,7 @@ namespace FuturePath.Database
                     while (reader.Read())
                     {
                         DegreeProgramme programme = new DegreeProgramme(
-                        Convert.ToInt32(reader["DegreeId"]),
+                        Convert.ToInt32(reader["DegPId"]),
                         reader["DegreeName"].ToString(),
                         reader["Faculty"].ToString()
                         );  
@@ -172,7 +172,7 @@ namespace FuturePath.Database
         }
         public List<int> GetInterestDegrees(string interestCategory)
         {
-            string sql = @"SELECT DegreeID FROM DegreeInterestMapping WHERE InterestCatName = @InterestCategory";
+            string sql = @"SELECT DegPID FROM DegreeInterestMapping WHERE InterestCatName = @InterestCategory";
             List<int> degreeIDs = new List<int>();
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
@@ -182,7 +182,7 @@ namespace FuturePath.Database
                 {
                     while (reader.Read())
                     {
-                        int degreeID = Convert.ToInt16(reader["DegreeID"]);
+                        int degreeID = Convert.ToInt16(reader["DegPID"]);
                         degreeIDs.Add(degreeID);
                     }
                 }
