@@ -33,7 +33,7 @@ namespace FuturePath.Presentation
             if (result != null)
             {
 
-                txtSearch.Text = result;
+                tbxLearnerSearch.Text = result;
             }
             else
             {

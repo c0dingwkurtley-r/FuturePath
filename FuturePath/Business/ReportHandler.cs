@@ -17,7 +17,7 @@ namespace FuturePath.Business
         private ExportReportDA exportReport = new ExportReportDA();
         private LearnerResultDA learnerResultDA = new LearnerResultDA();
         private string disclaimer = "DISCLAIMER: The requirements used for assessment are provided as examples only and do not represent the official requirements of the university.";
-        private string connString = ""; 
+        private string connString = "Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=\"C:\\Users\\amkel\\OneDrive\\Documents\\2nd Year\\Second semester\\INF2011S\\CapStone\\FuturePath\\FuturePathDB.mdf\";Integrated Security=True"; 
 
         public string getAdvisorySession(string email)
         {
@@ -38,12 +38,14 @@ namespace FuturePath.Business
             {
                 return null;
             }
-            string report = "Advisory Summary\n";
-            report += "---------------------------------------------------------------\n";
-            report += details + "\n";
-            report += "Date generated: " + DateTime.Now.ToString("dd/MM/yyyy") + "\n";
-            report += disclaimer;
-            return report;
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("Advisory Summary");
+            sb.AppendLine("---------------------------------------------------------------");
+            sb.AppendLine(details);
+            sb.Append("Date generated: ").AppendLine(DateTime.Now.ToString("dd/MM/yyyy"));
+            sb.Append(disclaimer);
+
+            return sb.ToString();
         }
 
         public string generateExceptionReport()
@@ -55,7 +57,7 @@ namespace FuturePath.Business
         private DataTable fetchAllSessions(string filterEligibility = "")
         {
             DataTable dt = new DataTable();
-            string sql = "SELECT Email, Summary, PreferredFaculty, PreferredProgram FROM AdvisorySession";
+            string sql = "SELECT Email, Summary, PreferredFaculty, PreferredProgramme FROM AdvisorySession";
 
             if (filterEligibility == "Strong Match")
             {
@@ -104,11 +106,10 @@ namespace FuturePath.Business
         public string generateExceptionReport(string eligibility)
         {
             DataTable sessions = fetchAllSessions(eligibility);
-
-            string strongList = "";
-            string possibleList = "";
-            string notEligibleList = "";
-            string moreInfoList = "";
+            StringBuilder strongList = new StringBuilder();
+            StringBuilder possibleList = new StringBuilder();
+            StringBuilder notEligibleList = new StringBuilder();
+            StringBuilder moreInfoList = new StringBuilder();
 
             int strongCount = 0;
             int possibleCount = 0;
@@ -121,63 +122,76 @@ namespace FuturePath.Business
                 {
                     string summary = row["Summary"]?.ToString()?.ToLower() ?? "";
                     string learnerName = row["Email"]?.ToString() ?? "";
-                    string line = "        " + learnerName + "\n";
+                    string line = "        " + learnerName;
 
                     if (summary.Contains("strong match"))
                     {
-                        strongList += line;
+                        strongList.AppendLine(line);
                         strongCount++;
                     }
                     else if (summary.Contains("possible match"))
                     {
-                        possibleList += line;
+                        possibleList.AppendLine(line);
                         possibleCount++;
                     }
                     else if (summary.Contains("not currently eligible"))
                     {
-                        notEligibleList += line;
+                        notEligibleList.AppendLine(line);
                         notEligibleCount++;
                     }
                     else if (summary.Contains("more information needed"))
                     {
-                        moreInfoList += line;
+                        moreInfoList.AppendLine(line);
                         moreInfoCount++;
                     }
                 }
             }
 
-            string report = "Learners Eligibility Report\n";
-            report += "-------------------------------------------------------------------------------------\n";
+            StringBuilder report = new StringBuilder();
+            report.AppendLine("Learners Eligibility Report");
+            report.AppendLine("-------------------------------------------------------------------------------------");
 
             if (eligibility == "Strong Match")
             {
-                report += "Strong match:\n" + strongList + "\nTotal strong match: " + strongCount + "\n";
+                report.AppendLine("Strong match:")
+                      .Append(strongList)
+                      .Append("Total strong match: ").AppendLine(strongCount.ToString());
             }
             else if (eligibility == "Possible Match")
             {
-                report += "Possible match:\n" + possibleList + "\nTotal possible match: " + possibleCount + "\n";
+                report.AppendLine("Possible match:")
+                      .Append(possibleList)
+                      .Append("Total possible match: ").AppendLine(possibleCount.ToString());
             }
             else if (eligibility == "Not Currently Eligible")
             {
-                report += "Not currently eligible:\n" + notEligibleList + "\nTotal not currently eligible: " + notEligibleCount + "\n";
+                report.AppendLine("Not currently eligible:")
+                      .Append(notEligibleList)
+                      .Append("Total not currently eligible: ").AppendLine(notEligibleCount.ToString());
             }
             else if (eligibility == "More Information Needed")
             {
-                report += "More information needed:\n" + moreInfoList + "\nTotal more information needed: " + moreInfoCount + "\n";
+                report.AppendLine("More information needed:")
+                      .Append(moreInfoList)
+                      .Append("Total more information needed: ").AppendLine(moreInfoCount.ToString());
             }
             else
             {
-                
-                report += "Not currently eligible:\n" + notEligibleList + "\nTotal not currently eligible: " + notEligibleCount + "\n\n";
-                report += "More information needed:\n" + moreInfoList + "\nTotal more information needed: " + moreInfoCount + "\n";
+                report.AppendLine("Not currently eligible:")
+                      .Append(notEligibleList)
+                      .Append("Total not currently eligible: ").AppendLine(notEligibleCount.ToString())
+                      .AppendLine()
+                      .AppendLine("More information needed:")
+                      .Append(moreInfoList)
+                      .Append("Total more information needed: ").AppendLine(moreInfoCount.ToString());
             }
 
-            report += "Date generated: " + DateTime.Now.ToString("dd/MM/yyyy");
+            report.Append("Date generated: ").Append(DateTime.Now.ToString("dd/MM/yyyy"));
 
-            return report;
+            return report.ToString();
         }
 
-       
+
         public string generateAdvisorySummary()
         {
             DataTable sessions = fetchAllSessions("ALL");
@@ -223,17 +237,19 @@ namespace FuturePath.Business
                 }
             }
 
-            string report = "Degree Interest and Eligibility Report\n";
-            report += "---------------------------------------------------------\n";
-            report += "Most selected faculties:\n";
-            report += GetTopThree(facultyNames, facultyCounts, facultySize);
-            report += "Most selected degrees:\n";
-            report += GetTopThree(degreeNames, degreeCounts, degreeSize);
-            report += "Number of learners classified as 'Strong match': " + strong + "\n";
-            report += "Number of learners classified as 'Possible match': " + possible + "\n";
-            report += "Number of learners classified as 'Not currently eligible': " + notEligible + "\n";
-            report += "Date generated: " + DateTime.Now.ToString("dd/MM/yyyy");
-            return report;
+            StringBuilder report = new StringBuilder();
+            report.AppendLine("Degree Interest and Eligibility Report");
+            report.AppendLine("---------------------------------------------------------");
+            report.AppendLine("Most selected faculties:");
+            report.Append(GetTopThree(facultyNames, facultyCounts, facultySize));
+            report.AppendLine("Most selected degrees:");
+            report.Append(GetTopThree(degreeNames, degreeCounts, degreeSize));
+            report.Append("Number of learners classified as 'Strong match': ").AppendLine(strong.ToString());
+            report.Append("Number of learners classified as 'Possible match': ").AppendLine(possible.ToString());
+            report.Append("Number of learners classified as 'Not currently eligible': ").AppendLine(notEligible.ToString());
+            report.Append("Date generated: ").Append(DateTime.Now.ToString("dd/MM/yyyy"));
+
+            return report.ToString();
         }
 
         

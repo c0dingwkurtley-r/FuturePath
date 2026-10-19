@@ -34,7 +34,7 @@ namespace FuturePath.Presentation
         {
             InitializeComponent();
             string connectionString =
-                "";
+                "Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=\"C:\\Users\\amkel\\OneDrive\\Documents\\2nd Year\\Second semester\\INF2011S\\CapStone\\FuturePath\\FuturePathDB.mdf\";Integrated Security=True";
 
             connection = new SqlConnection(connectionString);
             LoadTables();
@@ -55,15 +55,26 @@ namespace FuturePath.Presentation
         {
             cbxTable.Items.Clear();
 
-            cbxTable.Items.Add("Learners");
-            cbxTable.Items.Add("Subjects");
-            cbxTable.Items.Add("Faculties");
-            cbxTable.Items.Add("DegreeProgrammes");
+            cbxTable.Items.Add("Admin");
+            cbxTable.Items.Add("AdvisorySession");
+            cbxTable.Items.Add("CareerAdvisor");
+            cbxTable.Items.Add("DegreeInterestMapping");
+            cbxTable.Items.Add("DegreeProgramme");
+            cbxTable.Items.Add("ExportReport");
+            cbxTable.Items.Add("Faculty");
+            cbxTable.Items.Add("FundingFaculty");
+            cbxTable.Items.Add("FundingOption");
+            cbxTable.Items.Add("FundingProgramme");
+            cbxTable.Items.Add("GradeLevel");
+            cbxTable.Items.Add("InterestCat");
+            cbxTable.Items.Add("InterestQuestion");
+            cbxTable.Items.Add("Learner");
+            cbxTable.Items.Add("LearnerInterestResponse");
+            cbxTable.Items.Add("LearnerSubject");
             cbxTable.Items.Add("ProgrammeReq");
-            cbxTable.Items.Add("FundingOptions");
-            cbxTable.Items.Add("AdvisorySessions");
-            cbxTable.Items.Add("LearnerResults");
-            cbxTable.Items.Add("LearnerInterestResponses");
+            cbxTable.Items.Add("RecommendationResult");
+            cbxTable.Items.Add("Subject");
+
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -231,6 +242,27 @@ namespace FuturePath.Presentation
 
         private void btnLogOut_Click(object sender, EventArgs e)
         {
+            this.Close();
+        }
+
+        private void learnerSearchToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            LearnerSearch AdminLearnerSearchForm = new LearnerSearch();
+            AdminLearnerSearchForm.Show();
+            this.Close();
+        }
+
+        private void summaryReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AdminSummary AdminSummaryForm = new AdminSummary();
+            AdminSummaryForm.Show();
+            this.Close();
+        }
+
+        private void exceptionReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AdminException AdminExceptionReportForm = new AdminException();
+            AdminExceptionReportForm.Show();
             this.Close();
         }
     }

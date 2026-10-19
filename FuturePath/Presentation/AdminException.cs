@@ -63,5 +63,35 @@ namespace FuturePath.Presentation
             cmbEligibility.Items.Add("More Information Needed");
             LoadReport("");
         }
+
+        private void exceptionReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AdminException AdminExceptionReportForm = new AdminException();
+            AdminExceptionReportForm.Show();
+            this.Close();
+        }
+
+        private void learnerSearchToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            LearnerSearch AdminLearnerSearchForm = new LearnerSearch();
+            AdminLearnerSearchForm.Show();
+            this.Close();
+        }
+
+        private void databaseMaintenanceToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+            DBMaintain DBmaintainForm = new DBMaintain();
+            DBmaintainForm.Show();
+            this.Close();
+        }
+
+        private void summaryReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+            AdminSummary AdminSummaryForm = new AdminSummary();
+            AdminSummaryForm.Show();
+            this.Close();
+        }
     }
 }
