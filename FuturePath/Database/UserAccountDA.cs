@@ -42,9 +42,7 @@ namespace FuturePath.Database
             }
             catch (Exception ex)
             {
-                // Temporary: shows the real reason an insert fails.
-                // Remove once everything works.
-                System.Diagnostics.Debug.WriteLine("AddLearner error: " + ex.Message);
+                System.Diagnostics.Debug.WriteLine(ex.Message);
                 return false;
             }
         }
@@ -84,15 +82,24 @@ namespace FuturePath.Database
                 }
             }
         }
-
-        // Admin and advisor login
-        public bool VerifyLogin(string email, string id, string password)
+        public bool VerifyLogin(string email, string id, string password, string role)
         {
-            string sql = @"SELECT Password FROM Admin WHERE Email = @Email AND AdminID = @ID
-                           UNION ALL
-                           SELECT Password FROM CareerAdvisor WHERE Email = @Email AND AdvisorID = @ID";
+            //admin & advisor login
 
-            using (SqlConnection conn = new SqlConnection(connStr))
+            string sql;
+            if(role.ToLower() == "admin")
+            {
+                sql = @"SELECT Password FROM Admin WHERE Email = @Email AND AdminID = @ID";
+            }
+            else if (role.ToLower() == "advisor")
+            {
+                sql = @"SELECT Password FROM Advisor WHERE Email = @Email AND AdvisorID = @ID";
+            }
+            else
+            {
+                throw new ArgumentException("Invalid role specified.");
+            }
+
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@Email", email);
