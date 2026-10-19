@@ -56,6 +56,7 @@
             this.tbxOutcome.Location = new System.Drawing.Point(6, 21);
             this.tbxOutcome.Multiline = true;
             this.tbxOutcome.Name = "tbxOutcome";
+            this.tbxOutcome.ReadOnly = true;
             this.tbxOutcome.Size = new System.Drawing.Size(510, 377);
             this.tbxOutcome.TabIndex = 0;
             // 
@@ -75,6 +76,7 @@
             this.tbxAlternatives.Location = new System.Drawing.Point(6, 21);
             this.tbxAlternatives.Multiline = true;
             this.tbxAlternatives.Name = "tbxAlternatives";
+            this.tbxAlternatives.ReadOnly = true;
             this.tbxAlternatives.Size = new System.Drawing.Size(456, 377);
             this.tbxAlternatives.TabIndex = 0;
             // 
