@@ -7,8 +7,7 @@ namespace FuturePath.Database
 {
     public class UserAccountDA
     {
-        // Only the connection STRING is shared. Each method creates its own
-        // SqlConnection inside a using block, so it always closes.
+        
         private readonly string connStr;
 
         public UserAccountDA()
