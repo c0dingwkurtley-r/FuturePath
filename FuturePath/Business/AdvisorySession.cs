@@ -9,7 +9,6 @@ namespace FuturePath.Business
     public class AdvisorySession
     {
         private string email;
-        private string degree;
         private string preferredFaculty;
         private string advisoryOutcome;
         private bool showFunding;
@@ -24,11 +23,6 @@ namespace FuturePath.Business
         {
             get { return email; }
             set { email = value; }
-        }
-        public string Degree
-        {
-            get { return degree; }
-            set { degree = value; }
         }
         public string AdvisoryOutcome
         {

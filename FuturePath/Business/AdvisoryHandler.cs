@@ -44,8 +44,8 @@ namespace FuturePath.Business
             _learnerResults = learnerResultDA.GetAllResults(_email);
             _learnerInterestResponses = learnerInterestResponseDA.GetLearnerInterestResponse(_email);
             _interestQuestions = learnerInterestResponseDA.GetInterestQuestions();
-            _interestMappings = degreeDA.GetInterestMaps(advisorySession.Degree); 
-            _programmeReqs = degreeDA.GetProgrammeReqs(advisorySession.Degree);         
+            _interestMappings = degreeDA.GetInterestMaps(advisorySession.PreferredProgramme); 
+            _programmeReqs = degreeDA.GetProgrammeReqs(advisorySession.PreferredProgramme);         
         }
         #endregion
 
@@ -55,7 +55,7 @@ namespace FuturePath.Business
             StringBuilder outcome = new StringBuilder();
             outcome.AppendLine(_learner.Name + " | Grade: " + _learner.Grade);
             outcome.AppendLine("Selected faculty: " + _advisorySession.PreferredFaculty);
-            outcome.AppendLine("Selected degree: " + _advisorySession.Degree);
+            outcome.AppendLine("Selected degree: " + _advisorySession.PreferredProgramme);
 
             if (!determineEligibilty()) //not eligible, missing subjects
             {
@@ -337,7 +337,7 @@ namespace FuturePath.Business
         {
             List<string> options = new List<string>();
 
-            fundingDA.ReadFundingOption(_advisorySession.PreferredFaculty, degreeDA.GetDegreeID(_advisorySession.Degree));
+            fundingDA.ReadFundingOption(_advisorySession.PreferredFaculty, degreeDA.GetDegreeID(_advisorySession.PreferredProgramme));
 
             return options;
         }
