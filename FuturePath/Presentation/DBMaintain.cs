@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -33,8 +34,8 @@ namespace FuturePath.Presentation
         public DBMaintain()
         {
             InitializeComponent();
-            string connectionString =
-                "Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=\"C:\\Users\\amkel\\OneDrive\\Documents\\2nd Year\\Second semester\\INF2011S\\CapStone\\FuturePath\\FuturePathDB.mdf\";Integrated Security=True";
+
+            string connectionString = ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString;
 
             connection = new SqlConnection(connectionString);
             LoadTables();
@@ -264,6 +265,11 @@ namespace FuturePath.Presentation
             AdminException AdminExceptionReportForm = new AdminException();
             AdminExceptionReportForm.Show();
             this.Close();
+        }
+
+        private void DBMaintain_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

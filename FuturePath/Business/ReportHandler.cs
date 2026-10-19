@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Configuration;
 
 namespace FuturePath.Business
 {
@@ -17,7 +18,7 @@ namespace FuturePath.Business
         private ExportReportDA exportReport = new ExportReportDA();
         private LearnerResultDA learnerResultDA = new LearnerResultDA();
         private string disclaimer = "DISCLAIMER: The requirements used for assessment are provided as examples only and do not represent the official requirements of the university.";
-        private string connString = "Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=\"C:\\Users\\amkel\\OneDrive\\Documents\\2nd Year\\Second semester\\INF2011S\\CapStone\\FuturePath\\FuturePathDB.mdf\";Integrated Security=True"; 
+        private string connString = ConfigurationManager.ConnectionStrings["FuturePathDB"].ConnectionString;
 
         public string getAdvisorySession(string email)
         {
