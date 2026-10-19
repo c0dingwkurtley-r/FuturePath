@@ -24,14 +24,29 @@ namespace FuturePath.Business
             email = email.Trim().ToLower();
             if (string.IsNullOrEmpty(email))
             {
-                throw new ArgumentException("Please enter the learner's email.");
+                MessageBox.Show("Please enter the learner's email.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return null;
             }
-            if (!email.Contains("@") ||
-                !(email.EndsWith("gmail.com") || email.EndsWith("icloud.com") ||
+         
+            if (!email.Contains("@"))
+            {
+                MessageBox.Show("Email must contain @.",
+                                "Invalid Email",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+                return null; 
+            }
+
+            
+            if (!(email.EndsWith("gmail.com") || email.EndsWith("icloud.com") ||
                   email.EndsWith("outlook.com") || email.EndsWith("yahoo.com") ||
                   email.EndsWith("hotmail.com")))
             {
-                throw new ArgumentException("Email must contain @ and end in gmail.com, icloud.com, outlook.com, yahoo.com or hotmail.com.");
+                MessageBox.Show("Email must end in gmail.com, icloud.com, outlook.com, yahoo.com or hotmail.com.",
+                                "Invalid Email Domain",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+                return null;
             }
             string details = advisorySession.ReadSession(email);
             if (details == null)

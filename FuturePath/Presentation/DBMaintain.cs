@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+
 namespace FuturePath.Presentation
 {
     public partial class DBMaintain : Form
@@ -28,7 +29,7 @@ namespace FuturePath.Presentation
         private SqlConnection connection;
         private string tableName = "";
         private int previousTableIndex = -1;
-
+        private SqlCommandBuilder builder;
 
         public DBMaintain()
         {
@@ -54,7 +55,6 @@ namespace FuturePath.Presentation
         private void LoadTables()
         {
             cbxTable.Items.Clear();
-
             cbxTable.Items.Add("Admin");
             cbxTable.Items.Add("AdvisorySession");
             cbxTable.Items.Add("CareerAdvisor");
@@ -74,12 +74,10 @@ namespace FuturePath.Presentation
             cbxTable.Items.Add("ProgrammeReq");
             cbxTable.Items.Add("RecommendationResult");
             cbxTable.Items.Add("Subject");
-
         }
 
         private void label1_Click(object sender, EventArgs e)
         {
-
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
@@ -116,8 +114,8 @@ namespace FuturePath.Presentation
             if (result == DialogResult.Yes)
             {
                 mode = Mode.Delete;
-
                 dataGridView1.Rows.Remove(dataGridView1.CurrentRow);
+                dataGridView1.ClearSelection();
             }
 
         }
@@ -142,17 +140,12 @@ namespace FuturePath.Presentation
                 MessageBox.Show("Please select a table first.");
                 return;
             }
-
             dataGridView1.CancelEdit();
             dataGridView1.EndEdit();
-
             ds.Tables[tableName].RejectChanges();
-
             dataGridView1.ReadOnly = true;
             dataGridView1.AllowUserToAddRows = false;
-
             mode = Mode.None;
-
             MessageBox.Show("Changes undone.");
         }
 
@@ -168,6 +161,10 @@ namespace FuturePath.Presentation
             try
             {
                 dataGridView1.EndEdit();
+                if (this.BindingContext[dataGridView1.DataSource, dataGridView1.DataMember] != null)
+                {
+                    this.BindingContext[dataGridView1.DataSource, dataGridView1.DataMember].EndCurrentEdit();
+                }
 
                 if (ds.Tables[tableName].GetChanges() == null)
                 {
@@ -175,16 +172,17 @@ namespace FuturePath.Presentation
                     return;
                 }
 
-                adapter.Update(ds.Tables[tableName]);
+                if (builder == null)
+                {
+                    builder = new SqlCommandBuilder(adapter);
+                }
 
-                ds.Tables[tableName].AcceptChanges();
-
+                
+                int rowsAffected = adapter.Update(ds.Tables[tableName]);
                 dataGridView1.ReadOnly = true;
                 dataGridView1.AllowUserToAddRows = false;
-
                 mode = Mode.None;
-
-                MessageBox.Show("Changes saved successfully.");
+                MessageBox.Show(rowsAffected + " record(s) saved successfully.");
             }
             catch (Exception ex)
             {
@@ -212,25 +210,18 @@ namespace FuturePath.Presentation
             {
                 return;
             }
-
             tableName = cbxTable.SelectedItem.ToString();
-
             try
             {
                 ds.Clear();
                 ds.Tables.Clear();
-
                 adapter = new SqlDataAdapter(
                     "SELECT * FROM [" + tableName + "]", connection);
-
                 SqlCommandBuilder builder = new SqlCommandBuilder(adapter);
-
                 adapter.Fill(ds, tableName);
                 dataGridView1.DataSource = ds.Tables[tableName];
-
                 dataGridView1.ReadOnly = true;
                 dataGridView1.AllowUserToAddRows = false;
-
                 mode = Mode.None;
             }
             catch (Exception ex)
