@@ -353,8 +353,12 @@ namespace FuturePath.Business
         {
             List<string> options = new List<string>();
 
-            fundingDA.ReadFundingOption(_advisorySession.PreferredFaculty, degreeDA.GetDegreeID(_advisorySession.PreferredProgramme));
+            List<FundingOption> fundingOps = fundingDA.ReadFundingOption(_advisorySession.PreferredFaculty, degreeDA.GetDegreeID(_advisorySession.PreferredProgramme));
 
+            foreach (FundingOption f in fundingOps)
+            {
+                options.Add(f.ToString());
+            }
             return options;
         }
 
