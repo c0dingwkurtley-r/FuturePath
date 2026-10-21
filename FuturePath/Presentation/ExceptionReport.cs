@@ -47,6 +47,7 @@ namespace FuturePath.Presentation
             cmbGrade.Items.Add("Grade 11");
             cmbGrade.Items.Add("Grade 12");
             cmbEligibility.Items.Clear();
+
             cmbEligibility.Items.Add("Not Currently Eligible");
             cmbEligibility.Items.Add("More Information Needed");
             LoadReport("");
