@@ -54,12 +54,17 @@ namespace FuturePath.Presentation
             StringBuilder fundingOptions = new StringBuilder();
             List<string> options = _handler.getFundingOptions();
 
-            foreach(string option in options)
+            if (options.Count > 0)
             {
-                fundingOptions.AppendLine(option);
-                fundingOptions.AppendLine("---------------------------------------------------------");
+                foreach (string option in options)
+                {
+                    fundingOptions.AppendLine(option);
+                    fundingOptions.AppendLine("---------------------------------------------------------");
+                }
+            } else
+            {
+                fundingOptions.Append("No funding options available for your preferred choices.");
             }
-
             tbxFunding.Text = fundingOptions.ToString();
         }
     }
