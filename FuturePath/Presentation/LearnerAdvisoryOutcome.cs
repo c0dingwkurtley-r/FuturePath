@@ -58,7 +58,7 @@ namespace FuturePath.Presentation
             {
                 _fundingForm = new FundingOptions(this, _summaryForm);
             }
-
+            _handler._advisorySession.ShowFunding = true;
             _fundingForm.Show();
             this.Hide();
         }
