@@ -78,12 +78,12 @@ namespace FuturePath.Business
         public string GetDetails()
         {
             string sLine;
-            sLine = "Funding name: " + fundingName + "\n" +
-                    "Funding type: " + fundingType + "\n" +
-                    "Eligibility: " + eligibility + "\n" +
-                    "Required documents: " + requiredDocuments + "\n" +
-                    "Closing date: " + GetClosingDateText() + "\n" +
-                    "Contact: " + contactInfo + "\n" +
+            sLine = "Funding name: " + fundingName + Environment.NewLine +
+                    "Funding type: " + fundingType + Environment.NewLine +
+                    "Eligibility: " + eligibility + Environment.NewLine +
+                    "Required documents: " + requiredDocuments + Environment.NewLine +
+                    "Closing date: " + GetClosingDateText() + Environment.NewLine +
+                    "Contact: " + contactInfo + Environment.NewLine +
                     "Note: This is sample information and must be verified.";
 
             return sLine;

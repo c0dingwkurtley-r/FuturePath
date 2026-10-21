@@ -57,6 +57,7 @@ namespace FuturePath.Presentation
             foreach(string option in options)
             {
                 fundingOptions.AppendLine(option);
+                fundingOptions.AppendLine("---------------------------------------------------------");
             }
 
             tbxFunding.Text = fundingOptions.ToString();
