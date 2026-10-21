@@ -288,15 +288,16 @@ namespace FuturePath.Business
         
         private void CountItem(string[] names, int[] counts, ref int size, string value)
         {
+            string trimmedValue = value == null ? "" : value.Trim();
             for (int i = 0; i < size; i++)
             {
-                if (names[i].Equals(value, StringComparison.OrdinalIgnoreCase))
+                if (names[i].Equals(trimmedValue, StringComparison.OrdinalIgnoreCase))
                 {
                     counts[i]++;
                     return;
                 }
             }
-            names[size] = value;
+            names[size] = trimmedValue;
             counts[size] = 1;
             size++;
         }
@@ -304,10 +305,12 @@ namespace FuturePath.Business
       
         private string GetTopThree(string[] names, int[] counts, int size)
         {
-            if (size == 0) return "No data available\n";
+            if (size == 0) return "No data available" + Environment.NewLine;
+
             bool[] used = new bool[size];
             StringBuilder result = new StringBuilder();
             int limit = Math.Min(3, size);
+            int currentRank = 1;
 
             for (int rank = 1; rank <= limit; rank++)
             {
@@ -324,8 +327,34 @@ namespace FuturePath.Business
                 }
 
                 if (bestIdx == -1) break;
-                 result.AppendLine(
-                 rank + ". " + names[bestIdx]);
+
+                bool alreadyAdded = false;
+                for (int j = 0; j < size; j++)
+                {
+                    if (used[j] && names[j].Equals(names[bestIdx], StringComparison.OrdinalIgnoreCase))
+                    {
+                        alreadyAdded = true;
+                        break;
+                    }
+                }
+
+         
+                used[bestIdx] = true;
+
+               
+                if (alreadyAdded)
+                {
+                    rank--;
+                    continue;
+                }
+
+                result.AppendLine(currentRank + ". " + names[bestIdx] );
+                currentRank++;
+            }
+
+            if (result.Length == 0)
+            {
+                return "No data available" + Environment.NewLine;
             }
 
             return result.ToString();
