@@ -106,7 +106,10 @@ FuturePath/
 
 ## Authors
 
-Kurtley Randelhoff, Khanyi Zondi, Amkelo Dlamini, Katrina Endjala
+- [Kurtley Randelhoff](https://github.com/c0dingwkurtley-r)
+- [Khanyi Zondi](https://github.com/khanyeezy)
+- [Amkelo Dlamini](https://github.com/amkeloDev)
+- [Katrina Endjala](https://github.com/katrina-nne)
 
 ## NB:
 
